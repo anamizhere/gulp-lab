@@ -19,21 +19,23 @@
 |---|---|---|---|---|
 | Wed 9 Dec 14:15 | Wed | Why Milk Beats Water for Spicy Food 🌶️ (owner decision: publish; altered content = Yes) | existing video | food-science curious adults |
 | Thu 10 Dec 14:30 | Thu | Why Pineapple Bites Your Tongue Back 🍍 (owner decision: publish; altered content = Yes) | existing video | food-science curious adults |
-| Sat 12 Dec | Sat | **EP06** How a Pelican Swallows a Whole Fish 😳 | Slow-mo replay | animal lovers, families |
-| Tue 15 Dec | Tue | **EP07** This Frog Swallows With Its Eyeballs 🐸 | GULP-CAM X-ray | curious adults, teens |
-| Thu 17 Dec | Thu | **EP08** This Plant Can Count to Five 🪰 | Countdown thriller | nature and plant fans, families |
-| Sat 19 Dec | Sat | **EP09** How a Starfish Eats a Clam Inside Out 😨 | Heist | ocean lovers |
-| Tue 22 Dec | Tue | **EP10** What Happens If You Drink Seawater? 🌊 | Versus race | body-science curious adults |
-| Thu 24 Dec | Thu | **EP11** Where Does Water Go After You Drink It? 💧 | GULP-CAM POV journey | families (holiday) |
-| Sat 26 Dec | Sat | **EP12** How an Anteater Eats 30,000 Ants a Day 🐜 | Eating contest / counter | animal lovers |
-| Tue 29 Dec | Tue | **EP13** Why Food Goes Down the Wrong Pipe 😵 | Character drama | everyone (universal experience) |
-| Thu 31 Dec | Thu | **EP14** This Fish Swallows Fish Bigger Than Itself 😱 | Deep-sea mystery reveal | ocean and creepy-animal fans |
-| Sat 2 Jan | Sat | **EP15** Flamingos Aren't Born Pink 🦩 | Transformation | families, animal lovers |
+| Sat 12 Dec | Sat | **EP06** This Bird's Chin Is a Fishing Net! 🐟 | Slow-mo replay | animal lovers, families |
+| Tue 15 Dec | Tue | **EP07** This Frog Swallows With Its Eyeballs! 🐸 | GULP-CAM X-ray | curious adults, teens |
+| Thu 17 Dec | Thu | **EP08** This Plant Can Count to Five! 🪰 | Countdown thriller | nature and plant fans, families |
+| Sat 19 Dec | Sat | **EP09** This Starfish Puts Its Stomach Inside Its Food! 😨 | Heist | ocean lovers |
+| Tue 22 Dec | Tue | **EP10** This Water Makes You Even Thirstier! 🌊 | Versus race | body-science curious adults |
+| Thu 24 Dec | Thu | **EP11** Water Hits Your Blood Faster Than You Think! 💧 | GULP-CAM POV journey | families (holiday) |
+| Sat 26 Dec | Sat | **EP12** This Animal Eats 30,000 Ants With No Teeth! 🐜 | Eating contest / counter | animal lovers |
+| Tue 29 Dec | Tue | **EP13** Your Throat Has a Secret Trapdoor! 😵 | Character drama | everyone (universal experience) |
+| Thu 31 Dec | Thu | **EP14** This Fish Swallows Fish Bigger Than Itself! 😱 | Deep-sea mystery reveal | ocean and creepy-animal fans |
+| Sat 2 Jan | Sat | **EP15** Flamingos Aren't Born Pink! 🦩 | Transformation | families, animal lovers |
 | Sun 3 Jan | Sun | **LONG** Deep Dive: Animals That Swallow the Impossible (≈5 min) | Chapters + new segments | binge viewers from the Shorts |
-| Tue 5 Jan | Tue | **EP16** This Snake's Heart Grows After a Big Meal 🐍 (derived from the long video; goes public **after** it) | Power-up transformation | animal and science fans |
-| Thu 7 Jan | Thu | **EP17** This Bird Throws Up Its Bones 🦉 | Mystery object (reverse reveal) | animal lovers, teens |
+| Tue 5 Jan | Tue | **EP16** This Snake's Heart Grows After Dinner! 🐍 (derived from the long video; goes public **after** it)  | Power-up transformation | animal and science fans |
+| Thu 7 Jan | Thu | **EP17** This Bird Throws Up Bones on Purpose! 🦉 | Mystery object (reverse reveal) | animal lovers, teens |
 
 **Reserves:** Why Your Stomach Doesn't Eat Itself 🤯 · How a Pitcher Plant Drowns Bugs 🪲 · Why Cows Chew Their Food Twice 🐄 · (spicy and pineapple are published as they are, so no remakes are planned).
+
+**Title style (owner decision, 8 Dec):** bold, eye-catching hook titles in the style of "This Fruit Literally Eats You Back!" and "Stop Drinking Water After Spicy Food!". They must stay factually true. The searchable phrase goes in the description's first line and the tags.
 
 **Variety rule:** no format twice in a row; each episode adds ≥1 new character or prop and 1 new signature sound.
 
@@ -41,9 +43,9 @@
 
 ## EP06 — Sat 12 Dec — Pelican · format: slow-mo sports replay ("telestrator")
 - **Titles:**
-  1. How a Pelican Swallows a Whole Fish 😳 (recommended)
-  2. This Bird's Chin Is a Fishing Net 🐟
-  3. Watch a Pelican Gulp a Fish Whole 😳
+  1. This Bird's Chin Is a Fishing Net! 🐟 (recommended: owner's hook style)
+  2. This Bird Swallows Fish Whole! 😳
+  3. How a Pelican Swallows a Whole Fish 😳 (searchable fallback)
 - **Frame 0:**
   - Extreme close-up of the pelican's pouch, stretched like a balloon, with a fish shape wriggling inside and water pouring out of the bill edges.
   - On-screen text (top): `GULP IN 3… 2…`
@@ -73,9 +75,9 @@
 
 ## EP07 — Tue 15 Dec — Frog · format: GULP-CAM X-ray inside the head
 - **Titles:**
-  1. This Frog Swallows With Its Eyeballs 🐸 (recommended)
-  2. Why Frogs Blink When They Swallow 🐸
-  3. Frogs Use Their Eyes to Swallow?! 👀
+  1. This Frog Swallows With Its Eyeballs! 🐸 (recommended: owner's hook style)
+  2. Frogs Literally Eat With Their Eyes! 👀
+  3. Why Frogs Blink When They Swallow 🐸 (searchable fallback)
 - **Frame 0:**
   - Frog face filling the frame, a cricket's legs sticking out of its mouth, both eyes halfway sunk into the head (blink-squeeze).
   - On-screen text: `EYES… IN?!`
@@ -103,9 +105,9 @@
 
 ## EP08 — Thu 17 Dec — Venus flytrap · format: countdown thriller (a touch counter on screen)
 - **Titles:**
-  1. This Plant Can Count to Five 🪰 (recommended)
-  2. How a Venus Flytrap Eats a Fly 🪰
-  3. Why a Flytrap Counts Before It Eats 😳
+  1. This Plant Can Count to Five! 🪰 (recommended: owner's hook style)
+  2. Never Touch a Venus Flytrap Twice! 🪰
+  3. How a Venus Flytrap Eats a Fly 🪰 (searchable fallback)
 - **Frame 0:**
   - The trap mid-snap, fly frozen in the gap.
   - Big on-screen counter `2` flashing.
@@ -135,9 +137,9 @@
 
 ## EP09 — Sat 19 Dec — Starfish · format: heist ("cracking the safe")
 - **Titles:**
-  1. How a Starfish Eats a Clam Inside Out 😨 (recommended)
-  2. This Animal Eats With Its Stomach Outside 😨
-  3. Starfish vs Clam: Who Wins? 😨
+  1. This Starfish Puts Its Stomach Inside Its Food! 😨 (recommended: owner's hook style)
+  2. A Starfish Eats Its Food Inside Out! 😨
+  3. How a Starfish Eats a Clam 😨 (searchable fallback)
 - **Frame 0:**
   - Close-up of a clam opened a crack, a glossy stomach oozing in from the starfish's center.
   - On-screen text: `STOMACH… OUT?!`
@@ -168,9 +170,9 @@
 
 ## EP10 — Tue 22 Dec — Seawater · format: versus race (two glasses, two cells)
 - **Titles:**
-  1. What Happens If You Drink Seawater? 🌊 (recommended)
-  2. Why Seawater Makes You Thirstier 🌊
-  3. Seawater vs Tap Water Inside You 🌊
+  1. This Water Makes You Even Thirstier! 🌊 (recommended: owner's hook style)
+  2. Stop! Never Drink Seawater! 🌊
+  3. What Happens If You Drink Seawater? 🌊 (searchable fallback)
 - **Frame 0:**
   - Split screen: a happy plump cell next to a cell shrinking like a raisin beside a seawater glass.
   - On-screen text: `MORE THIRSTY?!`
@@ -196,9 +198,9 @@
 
 ## EP11 — Thu 24 Dec — Water journey · format: GULP-CAM POV (a droplet character's trip)
 - **Titles:**
-  1. Where Does Water Go After You Drink It? 💧 (recommended)
-  2. Follow One Sip of Water Through Your Body 💧
-  3. Your Sip of Water's Secret Journey 💧
+  1. Water Hits Your Blood Faster Than You Think! 💧 (recommended: owner's hook style)
+  2. Your Sip of Water Takes a Wild Ride! 💧
+  3. Where Does Water Go After You Drink It? 💧 (searchable fallback)
 - **Frame 0:**
   - A droplet character mid-slide down a glowing throat tunnel (GULP-CAM), arms up like on a waterslide.
   - On-screen text: `5 MINUTES?!`
@@ -227,9 +229,9 @@
 
 ## EP12 — Sat 26 Dec — Anteater · format: eating contest with a live counter
 - **Titles:**
-  1. How an Anteater Eats 30,000 Ants a Day 🐜 (recommended)
-  2. This Animal Has No Teeth but Eats 30,000 Ants 🐜
-  3. Anteater Tongue vs 30,000 Ants 🐜
+  1. This Animal Eats 30,000 Ants With No Teeth! 🐜 (recommended: owner's hook style)
+  2. No Teeth, 30,000 Ants a Day! 🐜
+  3. How an Anteater Eats 30,000 Ants a Day 🐜 (searchable fallback)
 - **Frame 0:**
   - The tongue mid-flick, filling the frame, ants stuck on it, a counter at `29,998`.
   - On-screen text: `NO TEETH`
@@ -254,9 +256,9 @@
 
 ## EP13 — Tue 29 Dec — Wrong pipe · format: character drama (the epiglottis as a railway switch operator)
 - **Titles:**
-  1. Why Food Goes Down the Wrong Pipe 😵 (recommended)
-  2. The Tiny Trapdoor Inside Your Throat 😵
-  3. What Happens When You Swallow Wrong 😵
+  1. Your Throat Has a Secret Trapdoor! 😵 (recommended: owner's hook style)
+  2. Food Went Down the Wrong Pipe? Blame This! 😵
+  3. Why Food Goes Down the Wrong Pipe 😵 (searchable fallback)
 - **Frame 0:**
   - Cross-section of the throat: a crumb character at a fork in the track, one sign `FOOD`, one sign `AIR`, a little flap-gate swinging.
   - On-screen text: `WRONG WAY!`
@@ -282,9 +284,9 @@
 
 ## EP14 — Thu 31 Dec — Black swallower · format: deep-sea mystery reveal (darkness, glow, reveal)
 - **Titles:**
-  1. This Fish Swallows Fish Bigger Than Itself 😱 (recommended)
-  2. The Fish With the Biggest Gulp in the Ocean 😱
-  3. How This Tiny Fish Eats Giants 😱
+  1. This Fish Swallows Fish Bigger Than Itself! 😱 (recommended: owner's hook style)
+  2. This Tiny Fish Literally Eats Giants! 😱
+  3. The Black Swallower Fish Explained 😱 (searchable fallback)
 - **Frame 0:**
   - A small dark fish, its belly stretched into a huge glowing balloon with a much longer fish curled inside.
   - On-screen text: `HOW?!`
@@ -310,9 +312,9 @@
 
 ## EP15 — Sat 2 Jan — Flamingo · format: transformation (grey chick → pink adult)
 - **Titles:**
-  1. Flamingos Aren't Born Pink 🦩 (recommended)
-  2. Why Flamingos Are Pink (It's Their Food) 🦩
-  3. How Flamingos Turn Pink 🦩
+  1. Flamingos Aren't Born Pink! 🦩 (recommended: owner's hook style)
+  2. Flamingos Are Pink Because of Their Food! 🦩
+  3. Why Flamingos Are Pink 🦩 (searchable fallback)
 - **Frame 0:**
   - A fluffy grey chick and a hot-pink adult side by side, the adult's head upside down in water, filtering.
   - On-screen text: `BORN GREY?!`
@@ -348,9 +350,9 @@
 
 ## EP16 — Tue 5 Jan — Python heart · format: power-up transformation (derived from the long video)
 - **Titles:**
-  1. This Snake's Heart Grows After a Big Meal 🐍 (recommended)
-  2. Why a Python's Heart Gets Bigger After Dinner 🐍
-  3. How a Python Digests a Huge Meal 🐍
+  1. This Snake's Heart Grows After Dinner! 🐍 (recommended: owner's hook style)
+  2. A Python's Heart Literally Gets Bigger! 🐍
+  3. Why a Python's Heart Grows After Eating 🐍 (searchable fallback)
 - **Frame 0:**
   - X-ray python with a huge meal bulge; its heart glowing and visibly pumping bigger.
   - On-screen text: `+40%?!`
@@ -373,9 +375,9 @@
 
 ## EP17 — Thu 7 Jan — Owl · format: mystery object (a reverse reveal: find the pellet first, then rewind)
 - **Titles:**
-  1. This Bird Throws Up Its Bones 🦉 (recommended)
-  2. Why Owls Cough Up Their Food 🦉
-  3. What's Inside an Owl Pellet? 🦉
+  1. This Bird Throws Up Bones on Purpose! 🦉 (recommended: owner's hook style)
+  2. Owls Literally Cough Up Their Dinner! 🦉
+  3. Why Owls Cough Up Pellets 🦉 (searchable fallback)
 - **Frame 0:**
   - A grey fuzzy "mystery lump" on a branch with a red ring.
   - On-screen text: `WHAT IS THIS?`

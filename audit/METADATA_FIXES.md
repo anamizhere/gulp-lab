@@ -17,6 +17,7 @@ Applied and verified by API:
 - **SckyD6d9Y8U:** title `Why Milk Beats Water for Spicy Food 🌶️`; scheduled 2026-12-09 14:15 UTC. (The "Water Can't Stop" draft was dropped: Penn State found water reduces the burn too, just less than milk.)
 - **6e2CrzrDnb4:** title `Why Pineapple Bites Your Tongue Back 🍍`; scheduled 2026-12-10 14:30 UTC.
 - **Both:** category 24, sourced descriptions (2 links each), 7 hashtags, 11 tags, containsSyntheticMedia=true (accepted by the API; check it in Studio).
+- **Later on 8 Dec, owner decision:** original titles restored (`Stop Drinking Water After Spicy Food!`, `This Fruit Literally Eats You Back!`) and altered content set to **No**. Schedule, descriptions, hashtags and tags kept.
 - **Production session: do not modify these two.**
 
 ### Original recommendation (superseded)

@@ -25,7 +25,7 @@ Read only the section you need.
 |---|---|---|---|
 | ep001–005 | gum, watermelon, black hole, whale, snake egg | 14–25 Nov | old 2D kit (lost); gum 91.6% viewed with captions |
 | (AI) | mint, popcorn, 3 AM brain, vinegar egg, cardiac ×3 | 30 Nov–7 Dec | AI-image style: never again; altered content = Yes (set 8 Dec) |
-| (AI, held) | spicy/water, pineapple | private, schedule cancelled 8 Dec | remake in v2 later |
+| (AI) | spicy/water, pineapple | scheduled 9 Dec 14:15 and 10 Dec 14:30 UTC (owner decision) | owner's original Gemini titles; altered content = No (owner decision); do not modify |
 | EP06→ | see `audit/CALENDAR_30_DAYS.md` | from 12 Dec | v2 |
 
 ## 1. Channel promise and identity
@@ -202,7 +202,10 @@ It appends one line per video to `studio/ANALYTICS.md`, plus one lesson.
 - end-of-video watch ratio < 0.40 → a stronger payoff or loop.
 
 ## 13. Upload package (`out/<ep>_upload.md`)
-- **Titles:** 3 options (recommended first). ≤50 characters, 1 emoji, the plain searchable phrase.
+- **Titles (owner decision, 8 Dec):** bold, eye-catching hook titles, like "This Fruit Literally Eats You Back!" or "Stop Drinking Water After Spicy Food!".
+  - A surprising claim, a command, or "This [animal/thing] …". ≤50 characters, 1 emoji.
+  - It must stay **factually true** (checked against `SOURCES.md`).
+  - Give 3 options (recommended first), plus a searchable fallback. The searchable phrase goes in the description's first line and the tags.
 - **Description:** line 1 = the keyword question; 2 sentences; `Sources:` + 2–5 real links; then **6–8 hashtags**.
   - #shorts + 2 topic + 3–5 niche, researched from the hashtags top videos on that topic use. Never more than 15.
 - **Tags:** 8–12 (main keyword, variants, 1 misspelling, topic, niche, "gulp lab").
