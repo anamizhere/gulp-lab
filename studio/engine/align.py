@@ -4,7 +4,7 @@ def model():
     global _M
     if _M is None:
         from faster_whisper import WhisperModel
-        _M = WhisperModel("small.en", device="cpu", compute_type="int8")
+        _M = WhisperModel("medium.en", device="cpu", compute_type="int8")
     return _M
 
 def load16k(wav):
@@ -27,6 +27,6 @@ def words(wav, prompt=None):
 import re
 NUM = {"60": "sixty", "11": "eleven", "3": "three", "0": "zero", "30": "thirty", "5": "five", "2": "two", "1": "one", "10": "ten", "20": "twenty"}
 def norm(t):
-    t = t.lower().replace("slo-mo", "slowmo").replace("slow-mo", "slowmo").replace("slo -mo", "slowmo").replace("slow mo", "slowmo")
+    t = t.lower().replace("slow -mo", "slowmo").replace("slo-mo", "slowmo").replace("slow-mo", "slowmo").replace("slo -mo", "slowmo").replace("slow mo", "slowmo")
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]
