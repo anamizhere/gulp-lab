@@ -112,7 +112,6 @@ def shot_C(c, T):
         props.sound_word(c, T, ts, "SPLASH!", W / 2, 560, 210, color=hexc("#bfefff"), t_out=ts + .8)
         flash(c, T, ts, .16)
     if T < ts:
-        text(c, "60 FT", 300, 1560, 110, fill=hexc("#ffd83a"), scale=pop(T, wfirst("L3", "sixty"), .2), rot=-6)
         # telestrator dotted trajectory
         marker_stroke(c, [(220, 260), (420, 700), (560, 1250)], T, t0 + .1, .8, sw=8)
 
@@ -153,7 +152,7 @@ def shot_E(c, T):
             c.drawPath(blob(x, y, 80, 60, n=10), P(alpha(hexc("#ff8fb1"), .6)))
             c.drawPath(blob(x, y, 80, 60, n=10), P(hexc("#ffd1e0"), stroke=5))
     props.gulpcam_frame(c, T)
-    text(c, "STOMACH", 260, 1500, 58, fill=hexc("#ffd1e0"), scale=pop(T, t0 + .3, .2))
+    text(c, "STOMACH", 260, 1440, 58, fill=hexc("#ffd1e0"), scale=pop(T, t0 + .3, .2))
     props.number_slam(c, T, TM["x3"] + .1, "3x", "THE STOMACH", y=600, color=hexc("#ffd83a"), t_out=TM["L6"] - .05, size=260)
 
 # ---------------------------------------------------------------- F: freeze-frame telestrator, G: drain
@@ -180,7 +179,7 @@ def shot_F(c, T):
     marker_stroke(c, pts, T, t0 + .35, .5)
     text(c, "FISH", 560, 760, 72, fill=hexc("#ffe14d"), scale=pop(T, t0 + .5, .2))
     marker_stroke(c, [(220, 1130), (500, 1110), (800, 1135), (980, 1105)], T, TM["L6"] + 1.2, .45, color=hexc("#7fe3ff"))
-    text(c, "WATER", 860, 1220, 64, fill=hexc("#7fe3ff"), scale=pop(T, TM["L6"] + 1.4, .2))
+    text(c, "WATER", 760, 1220, 64, fill=hexc("#7fe3ff"), scale=pop(T, TM["L6"] + 1.4, .2))
 
 def shot_G(c, T):
     t0, t1 = TM["L7"], TM["L8"]

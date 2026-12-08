@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "captions_no_overlap_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Frame 0: pouch+head ~70% of frame, fish wriggling, water spilling; 'GULP IN 3...' (3 words) fades by 2.4 s. Re-hooks at 3.5 replay, 5.1 dive, 7.5 splash, 9.9 11 L slam, 11.4 GULP-CAM, 13.5 freeze, 16.5 drain, 19.4 twist (62%), 20.6 gull, 25.4 GULP, 27.6 0 chews, 29.4 loop line. Captions hidden during slams; labels moved out of right/bottom safe zones. Headfirst swallow shown visually only (weak sources), not narrated. First v2 episode; format slow-mo replay. New: pelican, gull, fish, replay banner, GULP-CAM frame. Checked 8 Dec."
+}

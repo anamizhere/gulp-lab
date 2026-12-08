@@ -95,6 +95,27 @@ def cmd_align(d):
         print(f"{lid} {'OK ' if ok else 'DIFF'} {res[lid]['dur']:.2f}s | {heard}")
     json.dump(res, open(B(d, "align.json"), "w"), indent=1)
 
+def script_words(text, heard):
+    """Script wording with Whisper timing: align normalised tokens, interpolate unmatched words."""
+    from engine import align
+    import difflib
+    toks = text.replace("...", "... ").split()
+    tn = [(align.norm(x) or [""])[0] for x in toks]
+    hn = [(align.norm(w["w"]) or [""])[0] for w in heard]
+    sm = difflib.SequenceMatcher(None, tn, hn)
+    mp = {a: b for blk in sm.get_matching_blocks() for a, b in zip(range(blk.a, blk.a + blk.size), range(blk.b, blk.b + blk.size))}
+    out = []
+    t0 = heard[0]["s"] if heard else 0; t1 = heard[-1]["e"] if heard else 1
+    for i, tok in enumerate(toks):
+        if i in mp: s, e = heard[mp[i]]["s"], heard[mp[i]]["e"]
+        else:
+            prev = max([j for j in mp if j < i], default=None); nxt = min([j for j in mp if j > i], default=None)
+            ps = heard[mp[prev]]["e"] if prev is not None else t0; ns = heard[mp[nxt]]["s"] if nxt is not None else t1
+            lo = prev if prev is not None else -1; hi = nxt if nxt is not None else len(toks)
+            k = (i - lo) / (hi - lo); s = ps + (ns - ps) * (k - 0.5 / (hi - lo)); e = s + (ns - ps) / (hi - lo)
+        out.append({"w": tok, "s": s, "e": e})
+    return out
+
 def cmd_timeline(d):
     import soundfile as sf, numpy as np
     S = load(d, "script"); A = json.load(open(B(d, "align.json")))
@@ -103,7 +124,7 @@ def cmd_timeline(d):
     for lid, text, note in S.LINES:
         a, sr = sf.read(B(d, "lines", f"{lid}_trim.wav"))
         lines[lid] = {"s": round(t, 3), "e": round(t + len(a) / sr, 3), "text": text}
-        for i, w in enumerate(A[lid]["words"]):
+        for i, w in enumerate(script_words(text, A[lid]["words"])):
             words.append({"line": lid, "i": i, "w": w["w"], "s": round(t + w["s"], 3), "e": round(t + w["e"], 3)})
         chunks.append((t, a)); t += len(a) / sr + gaps.get(lid, 0.22)
     end = getattr(S, "END", None) or round(t - gaps.get(S.LINES[-1][0], 0.22) + getattr(S, "TAIL", 0.5), 2)
@@ -158,8 +179,9 @@ def cmd_listen(d):
 
 def cmd_mux(d):
     ep = os.path.basename(d); os.makedirs(OUT, exist_ok=True); out = os.path.join(OUT, f"{ep}.mp4")
+    TL0 = json.load(open(B(d, "timeline.json")))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", B(d, "video.mp4"), "-i", B(d, "mix.wav"), "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out], check=True)
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{TL0['frames'] / 30:.4f}", "-movflags", "+faststart", out], check=True)
     pr = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=nb_read_frames,r_frame_rate,width,height",
                          "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip()
     ln = subprocess.run(["ffmpeg", "-i", out, "-af", "loudnorm=print_format=summary", "-f", "null", "-"], capture_output=True, text=True).stderr

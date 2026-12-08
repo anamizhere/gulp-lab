@@ -3,6 +3,7 @@ import re
 from engine.lib import *
 STOP = set("a an the and or but so to of in on at it its it's is are was this that with up from by for be just now what who who's how".split())
 YELLOW = hexc("#ffd83a")
+DISPLAY = {"sixty": "60", "three": "3", "eleven": "11", "zero": "0"}
 
 def chunks(words, max_words=3, max_chars=16):
     out, cur = [], []
@@ -39,6 +40,7 @@ def draw(c, T, cap_chunks, hide=(), y=1320, size=78, keys=(), upper=True):
     for ch in cap_chunks:
         if ch["s"] - 0.02 <= T <= ch["e"]:
             ws = [re.sub(r"[“”\"]", "", w) for w in ch["words"]]
+            ws = [DISPLAY.get(re.sub(r"[^\w]", "", w).lower(), None) and DISPLAY[re.sub(r"[^\w]", "", w).lower()] + re.sub(r"[\w']", "", w) or w for w in ws]
             ws = [w.upper() if upper else w for w in ws]
             ki = key_index(ch["words"], keys)
             k = back(seg(T, ch["s"] - 0.02, ch["s"] + 4 / 30), 2.2)
