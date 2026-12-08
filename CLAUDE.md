@@ -33,6 +33,7 @@ Read only the section you need.
 - 8 Dec 2026: voice = **Gemini `Laomedeia` (female)**, owner-approved. Kokoro `af_heart` only as fallback.
 - 8 Dec 2026: **no word-by-word narration on screen** (auto-dubbing ON, 21 languages). Only a few English words to point something out (§5). Applies to every upcoming episode.
 - 8 Dec 2026: owner authorises the production session to **schedule uploads itself** (private + `publishAt` at the calendar slot, then verify) without waiting for input, **only after** every item of §11 passes. Never publish below the bar; slip the date instead. Every episode must be unique (format, characters, structure): no repeated or mass-produced content.
+- 8 Dec 2026: owner delegates playlist choice to the production session. Rule: animal episodes and plant episodes that catch an animal (e.g. EP08 flytrap) → `Animals That Gulp 🐾`; body episodes → `Inside Your Body 🫁`. Create `Plants & Nature That Gulp 🌿` only once ≥2 plant/nature episodes exist (then add both); no single-video playlists.
 
 ## 1. Channel promise and identity
 - **The promise:** *something gets gulped, and we show you how* (animals 60%, your body 30%, plants/nature 10%).
