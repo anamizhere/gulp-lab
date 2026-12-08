@@ -26,7 +26,7 @@ def episode_frame(d, load):
 
     def f(T):
         END = TL["end"]
-        Tm = T % END if T >= END else T
+        Tm = max(0.0, T - END) if T >= END - 1e-3 else T   # END is rounded to 4 dp: wrap frames/30 too
         n = 1
         for a, b, k in mblur:
             if a <= Tm <= b: n = k

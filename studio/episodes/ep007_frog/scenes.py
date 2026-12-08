@@ -55,7 +55,7 @@ def shot_A(c, T):
         chars.frog_front(c, W / 2, 1060, 1.0, T, sink=sink, legs_out=legs, throat=.25 + .35 * sink, look=(.1, .4), cheeks=.5)
     for i, x in enumerate((60, 1010)): props.reed_fg(c, T, x, 760 + 120 * i, seed=i)
     # hook text, top third, ≤5 words, gone by 2.4 s
-    if T >= 0:
+    if T > -0.2:   # the hook pops in from -0.2 s, so it is already growing at the loop seam
         a = 1 - seg(T, 2.1, 2.4)
         text(c, "EYES IN?!", W / 2, 400, 150, fill=hexc("#ffd83a"), scale=max(pop(T, -0.2, .25), .0) if T > -0.2 else 0, a=a, rot=-4,
              name="Bangers-Regular.ttf")
@@ -63,7 +63,9 @@ def shot_A(c, T):
         red_arrow(c, 830, 470, 750, 600, T, 0.35)
     else:
         ey = 1060 - 40 + 10 * sink - 200 + 112 * .75 * sink
-        red_ring(c, W / 2 + 230 * z, H / 2 + 40 + (ey - 1000) * z, 150 * z, T, TM["watch"] - TM["END"])
+        ra = 1 - seg(T, -0.45, -0.2)
+        if ra > 0 and T <= -0.2:
+            with layer_alpha(c, ra): red_ring(c, W / 2 + 230 * z, H / 2 + 40 + (ey - 1000) * z, 150 * z, T, TM["watch"] - TM["END"])
 
 def pulse(t, t0, dur):
     return math.sin(math.pi * seg(t, t0, t0 + dur))
