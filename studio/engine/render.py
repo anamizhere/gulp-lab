@@ -41,7 +41,7 @@ def episode_frame(d, load):
             img = one(Tm); s2 = surf; c = surf.getCanvas()
         # global overlays (not motion-blurred): captions, vignette, grain
         if getattr(S, "VIGNETTE", True): vignette(c, getattr(S, "VIGNETTE_STRENGTH", 0.5))
-        CAP.draw(c, Tm, caps, hide=hide, keys=keys)
+        if getattr(S, "CAPTIONS", False): CAP.draw(c, Tm, caps, hide=hide, keys=keys)   # owner rule 8 Dec: no narration captions
         if hasattr(S, "overlay"): S.overlay(c, Tm, ctx)
         grain(c, Tm, getattr(S, "GRAIN", 0.045))
         return s2.makeImageSnapshot()

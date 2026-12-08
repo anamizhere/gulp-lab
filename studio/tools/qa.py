@@ -5,6 +5,11 @@ import os, sys, json, subprocess, importlib.util
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE)
 from tools import lint_upload
 
+def load_scenes(d):
+    src = open(os.path.join(d, "scenes.py")).read()
+    class M: CAPTIONS = "CAPTIONS = True" in src.replace(" ", "").replace("CAPTIONS=True", "CAPTIONS = True")
+    return M
+
 def run(ep):
     d = [os.path.join(HERE, "episodes", x) for x in sorted(os.listdir(os.path.join(HERE, "episodes"))) if x.startswith(ep)][0]
     name = os.path.basename(d); out = os.path.join(HERE, "out"); R = {}
@@ -27,6 +32,7 @@ def run(ep):
     wc = sum(len(t.split()) for _, t, _ in S.LINES); R["words_65_95"] = 65 <= wc <= 95
     al = json.load(open(os.path.join(d, "build", "align.json")))
     R["voice_heard_ok"] = all(v.get("match") or v.get("accepted") for v in al.values())
+    R["no_captions_flag"] = not getattr(load_scenes(d), "CAPTIONS", False)
     R["sources_md"] = os.path.exists(os.path.join(d, "SOURCES.md"))
     R["upload_lint"] = not lint_upload.check(os.path.join(out, f"{name}_upload.md"))[0]
     R["thumbnail"] = os.path.exists(os.path.join(out, f"{name}_thumbnail.png"))
@@ -34,7 +40,7 @@ def run(ep):
     R["loop_seamless"] = loop.get("pass", False)
     man = os.path.join(d, "QA_MANUAL.json")
     M = json.load(open(man)) if os.path.exists(man) else {}
-    for k in ["frame0_mid_action_subject_60_80", "hook_text_<=5_words_gone_2.5s", "rehook_every_<=7s", "twist", "captions_no_overlap_safe_zones",
+    for k in ["frame0_mid_action_subject_60_80", "hook_text_<=5_words_gone_2.5s", "rehook_every_<=7s", "twist", "no_narration_captions_labels_safe_zones",
               "two_sources_per_claim", "no_brands_or_copied", "format_differs_from_previous", "new_character_or_prop"]:
         R["manual:" + k] = bool(M.get(k))
     R["pass"] = all(v for k, v in R.items() if not k.startswith("_"))

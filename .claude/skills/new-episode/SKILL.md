@@ -5,7 +5,7 @@ description: Produce the next Gulp Lab Short end to end (facts, script, TTS, ani
 
 # New episode pipeline (Gulp Lab v2)
 
-Manual: `CLAUDE.md` (§3 story, §4 visuals, §5 captions, §6 voice, §7 sound, §8 facts, §11 done, §13 upload).
+Manual: `CLAUDE.md` (§3 story, §4 visuals, §5 on-screen words, §6 voice, §7 sound, §8 facts, §11 done, §13 upload).
 Kit: `studio/`. One episode per session. Commit + push (main and session branch) after every milestone.
 
 ## 0. Setup (skip what is already done)
@@ -47,11 +47,14 @@ Kit: `studio/`. One episode per session. Commit + push (main and session branch)
 - [ ] Commit + push. SendUserFile MP4 + thumbnail + upload.md; ask the owner to listen once.
 - [ ] Update CLAUDE.md §0 and `studio/TOPICS.md`. Upload to YouTube only if the owner asks (private + publishAt, verify).
 
+## Owner rule (8 Dec 2026): NO narration captions
+- Auto-dubbing is on (21 languages). Never put word-by-word narration on screen. Only a few English words to point something out (labels, sound words, numbers, ≤5-word hook). Scenes must not set `CAPTIONS = True`.
+
 ## Lessons from EP06 (read before starting)
 - Start: `python studio/setup.py` then `python studio/build.py doctor` (the env setup script may not have run).
 - Voice: use `build.py <ep> ttswhole` (one directed take of the whole script, split by Whisper) — single-line takes were slow (~2.3 words/s) and rate-limited. `align` compresses pauses to 0.22 s. Target END 25–35 s.
 - `gemini-3.8-flash-tts` often reads the direction prompt aloud: every take is Whisper-verified; split keeps only script words.
-- Alignment uses Whisper `medium.en` (small.en mishears). Captions use script wording with Whisper timing.
+- Alignment uses Whisper `medium.en` (small.en mishears). Word timings (script wording, Whisper timing) are for syncing visuals and SFX, not captions.
 - Listen check: `gemini-3.5-flash` is the reliable judge; others are often 429/503. `gemini-2.5-*` text models are unavailable.
 - Mix: VO 12–14 dB over music (`vo_over_music_db` in `audio --report`); tune `MUSIC_DB` in cues.py.
 - Mux uses an exact `-t` (no `-shortest`), frames must equal END×30.

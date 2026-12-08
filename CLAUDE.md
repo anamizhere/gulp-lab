@@ -31,6 +31,7 @@ Read only the section you need.
 
 ### Owner decisions
 - 8 Dec 2026: voice = **Gemini `Laomedeia` (female)**, owner-approved. Kokoro `af_heart` only as fallback.
+- 8 Dec 2026: **no word-by-word narration on screen** (auto-dubbing ON, 21 languages). Only a few English words to point something out (§5). Applies to every upcoming episode.
 - 8 Dec 2026: owner authorises the production session to **schedule uploads itself** (private + `publishAt` at the calendar slot, then verify) without waiting for input, **only after** every item of §11 passes. Never publish below the bar; slip the date instead. Every episode must be unique (format, characters, structure): no repeated or mass-produced content.
 
 ## 1. Channel promise and identity
@@ -100,15 +101,11 @@ Read only the section you need.
   - added to `engine/chars.py` and never rewritten.
   - Each episode adds ≥1 new character or prop.
 
-## 5. Captions and on-screen words
-- **Punch captions are ON.**
-  - 1–3 words per chunk, synced from whisper word times.
-  - Centre x; baseline y 1180–1420.
-  - 64–80 px, white with a dark stroke; the key word (noun or number) in yellow.
-  - Pop-in over 4 frames.
-- **Hide captions** while a big label or number slam is on screen, so they never overlap.
-- **Other on-screen English:** only key labels, sound words (`GULP!`, `SNAP!`) and numbers.
-- *Why:* auto-dubbing for Shorts is unconfirmed, our best-retaining video had captions, and the leaders use them. Revisit only if the owner confirms in Studio that Shorts receive dubs.
+## 5. On-screen words (owner rule, 8 Dec 2026: NO narration captions)
+- **No word-by-word narration captions, ever.** YouTube auto-dubbing is ON (21 languages): the channel is not English-only, so on-screen text must not depend on English narration.
+- **Allowed English on screen:** only a few words to point something out: key labels, sound words (`GULP!`, `SNAP!`), numbers, and the ≤5-word hook. Keep them short and sparse; tell the story with pictures, arrows, rings and numbers.
+- The renderer draws no captions unless a scene sets `CAPTIONS = True` (never do that).
+- Labels and numbers: Lilita One / Bangers, white with a dark stroke, key word in yellow, pop-in with overshoot.
 
 ## 6. Voice
 - **Default: Gemini TTS**, chosen by the owner from 3 samples (`studio/assets/voice/samples/`).
@@ -184,7 +181,7 @@ python studio/build.py <ep> all     # tts→align→timeline→audio→render→
 - [ ] Frame 0: mid-action, subject at 60–80%, ≤5 hook words.
 - [ ] Line 1 ≤9 words.
 - [ ] A re-hook every ≤7 s and a twist.
-- [ ] Captions synced, nothing overlapping, safe zones respected.
+- [ ] No narration captions (owner rule); only sparse labels/numbers; nothing overlapping; safe zones respected.
 - [ ] Loop check passed.
 - [ ] Listen check: all scores ≥8.
 - [ ] Two sources per claim.
