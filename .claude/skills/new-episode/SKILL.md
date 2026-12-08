@@ -46,3 +46,16 @@ Kit: `studio/`. One episode per session. Commit + push (main and session branch)
 - [ ] Definition of done (CLAUDE.md §11) all ticked.
 - [ ] Commit + push. SendUserFile MP4 + thumbnail + upload.md; ask the owner to listen once.
 - [ ] Update CLAUDE.md §0 and `studio/TOPICS.md`. Upload to YouTube only if the owner asks (private + publishAt, verify).
+
+## Lessons from EP06 (read before starting)
+- Start: `python studio/setup.py` then `python studio/build.py doctor` (the env setup script may not have run).
+- Voice: use `build.py <ep> ttswhole` (one directed take of the whole script, split by Whisper) — single-line takes were slow (~2.3 words/s) and rate-limited. `align` compresses pauses to 0.22 s. Target END 25–35 s.
+- `gemini-3.8-flash-tts` often reads the direction prompt aloud: every take is Whisper-verified; split keeps only script words.
+- Alignment uses Whisper `medium.en` (small.en mishears). Captions use script wording with Whisper timing.
+- Listen check: `gemini-3.5-flash` is the reliable judge; others are often 429/503. `gemini-2.5-*` text models are unavailable.
+- Mix: VO 12–14 dB over music (`vo_over_music_db` in `audio --report`); tune `MUSIC_DB` in cues.py.
+- Mux uses an exact `-t` (no `-shortest`), frames must equal END×30.
+- Never hand-edit QA/align results to pass a gate; fix the cause.
+- Scratchpad files can vanish: keep scripts in `studio/tools/`, logs in `episodes/<ep>/build/`.
+- Upload (owner-authorised after QA PASS): `python studio/tools/yt_upload.py <ep_dir_name> --publish-at <slot> --playlist <id from studio/playlists.json>`; then send_later for the comment post (+10 min), 48 h and 7-day stats.
+- Commit the final voice lines to `episodes/<ep>/voice/`.
