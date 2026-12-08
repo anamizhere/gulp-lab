@@ -131,7 +131,12 @@ def cmd_loop(d):
     import numpy as np
     TL = json.load(open(B(d, "timeline.json"))); f = frame_fn(d)
     a = render.to_np(f(0.0)).astype(float); b = render.to_np(f(TL["frames"] / 30.0)).astype(float); c = render.to_np(f((TL["frames"] - 1) / 30.0)).astype(float)
-    print(f"loop: |f(END)-f(0)| mean {np.abs(a-b).mean():.2f} (want <1.0) | |f(N-1)-f(0)| mean {np.abs(a-c).mean():.2f} (one-frame motion)")
+    d0 = np.abs(a - b).mean(); d1 = np.abs(a - c).mean()
+    # neighbour-frame motion elsewhere, for comparison: the seam should look like any other frame step
+    e = render.to_np(f(1 / 30.0)).astype(float); dn = np.abs(a - e).mean()
+    ok = d0 < 1.0 and d1 <= max(2.5 * dn, 6.0)
+    json.dump({"end_vs_0": round(d0, 3), "last_vs_0": round(d1, 3), "f1_vs_0": round(dn, 3), "pass": bool(ok)}, open(B(d, "loop.json"), "w"))
+    print(f"loop: f(END)~f(0) {d0:.2f} | f(N-1)->f(0) step {d1:.2f} vs f(0)->f(1) step {dn:.2f} -> {'PASS' if ok else 'FAIL'}")
 
 def doctor():
     for b in ["ffmpeg", "fluidsynth"]: print(b, bool(shutil.which(b)))
@@ -158,6 +163,8 @@ if __name__ == "__main__":
     elif c == "thumb": cmd_thumb(d)
     elif c == "lint": cmd_lint(d)
     elif c == "loop": cmd_loop(d)
+    elif c == "qa":
+        from tools import qa; qa.run(os.path.basename(d)[:5])
     elif c == "all":
         for step in ["tts", "align", "timeline", "audio", "render", "mux", "sheet", "listen", "loop", "lint"]:
             print(f"== {step}")
