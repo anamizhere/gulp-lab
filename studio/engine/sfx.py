@@ -175,3 +175,44 @@ def stretch(d=.5, seed=36):
     cr = bp(noise(d, seed), 1500, 4000) * (np.random.default_rng(seed).random(len(t)) > .995) * 3
     return norm(reverb((x + cr).astype(np.float32), .15, .4), .7)
 LIB.update(tongue=tongue_snap, chirp=cricket_chirp, xray=xray_on, squelch=squelch, clunk=clunk, ding=ding, stretch=stretch)
+
+# ------------------------------------------------------------------ EP08 sounds
+def count_blip(n=1, seed=41):
+    """signature 'count' blip: electric zap + glassy two-tone beep; pitch rises with the count n (1..5)."""
+    f = 660 * 2 ** ((n - 1) * 3 / 12); d = .32; t = t_(d)
+    tone = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.5 * t) * (t > .07)) * np.exp(-t * 9)
+    zap = bp(noise(.05, seed + n), 2500, 8000) * env(int(.05 * SR), .0005, .015) * .6
+    buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * np.exp(-t * 30) * .15
+    y = (tone + buzz).astype(np.float32); y[:len(zap)] += zap
+    return norm(reverb(y, .2, .5), .7)
+def trap_clamp(seed=42):
+    """trap snap: leafy whip-crack + woody clamp thump + rattle of the interlocking teeth."""
+    d = .6; t = t_(d)
+    whip = hp(noise(.05, seed), 1500) * env(int(.05 * SR), .0005, .02) * 1.2
+    thump = np.sin(2 * np.pi * np.cumsum(np.linspace(180, 60, len(t))) / SR) * env(len(t), .001, .12, 3)
+    r = np.random.default_rng(seed); rat = np.zeros(len(t), np.float32)
+    for i in range(10):
+        s = int((.03 + i * .022 + .006 * r.random()) * SR); k = bp(noise(.012, seed + i), 1800, 5200) * env(int(.012 * SR), .0003, .004)
+        rat[s:s + len(k)] += k * (1 - i / 11)
+    y = pad(whip, d); y += thump.astype(np.float32) * .9 + rat * .7
+    return norm(reverb(y, .18, .5), .95)
+def fly_buzz(d=1.2, seed=43, doppler=0.15):
+    """fly buzz: ~200 Hz saw-ish wingbeat tone with a little vibrato and amplitude flutter."""
+    t = t_(d); f = 210 * (1 + doppler * np.sin(np.pi * t / d - np.pi / 2)) + 6 * np.sin(2 * np.pi * 7 * t)
+    ph = np.cumsum(f) / SR; x = (2 * (ph % 1) - 1) * (1 + .3 * np.sin(2 * np.pi * 31 * t))
+    x = bp(x.astype(np.float32), 180, 2600) * np.sin(np.pi * t / d) ** .6
+    return norm(reverb(x.astype(np.float32), .1, .3), .5)
+def tick_tock(n=4, bpm=108, seed=44):
+    """clock tension tick-tock (woodblock-ish, synthesised)."""
+    sp = 60 / bpm; out = np.zeros(int((n * sp + .2) * SR), np.float32)
+    for i in range(n):
+        f = 1500 if i % 2 == 0 else 1150; d = .05; t = t_(d)
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t * 90) + hp(noise(d, seed + i), 3000) * np.exp(-t * 200) * .3
+        s = int(i * sp * SR); out[s:s + len(x)] += x.astype(np.float32)
+    return norm(out, .5)
+def timelapse(d=1.6, seed=45):
+    """time-lapse swoosh: filtered noise sweeping up and down + shimmering tremolo."""
+    x = noise(d, seed); y = sweep_bp(x, 400, 4000, q=3) ; t = t_(d)
+    y = y[:len(t)] * (np.sin(np.pi * t / d) ** 1.2) * (1 + .5 * np.sin(2 * np.pi * 12 * t))
+    return norm(reverb(y.astype(np.float32), .3, .8), .6)
+LIB.update(blip=count_blip, clamp=trap_clamp, buzz=fly_buzz, ticktock=tick_tock, timelapse=timelapse)

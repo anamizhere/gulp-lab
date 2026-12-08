@@ -503,3 +503,187 @@ def frog_side(c, x, y, s, T, sink=0.0, mouth=0.0, tongue=None, xray=False, prey_
     c.drawCircle(70, -300 + sq, 44, P(shade(FRG["skin"], -.25))); c.drawCircle(70, -300 + sq, 44, P(OUT, stroke=5))
     frog_eye(c, eye_c[0], -410 + sq, 86, T, sink=sink, look=look, seed=seed)
     c.restore()
+
+# ------------------------------------------------------------------ Venus flytrap + fly  (EP08)
+VFT = {"out": hexc("#5fae3a"), "dark": hexc("#2c6a22"), "lip": hexc("#c6e86a"), "face": hexc("#d8283a"), "face_dk": hexc("#7a0d22"),
+       "gland": hexc("#ff8a7a"), "tooth": hexc("#b9e25a"), "hair": hexc("#ffe7b0"), "rim": hexc("#f6ff9a"), "line": hexc("#1a2414")}
+
+def _vft_teeth(c, R, h, up, n, T, seed, k_open, inter=0.0):
+    """Cilia ('teeth') along a lobe rim: half-ellipse of half-width R, height h (up=-1 upper lobe, +1 lower).
+    Open: they splay outwards along the normal; closed (k_open->0): they point across the seam and interlock."""
+    pts = []
+    for i in range(n):
+        t = math.pi * (i + .5) / n
+        x, y = R * math.cos(t), up * h * math.sin(t)
+        nx, ny = math.cos(t) * max(h, 1) / R, up * math.sin(t)          # outward normal (unnormalised)
+        L = math.hypot(nx, ny); nx, ny = nx / L, ny / L
+        # closed: cross the seam (point toward the other lobe), offset half a tooth so they interlock
+        cv = (math.cos(t) * .25, -up * 1.0)
+        L2 = math.hypot(*cv); dx, dy = lerp(cv[0] / L2, nx, k_open), lerp(cv[1] / L2, ny, k_open)
+        L3 = math.hypot(dx, dy); dx, dy = dx / L3, dy / L3
+        ln = R * (.30 + .05 * math.sin(i * 2.7 + seed)) * (1 + .06 * math.sin(T * 3 + i))
+        sx = x + (R / n) * .5 * inter * up
+        tip = (sx + dx * ln + 6 * math.sin(T * 2 + i), y + dy * ln)
+        mid = (sx + dx * ln * .55 + nx * 8, y + dy * ln * .55 + ny * 8)
+        pts.append(((sx, y), mid, tip))
+    for base, mid, tip in pts:
+        pth = smooth_path([base, mid, tip], closed=False)
+        c.drawPath(pth, P(VFT["line"], stroke=13)); c.drawPath(pth, P(VFT["tooth"], stroke=7))
+        c.drawCircle(*tip, 3, P(VFT["rim"]))
+
+def flytrap_head(c, x, y, s, T, open_=1.0, hairs_lit=(), eyes=True, look=(0, 0), squint=0.0, seed=0, juices=0.0, xray=None, shake_=0.0, glow=0.0):
+    """Venus flytrap trap ('head'), 3/4 front 'mouth' view; origin = hinge centre; s=1 ≈ 560 px wide.
+    open_ 1 = wide open (red faces + 3 trigger hairs each), 0 = shut (green pod, interlocked teeth).
+    hairs_lit: indices 0..5 of glowing trigger hairs. xray: None or a draw(c) callback for GULP-CAM (pod wall goes see-through).
+    juices 0..1: digestive fluid level inside (shown in x-ray). eyes: two small eyes on the top of the upper lobe."""
+    c.save(); c.translate(x + shake_ * math.sin(T * 70), y); c.scale(s, s)
+    R = 280; k = clamp(open_); kk = smooth(k)
+    hu, hl = R * .78 * kk, R * .52 * kk                    # visible heights of upper / lower red faces
+    breathe = 1 + .012 * math.sin(T * 2.1 + seed)
+    c.scale(breathe, 1 / breathe)
+    contact_shadow(c, 0, R * .62, R * 1.6, 60, .25)
+    # --- pod (outer green of both lobes); seen fully when shut, as a backing lip when open
+    pod_h = lerp(R * .50, R * .18, kk)
+    up_back = skia.Path(); up_back.addOval(skia.Rect.MakeLTRB(-R * 1.06, -max(hu, pod_h) * 1.12 - 18, R * 1.06, max(hu, pod_h) * .35))
+    lo_back = skia.Path(); lo_back.addOval(skia.Rect.MakeLTRB(-R * 1.04, -max(hl, pod_h) * .3, R * 1.04, max(hl, pod_h) * 1.12 + 16))
+    shaded(c, lo_back, shade(VFT["out"], -.12), light=(-.3, .5), rim=VFT["rim"], rim_w=9, outline=VFT["line"], ow=7, gloss=False)
+    shaded(c, up_back, VFT["out"], light=(-.35, -.7), rim=VFT["rim"], rim_w=10, outline=VFT["line"], ow=7, gloss=False)
+    gl = -max(hu, pod_h) * .8
+    c.drawOval(skia.Rect.MakeXYWH(-R * .75, gl - 10, R * .4, 26), P(alpha(skia.ColorWHITE, .28), blur=8))
+    # veins on the outside
+    for i in range(7):
+        a = math.pi * (.12 + i * .127)
+        c.drawLine(0, -6, R * .95 * math.cos(a), -max(hu, pod_h) * 1.0 * math.sin(a), P(alpha(VFT["dark"], .35), stroke=4))
+    if xray is not None and k < .2:
+        # GULP-CAM: shut pod becomes see-through: prey + rising juices inside
+        win = skia.Path(); win.addOval(skia.Rect.MakeLTRB(-R * .92, -pod_h * .95, R * .92, pod_h * .95))
+        c.save(); c.clipPath(win, doAntiAlias=True)
+        c.drawPath(win, P(alpha(hexc("#3a0816"), .92)))
+        xray(c)
+        if juices > 0:
+            lvl = pod_h * .95 - 2 * pod_h * .95 * juices
+            jp = skia.Path(); jp.moveTo(-R, lvl)
+            for i in range(21):
+                xx = -R + i * R / 10; jp.lineTo(xx, lvl + 10 * math.sin(T * 5 + i * .9))
+            jp.lineTo(R, R); jp.lineTo(-R, R); jp.close()
+            c.drawPath(jp, P(alpha(hexc("#b8ff4a"), .55)))
+            r = rng(seed + 44)
+            for i in range(14):   # bubbles in the juice
+                bx = -R * .8 + 1.6 * R * r.random(); by = pod_h - ((T * 60 * (1 + r.random()) + 200 * r.random()) % (pod_h * 2 * juices + 1))
+                if by > lvl: c.drawCircle(bx, by, 4 + 6 * r.random(), P(alpha(hexc("#f4ffc8"), .8), stroke=3))
+        c.restore()
+        c.drawPath(win, P(alpha(hexc("#bff3ff"), .8), stroke=6))
+    # --- faces (red interior) with glands, nectar lip and trigger hairs
+    if kk > .02:
+        for up, h in ((1, hl), (-1, hu)):
+            f = skia.Path(); f.addArc(skia.Rect.MakeLTRB(-R, -h, R, h), 0 if up > 0 else 180, 180); f.close()
+            c.drawPath(f, rad((0, up * h * .25), R, [VFT["face"], shade(VFT["face"], -.15), VFT["face_dk"]], [0, .6, 1]))
+            c.drawPath(f, P(alpha(VFT["lip"], .9), stroke=16))       # nectar rim
+            r = rng(seed + 7 + up)
+            for i in range(34):    # glands
+                t = math.pi * r.random(); rr = .2 + .72 * math.sqrt(r.random())
+                c.drawCircle(R * rr * math.cos(t), up * h * rr * math.sin(t), 4 + 3 * r.random(), P(alpha(VFT["gland"], .7)))
+            # crease shadow toward the hinge + far-lobe tint (depth)
+            c.save(); c.clipPath(f, doAntiAlias=True)
+            c.drawRect(skia.Rect.MakeLTRB(-R, -h if up < 0 else 0, R, h if up > 0 else 0),
+                       lin((0, 0), (0, up * h), [alpha(hexc("#2a0010"), .75), alpha(hexc("#2a0010"), 0)], [0, .45]))
+            if up < 0: c.drawRect(skia.Rect.MakeLTRB(-R, -h, R, 0), P(alpha(hexc("#ff9a7a"), .08)))
+            c.restore()
+            c.drawPath(f, P(VFT["line"], stroke=6))
+            # trigger hairs: 3 per face
+            for j in range(3):
+                idx = j + (0 if up > 0 else 3)
+                hx = (-.42 + .42 * j) * R; hy = up * h * (.42 + .08 * (j % 2))
+                L = 82 * kk; lit = idx in hairs_lit
+                sway = 4 * math.sin(T * 6 + idx)
+                tipx, tipy = hx + sway, hy - up * L
+                if lit: c.drawCircle(tipx, tipy, 30, P(alpha(hexc("#fff36a"), .75), blur=14))
+                c.drawLine(hx, hy, tipx, tipy, P(VFT["line"], stroke=12)); c.drawLine(hx, hy, tipx, tipy, P(hexc("#fff36a") if lit else VFT["hair"], stroke=7))
+                c.drawCircle(hx, hy, 10, P(shade(VFT["face"], .3))); c.drawCircle(hx, hy, 10, P(VFT["line"], stroke=3))
+        # dark seam (hinge) where the faces meet
+        c.drawLine(-R * .98, 0, R * .98, 0, P(VFT["face_dk"], stroke=8))
+    # teeth on both rims
+    _vft_teeth(c, R * 1.02, max(hl, 0) + 4, 1, 15, T, seed, kk, inter=1 - kk)
+    _vft_teeth(c, R * 1.02, max(hu, 0) + 4, -1, 15, T, seed + 3, kk, inter=-(1 - kk))
+    if kk <= .02:
+        c.drawLine(-R * .98, 0, R * .98, 0, P(VFT["line"], stroke=7))
+    # eyes on top of the upper lobe (character)
+    if eyes:
+        ey = -max(hu, pod_h) * 1.12 - 26
+        for i, ex in enumerate((-70, 70)):
+            c.drawCircle(ex, ey + 8, 50, P(VFT["line"]))
+            c.drawCircle(ex, ey + 8, 44, P(VFT["out"]))
+            eye(c, ex, ey, 36, T, look=look, blink_seed=seed + i * .3, lid=squint, iris=hexc("#b01e32"))
+        # little brows that frown when squinting
+        for d in (-1, 1):
+            c.drawLine(d * 105, ey - 46 - 12 * squint, d * 35, ey - 40 + 10 * squint, P(VFT["line"], stroke=10))
+    if glow > 0: c.drawCircle(0, 0, R * 1.2, P(alpha(hexc("#fff36a"), .25 * glow), blur=60))
+    c.restore()
+
+def flytrap_plant(c, x, y, s, T, open_=1.0, head_y=-720, lean=0.0, rosette=True, **kw):
+    """Whole plant: rosette of small traps at the ground (origin = soil level) + one big leaf stalk carrying the hero trap."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    sw = 6 * math.sin(T * 1.2) + lean
+    if rosette:
+        for i, (a, L) in enumerate(((-150, 330), (-30, 320), (-120, 260), (-60, 280), (-170, 220), (-10, 230))):
+            ar = math.radians(a + 4 * math.sin(T + i)); ex, ey_ = math.cos(ar) * L, math.sin(ar) * L * .45
+            leaf = smooth_path([(0, 0), (ex * .5 - 18, ey_ * .5 - 10), (ex, ey_), (ex * .5 + 18, ey_ * .5 + 10)], tension=.5)
+            shaded(c, leaf, shade(VFT["out"], -.15), rim=VFT["rim"], rim_w=5, outline=VFT["line"], ow=5, gloss=False)
+            mini = 0.16 + .03 * (i % 3)
+            flytrap_head(c, ex, ey_ - 10, mini, T, open_=.85, eyes=False, seed=i + 10)
+    hx, hy = sw * 2.2, head_y
+    stalk = smooth_path([(-26, 0), (-20 + sw * .6, hy * .5), (hx - 70, hy + 170), (hx + 70, hy + 170), (20 + sw * .6, hy * .5), (26, 0)], tension=.4)
+    shaded(c, stalk, VFT["out"], rim=VFT["rim"], rim_w=7, outline=VFT["line"], ow=6, gloss=False)
+    c.drawPath(smooth_path([(0, 0), (sw * .6, hy * .5), (hx, hy + 150)], closed=False), P(alpha(VFT["dark"], .6), stroke=5))
+    c.restore()
+    flytrap_head(c, x + hx * s, y + (hy + 40) * s, s, T, open_=open_, **kw)
+
+def fly(c, x, y, s, T, rot=0.0, buzz=0.0, kick=0.0, look=(0, 0), fear=0.0, seed=0, xray=False):
+    """Cartoon housefly-style fly, front 3/4 view. s=1 ≈ 200 px wide (with wings). buzz 0..1 wing blur; kick 0..1 flailing legs."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    ph = T * 9 + seed
+    col = hexc("#3a3f4a"); line = hexc("#121218")
+    if xray:
+        g = hexc("#e9fdff")
+        c.drawPath(blob(0, 20, 60, 52, n=10), P(alpha(g, .25))); c.drawPath(blob(0, 20, 60, 52, n=10), P(g, stroke=5))
+        c.drawCircle(0, -40, 44, P(alpha(g, .25))); c.drawCircle(0, -40, 44, P(g, stroke=5))
+        for d in (-1, 1): c.drawLine(d * 40, 40, d * (80 + 20 * math.sin(ph * 2)), 80 + 20 * kick * math.sin(ph * 3), P(g, stroke=5))
+        c.restore(); return
+    # wings (behind): translucent, blurred when buzzing
+    for d in (-1, 1):
+        flapA = math.sin(ph * 6) * 35 * buzz
+        c.save(); c.translate(d * 28, -10); c.rotate(d * (-30 - flapA) - 10 * d)
+        wing = blob(d * 60, -40, 70, 34, n=10, rot=d * .3)
+        c.drawPath(wing, P(alpha(hexc("#dff3ff"), .45 - .2 * buzz), blur=3 + 12 * buzz))
+        c.drawPath(wing, P(alpha(hexc("#ffffff"), .7 - .4 * buzz), stroke=3, blur=buzz * 6))
+        for v in range(3): c.drawLine(d * 10, -30, d * (70 + v * 18), -54 + v * 14, P(alpha(line, .3 - .2 * buzz), stroke=2))
+        c.restore()
+    # legs (6)
+    for i in range(3):
+        for d in (-1, 1):
+            a = math.sin(ph * (2 + kick * 3) + i * 1.7 + d) * (6 + 22 * kick)
+            hip = (d * (18 + i * 6), 10 + i * 18); knee = (d * (62 + i * 8), 10 + i * 26 + a * .5); foot = (d * (78 + i * 10) + a * d * .4, 64 + i * 22 + a)
+            c.drawPath(smooth_path([hip, knee, foot], closed=False, tension=.3), P(line, stroke=7))
+    # abdomen + thorax
+    abd = blob(0, 30, 52, 50, n=12)
+    shaded(c, abd, col, light=(-.4, -.6), rim=hexc("#9fe7ff"), rim_w=7, outline=line, ow=5)
+    for k in range(3): c.drawArc(skia.Rect.MakeXYWH(-46, 6 + k * 16, 92, 30), 20, 140, False, P(alpha(hexc("#1c1f26"), .6), stroke=4))
+    # head with big red compound eyes (with pupils: character)
+    shaded(c, blob(0, -34, 46, 38, n=10), shade(col, .1), rim=hexc("#9fe7ff"), rim_w=6, outline=line, ow=5)
+    for i, d in enumerate((-1, 1)):
+        ex, ey = d * 30, -44
+        c.drawCircle(ex, ey, 31, P(line))
+        c.drawCircle(ex, ey, 27, rad((ex - 8, ey - 10), 34, [hexc("#ff6a5a"), hexc("#c0182a"), hexc("#6a0a14")], [0, .6, 1]))
+        for gx in range(-2, 3):
+            for gy in range(-2, 3):
+                if gx * gx + gy * gy <= 4: c.drawCircle(ex + gx * 8, ey + gy * 8, 2, P(alpha(hexc("#ffb3a8"), .35)))
+        lx, ly = look; px, py = ex + lx * 9, ey + ly * 8
+        pr = 9 + 4 * fear
+        c.drawCircle(px, py, pr, P(hexc("#ffffff"))); c.drawCircle(px + lx * 2, py + ly * 2, pr * .5, P(hexc("#111111")))
+        c.drawCircle(ex - 10, ey - 12, 6, P(alpha(skia.ColorWHITE, .9)))
+    # proboscis / mouth: worried wobble when afraid
+    if fear > .3:
+        c.drawPath(smooth_path([(-12, -10), (-4, -14 + 3 * math.sin(T * 30)), (4, -10), (12, -14)], closed=False), P(line, stroke=4))
+    else:
+        c.drawLine(0, -12, 0, 2, P(line, stroke=7)); c.drawCircle(0, 4, 6, P(line))
+    c.restore()

@@ -233,3 +233,111 @@ def gulp_icon(c, x, y, s, k, col=None):
     c.drawCircle(0, 0, 34, P(hexc("#14121c"))); c.drawCircle(0, 0, 27, P(col or hexc("#7ff0ff")))
     c.drawPath(smooth_path([(-12, -10), (0, 4), (12, -10)], closed=False), P(hexc("#14121c"), stroke=7))
     c.restore()
+
+# ------------------------------------------------------------------ EP08 props (Carolina bog at dusk, LED counter, timers)
+def bog_bg(c, T, pal, cam_x=0.0, blur=12, horizon=1180, sun=None):
+    """Dusky bog: amber sky, longleaf-pine silhouettes, blurred grasses + pitcher-ish stalks (bg/mid layers), mossy ground."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .5, 1]))
+    sx, sy = sun or (300, 820)
+    c.drawCircle(sx - cam_x * .04, sy, 520, rad((sx - cam_x * .04, sy), 520, [alpha(pal["glow"], .55), alpha(pal["glow"], 0)]))
+    c.drawCircle(sx - cam_x * .04, sy, 90, P(alpha(pal["glow"], .9), blur=10))
+    with blurred(c, blur):
+        r = rng(81)
+        for i in range(9):    # pine silhouettes
+            x = (r.random() * 1500 - 200 - cam_x * .12); top = horizon - 700 - 400 * r.random()
+            c.drawLine(x, horizon + 20, x, top, P(pal["far"], stroke=18))
+            for k in range(5):
+                yy = top + k * 90; w = 120 - k * 6 + 40 * r.random()
+                c.drawOval(skia.Rect.MakeXYWH(x - w / 2 + 20 * math.sin(i + k), yy - 30, w, 70), P(pal["far"]))
+        for i in range(40):   # grasses
+            x = (r.random() * 1700 - 300 - cam_x * .3); hgt = 220 + 420 * r.random(); sway = 16 * math.sin(T * 1.1 + i)
+            c.drawPath(smooth_path([(x, horizon + 80), (x + sway * .5, horizon - hgt * .5), (x + sway, horizon - hgt)], closed=False),
+                       P(alpha(pal["grass"], .9), stroke=6 + 6 * r.random()))
+        c.drawRect(skia.Rect.MakeLTRB(-50, horizon, W + 50, H + 50), lin((0, horizon), (0, H), [pal["ground"], shade(pal["ground"], -.55)]))
+        for i in range(30):   # moss tufts
+            x = (r.random() * 1500 - 200 - cam_x * .5); yy = horizon + 40 + 600 * r.random()
+            c.drawOval(skia.Rect.MakeXYWH(x, yy, 160 + 120 * r.random(), 50), P(alpha(shade(pal["ground"], .25), .7)))
+    r = rng(83)
+    for i in range(22):   # pollen / dust motes (fg particles)
+        x = (r.random() * W + 20 * math.sin(T * .6 + i) - cam_x * .5) % W; y = (200 + r.random() * 1400 - T * 14 * (1 + r.random())) % 1700 + 100
+        a = .3 + .3 * math.sin(T * 2.3 + i * 1.3)
+        c.drawCircle(x, y, 7 + 7 * r.random(), P(alpha(pal["glow"], a * .45), blur=6)); c.drawCircle(x, y, 2.5, P(alpha(hexc("#fff8dc"), a)))
+
+_SEG = {0: "abcfed", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg"}
+def seg_digit(c, x, y, h, d, on, off):
+    """One 7-segment digit, top-left at (x,y), height h. Drawn as bevelled paths (no font glyphs)."""
+    w = h * .55; t = h * .12
+    segs = {"a": ((x + t, y), (x + w - t, y)), "g": ((x + t, y + h / 2), (x + w - t, y + h / 2)), "d": ((x + t, y + h), (x + w - t, y + h)),
+            "f": ((x, y + t), (x, y + h / 2 - t)), "b": ((x + w, y + t), (x + w, y + h / 2 - t)),
+            "e": ((x, y + h / 2 + t), (x, y + h - t)), "c": ((x + w, y + h / 2 + t), (x + w, y + h - t))}
+    lit = _SEG.get(d, "")
+    for k, (p0, p1) in segs.items():
+        col = on if k in lit else off
+        if k in lit: c.drawLine(*p0, *p1, P(alpha(col, .6), stroke=t * 2.2, blur=t * .9))
+        c.drawLine(*p0, *p1, P(col, stroke=t))
+
+def led_counter(c, x, y, s, T, n, t_change=-9.0, label=None, a=1.0, col=None, tilt=-4):
+    """Thriller touch counter: dark rounded panel, one big glowing lime 7-segment digit; pops + flashes when n changes at t_change."""
+    if a <= 0.01: return
+    col = col or hexc("#c8ff3a"); off = alpha(hexc("#2a3a18"), .9)
+    k = pop(T, t_change, .25) if T < t_change + .25 else 1.0
+    sc = s * (1 + .25 * (1 - k) * (T >= t_change)) if T >= t_change else s
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(tilt); c.scale(sc, sc)
+        r = skia.Rect.MakeXYWH(-120, -160, 240, 320)
+        c.drawRoundRect(r.makeOffset(8, 14), 40, 40, P(alpha(skia.ColorBLACK, .45), blur=14))
+        c.drawRoundRect(r, 40, 40, lin((0, -160), (0, 160), [hexc("#262a30"), hexc("#0d0f12")]))
+        c.drawRoundRect(r, 40, 40, P(hexc("#05060a"), stroke=10)); c.drawRoundRect(r.makeInset(10, 10), 32, 32, P(alpha(col, .25), stroke=3))
+        fl = 1 - seg(T, t_change, t_change + .35) if T >= t_change else 0
+        if fl > 0: c.drawRoundRect(r, 40, 40, P(alpha(col, .5 * fl), blur=30))
+        seg_digit(c, -60, -110, 220, n, mixc(col, skia.ColorWHITE, .5 * fl), off)
+        c.restore()
+        if label: text(c, label, x, y + 210 * s, 54 * s, fill=col)
+
+def window_ring(c, x, y, r, T, t0, dur, col=None, a=1.0):
+    """'Memory window' timer ring: a full ring that drains clockwise from t0 over dur (no number, just tension)."""
+    if T < t0 or a <= 0.01: return
+    col = col or hexc("#c8ff3a"); k = 1 - clamp((T - t0) / dur)
+    rect = skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r)
+    c.drawOval(rect, P(alpha(skia.ColorBLACK, .45 * a), stroke=22))
+    c.drawArc(rect, -90, 360 * k, False, P(alpha(col, .5 * a), stroke=20, blur=8))
+    c.drawArc(rect, -90, 360 * k, False, P(alpha(col, a), stroke=14))
+    for i in range(12):
+        an = math.radians(-90 + i * 30)
+        c.drawLine(x + math.cos(an) * (r - 30), y + math.sin(an) * (r - 30), x + math.cos(an) * (r - 18), y + math.sin(an) * (r - 18), P(alpha(skia.ColorWHITE, .5 * a), stroke=4))
+
+def twig(c, x, y, L, T, rot=0.0, col=None):
+    col = col or hexc("#7a5132"); c.save(); c.translate(x, y); c.rotate(rot)
+    pth = smooth_path([(-L / 2, 0), (-L / 6, -6), (L / 6, 4), (L / 2, -2)], closed=False)
+    c.drawPath(pth, P(hexc("#1d140c"), stroke=34)); c.drawPath(pth, P(col, stroke=24)); c.drawPath(pth, P(alpha(shade(col, .4), .8), stroke=6))
+    for bx, by, a in ((-L * .2, -6, -40), (L * .25, 2, 35)):
+        c.save(); c.translate(bx, by); c.rotate(a)
+        c.drawLine(0, 0, 0, -L * .22, P(hexc("#1d140c"), stroke=20)); c.drawLine(0, 0, 0, -L * .22, P(col, stroke=12)); c.restore()
+    for k in range(4): c.drawLine(-L * .4 + k * L * .22, -4, -L * .33 + k * L * .22, 6, P(alpha(hexc("#3a2414"), .7), stroke=3))
+    c.restore()
+
+def raindrop(c, x, y, r, T, a=1.0):
+    p = skia.Path(); p.moveTo(x, y - r * 1.9); p.cubicTo(x + r * .4, y - r * 1.1, x + r, y - r * .4, x + r, y + r * .2)
+    p.cubicTo(x + r, y + r * .8, x + r * .55, y + r, x, y + r); p.cubicTo(x - r * .55, y + r, x - r, y + r * .8, x - r, y + r * .2)
+    p.cubicTo(x - r, y - r * .4, x - r * .4, y - r * 1.1, x, y - r * 1.9); p.close()
+    with layer_alpha(c, a):
+        c.drawPath(p, rad((x - r * .3, y - r * .2), r * 1.6, [hexc("#e8fbff"), hexc("#7fd2ff"), hexc("#2a7fc0")], [0, .5, 1]))
+        c.drawPath(p, P(hexc("#0d2a45"), stroke=5)); c.drawOval(skia.Rect.MakeXYWH(x - r * .55, y - r * .4, r * .35, r * .55), P(alpha(skia.ColorWHITE, .8)))
+
+def day_dial(c, x, y, R, T, k, days_label=None, a=1.0):
+    """Time-lapse dial: a half-circle sky arc where sun and moon chase each other; k = progress (0..1) through the day cycles."""
+    if a <= .01: return
+    with layer_alpha(c, a):
+        rect = skia.Rect.MakeXYWH(x - R, y - R, 2 * R, 2 * R)
+        c.drawArc(rect, 180, 180, False, P(alpha(skia.ColorWHITE, .35), stroke=8))
+        for i in range(2):
+            ph = (k + i * .5) % 1; an = math.pi * (1 + ph)
+            px, py = x + math.cos(an) * R, y + math.sin(an) * R
+            if i == 0:
+                c.drawCircle(px, py, 60, P(alpha(hexc("#ffd36a"), .6), blur=20)); c.drawCircle(px, py, 40, rad((px - 10, py - 10), 50, [hexc("#fff3b0"), hexc("#ffb02e")]))
+                for j in range(8):
+                    aa = j * math.pi / 4 + T; c.drawLine(px + math.cos(aa) * 52, py + math.sin(aa) * 52, px + math.cos(aa) * 70, py + math.sin(aa) * 70, P(hexc("#ffd36a"), stroke=7))
+            else:
+                c.drawCircle(px, py, 36, P(hexc("#eef3ff"))); c.drawCircle(px + 16, py - 10, 32, P(hexc("#1a2140")))
+                c.drawCircle(px, py, 36, P(alpha(hexc("#ffffff"), .5), stroke=4))
+        if days_label: text(c, days_label, x, y + 40, 110, fill=hexc("#ffd83a"), name="Bangers-Regular.ttf", scale=pop(T, 0, .01))
