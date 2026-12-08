@@ -107,17 +107,19 @@ Read only the section you need.
 - The renderer draws no captions unless a scene sets `CAPTIONS = True` (never do that).
 - Labels and numbers: Lilita One / Bangers, white with a dark stroke, key word in yellow, pop-in with overshoot.
 
-## 6. Voice
-- **Default: Gemini TTS**, chosen by the owner from 3 samples (`studio/assets/voice/samples/`).
-  - REST `generateContent` on a TTS model (`gemini-2.5-pro-preview-tts` or newer from the model list).
-  - `responseModalities: ["AUDIO"]` and `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName`.
-  - The output is 24 kHz 16-bit mono PCM (base64): save it as wav.
-- **Direct every line** with a short delivery note in the prompt, e.g. `Whisper, amazed:` / `Excited, fast:` / `Deadpan:`.
-  - Target 160–185 words per minute, with a pause before reveals.
-  - Generate each line separately: easier timing and re-takes.
-- **Fallback:** Kokoro `af_heart` (Apache 2.0).
-- **Then:** run `align` (faster-whisper) and reword any line whose "heard" text changes the meaning.
-- **Never** clone or imitate a real person's voice.
+## 6. Voice (owner rule, 8 Dec 2026: never robotic, never "AI slop")
+- **Voice:** Gemini `Laomedeia` (owner pick). Model order: `gemini-3.1-flash-tts-preview` first (best prosody; follows a director's prompt without reading it aloud), then 2.5 pro/flash, 3.8 last.
+- **Per-episode performance:** `script.py` sets `PERSONA`, `SCENE`, `NOTES` (a director's prompt) and per-line `TAGS`. Every episode gets a **new persona and scene** (e.g. hushed naturalist at a pond, sports commentator, heist planner). Never reuse a previous episode's persona.
+- **Takes, not single shots:** `build.py <ep> takes 4` makes several whole-script takes. Each take is Whisper-checked: coverage ≥95%, every `MUST_SAY` word present, ≤4 extra words, and a fitting length. A Gemini listen judge then scores it, and the best take wins (all scores ≥8; aim for naturalness ≥9).
+- **Keep the performance whole:** `WHOLE_VO = True` uses the chosen take as one continuous recording (only dead air >0.40 s trimmed). Never re-stitch lines with fixed gaps.
+- **Wording that survives TTS:** avoid words that blur (e.g. "grips" → heard "drips"). If the judge or Whisper hears a different meaning, reword and record new takes.
+- **Quota:** the key is free tier, so 10 TTS requests per model per day. Plan about 4–5 takes per episode; if the quota is spent, build the picture and sound on the best take so far and re-take the next day. Never fall back to a robotic voice to hit a date: slip instead.
+- **Most human option:** owner-recorded narration in `studio/assets/voice/owner/<ep>.wav` always beats TTS when available.
+- Kokoro `af_heart` is an emergency fallback only, and never for publishing unless the owner approves.
+- Never clone or imitate a real person's voice.
+
+## 6b. Uniqueness card (owner rule, 8 Dec 2026: no repeated or mass-produced content)
+Each `script.py` has `UNIQUE = dict(format, persona, palette, music, signature_sfx, structure, new_chars)`. QA fails if any field matches the previous episode, or if the format is used more than twice in 10 episodes. Log each card in `studio/TOPICS.md`.
 
 ## 7. Sound
 - **Music:** original compositions written as MIDI (`mido`, MIT), rendered with **FluidSynth** (LGPL) and the **FluidR3_GM SoundFont** (MIT).
@@ -186,7 +188,8 @@ python studio/build.py <ep> all     # tts→align→timeline→audio→render→
 - [ ] Listen check: all scores ≥8.
 - [ ] Two sources per claim.
 - [ ] No brands, logos, known characters or copied wording; nothing dangerous.
-- [ ] Format differs from the previous episode, plus ≥1 new character or prop.
+- [ ] Uniqueness card differs from the previous episode in every field (format, persona, palette, music, signature SFX, structure), plus ≥1 new character or prop.
+- [ ] Voice: best of several directed takes, whole-take VO, naturalness ≥9 preferred (≥8 required).
 - [ ] Upload lint passed: no placeholder text, 6–8 hashtags, ≤50-character title with 1 emoji.
 
 ## 12. Analytics loop

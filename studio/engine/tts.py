@@ -3,7 +3,7 @@ Gemini output = 24 kHz 16-bit mono PCM (base64) -> wav. Key: GEMINI_API_KEY_2 (T
 import os, base64, time, wave, json, requests
 import numpy as np
 
-TTS_MODELS = ["gemini-2.5-pro-preview-tts", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]  # 3.8 tends to read the direction aloud: last
+TTS_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-pro-preview-tts", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]  # 3.8 tends to read the direction aloud: last
 DEFAULT_VOICE = os.environ.get("GULP_VOICE", "gemini:Laomedeia")  # owner pick pending (8 Dec): Laomedeia | Achird | kokoro:af_heart
 STYLE = "warm, playful, natural storyteller"
 
@@ -83,3 +83,39 @@ def speak(text, direction, out_wav, voice=DEFAULT_VOICE, tries=4):
         print("  ! Gemini failed verification, Kokoro fallback")
         return kokoro_tts(text, out_wav)
     return kokoro_tts(text, out_wav, voice=name)
+
+
+def director_prompt(S):
+    """Structured director's prompt (audio profile, scene, notes, transcript with inline tags).
+    Per-episode PERSONA/SCENE/NOTES in script.py keep every episode's performance different (no template voice)."""
+    tags = getattr(S, "TAGS", {})
+    lines = []
+    for lid, text, note in S.LINES:
+        t = tags.get(lid)
+        lines.append((f"[{t}] " if t else "") + text)
+    return ("# AUDIO PROFILE\n" + S.PERSONA.strip() + "\n\n## THE SCENE\n" + S.SCENE.strip() +
+            "\n\n### DIRECTOR'S NOTES\n" + S.NOTES.strip() +
+            "\nRead ONLY the transcript below. Never read headings, notes or bracketed tags aloud." +
+            "\n\n#### TRANSCRIPT\n" + "\n".join(lines))
+
+def gemini_raw(prompt, voice, out_wav, models=TTS_MODELS, temperature=1.0):
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "temperature": temperature,
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    last = None
+    for model in models:
+        for a in range(3):
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": _key()}, json=body, timeout=240)
+            if r.status_code == 200:
+                try:
+                    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                    mt = part.get("mimeType", ""); sr = int(mt.split("rate=")[1].split(";")[0]) if "rate=" in mt else 24000
+                    write_wav(out_wav, base64.b64decode(part["data"]), sr); return {"model": model, "voice": voice, "sr": sr}
+                except (KeyError, IndexError):
+                    last = f"{model}: bad response {r.text[:150]}"
+            else:
+                last = f"{model}: {r.status_code}"
+                if r.status_code in (400, 404, 429): break
+            time.sleep(5 * (a + 1))
+    raise RuntimeError(f"Gemini TTS failed: {last}")

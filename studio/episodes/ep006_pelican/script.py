@@ -15,3 +15,5 @@ LINES = [
  ("L11", "Not one single chew.", "Deadpan, amused."),
  ("L12", "Now... where's the next fish?", "Curious, upbeat, trailing off as if looking around."),
 ]
+UNIQUE = dict(format="slow-mo replay (telestrator)", persona="nature-show narrator / sports commentator", palette="sunset sea oranges + blues",
+              music="F major 116 bpm pizzicato + marimba", signature_sfx="tape rewind + gull call", structure="replay -> freeze -> thief twist", new_chars="pelican, gull, fish")

@@ -62,6 +62,79 @@ def cmd_tts_whole(d, tries=4, reuse=False):
         print("split into", len(bounds), "lines"); return True
     return False
 
+def heard_tokens(ws):
+    """Flatten Whisper words into normalised tokens (each keeps its word's timing); merges 'x' + 'ray' -> 'xray'."""
+    from engine import align
+    toks = []
+    for w in ws:
+        for t in align.norm(w["w"]) or [""]: toks.append((t, w))
+    out = []
+    for t, w in toks:
+        if out and out[-1][0] == "x" and t == "ray": out[-1] = ("xray", {**out[-1][1], "e": w["e"]}); continue
+        out.append((t, w))
+    return [t for t, _ in out], [w for _, w in out]
+
+def cmd_takes(d, n=4, reuse=False):
+    """Several directed whole-script takes -> Whisper coverage check -> listen-judge scores -> best take is split into lines,
+    keeping its natural gaps (build/gaps.json). Log: build/takes.json."""
+    from engine import tts, align
+    from tools import listen_check
+    import soundfile as sf, numpy as np, difflib
+    S = load(d, "script"); voice = getattr(S, "VOICE", tts.DEFAULT_VOICE).split(":")[1]
+    prompt = tts.director_prompt(S); open(B(d, "takes", "prompt.txt"), "w").write(prompt)
+    want = [(lid, align.norm(t)) for lid, t, _ in S.LINES]; flat = [w for _, ws in want for w in ws]
+    log = []
+    for k in range(n):
+        p = B(d, "takes", f"take{k}.wav")
+        if reuse and os.path.exists(p): info = {"model": "reused"}
+        else:
+            try: info = tts.gemini_raw(prompt, voice, p, temperature=1.0)
+            except Exception as e: print("tts error", str(e)[:120]); continue
+            # pauses: keep the performance, only trim dead air > 0.40 s
+            a, sr = sf.read(p); a = compress_pauses(a, sr, 0.40, -40); sf.write(p, a, sr)
+        a, sr = sf.read(p)
+        hw, ws = heard_tokens(align.words(p))
+        sm = difflib.SequenceMatcher(None, flat, hw); M = sum(b.size for b in sm.get_matching_blocks())
+        cov, extra = M / len(flat), len(hw) - M
+        rec = {"take": k, "model": info["model"], "dur": round(len(a) / sr, 2), "coverage": round(cov, 3), "extra_words": extra}
+        # per-line check: every MUST_SAY word heard, and at most 1 missing word per line
+        mp_ = {x: y for blk in sm.get_matching_blocks() for x, y in zip(range(blk.a, blk.a + blk.size), range(blk.b, blk.b + blk.size))}
+        must = getattr(S, "MUST_SAY", {}); i0 = 0; miss = []
+        for lid, wl in want:
+            got = [flat[i] for i in range(i0, i0 + len(wl)) if i in mp_]; i0 += len(wl)
+            lost = [w for w in wl if w not in got]
+            if len(lost) > 1 or any(m in lost for m in must.get(lid, [])): miss.append((lid, lost))
+        if miss: rec["missing"] = miss
+        if cov < 0.95 or extra > 4 or miss or not 24 <= len(a) / sr + 1.0 <= 35.5:
+            rec["rejected"] = "words/length"; print(rec); log.append(rec); continue
+        try:
+            r = listen_check.listen(p, context=f"narration take for a YouTube Short, '{S.TITLE}'. Persona: {S.PERSONA.strip()[:200]}",
+                                    voice_only=True, transcript=" ".join(t for _, t, _ in S.LINES))
+            rec.update(scores=r["scores"], judge=r["model"], problems=r.get("problems", [])[:4])
+            sc = r["scores"]; rec["score"] = round(sum(sc.values()) / len(sc) + min(sc.values()) * .5 + sc.get("voice_naturalness", 0) * .5, 2)
+        except Exception as e: rec["judge_error"] = str(e)[:100]; rec["score"] = 0
+        print({k_: rec[k_] for k_ in rec if k_ != "problems"}); log.append(rec)
+    json.dump(log, open(B(d, "takes.json"), "w"), indent=1)
+    good = [r for r in log if "rejected" not in r and r.get("scores") and min(r["scores"].values()) >= 8]
+    if not good: print("no take passed (all scores >= 8 required)"); return False
+    best = max(good, key=lambda r: r["score"]); print("BEST take", best["take"], best["scores"])
+    p = B(d, "takes", f"take{best['take']}.wav"); shutil.copy(p, B(d, "lines", "_whole.wav"))
+    a, sr = sf.read(p); hw, ws = heard_tokens(align.words(p))
+    sm = difflib.SequenceMatcher(None, flat, hw)
+    mp = {x: y for blk in sm.get_matching_blocks() for x, y in zip(range(blk.a, blk.a + blk.size), range(blk.b, blk.b + blk.size))}
+    idx = 0; bounds = []
+    for lid, wl in want:
+        js = [mp[i] for i in range(idx, idx + len(wl)) if i in mp]; idx += len(wl)
+        bounds.append((lid, ws[min(js)]["s"], ws[max(js)]["e"]))
+    gaps = {}
+    for i, (lid, s0, e0) in enumerate(bounds):
+        prev_e = bounds[i - 1][2] if i else 0; next_s = bounds[i + 1][1] if i + 1 < len(bounds) else len(a) / sr
+        cs = max((prev_e + s0) / 2, s0 - 0.12); ce = min((e0 + next_s) / 2, e0 + 0.45)
+        sf.write(B(d, "lines", f"{lid}.wav"), a[int(cs * sr):int(ce * sr)], sr)
+        if i + 1 < len(bounds): gaps[lid] = round(min(0.40, max(0.12, next_s - e0)), 3)
+    json.dump(gaps, open(B(d, "gaps.json"), "w")); print("natural gaps", gaps)
+    return True
+
 def compress_pauses(a, sr, max_gap=0.22, thr_db=-38):
     import numpy as np
     fr = int(.01 * sr); n = len(a) // fr
@@ -116,10 +189,45 @@ def script_words(text, heard):
         out.append({"w": tok, "s": s, "e": e})
     return out
 
+def cmd_timeline_whole(d, S):
+    """WHOLE_VO: the chosen take is the VO, untouched (one continuous performance, no re-stitched lines).
+    Line/word times come from Whisper on that take (script wording, Whisper timing)."""
+    from engine import align
+    import soundfile as sf, numpy as np, difflib
+    p = B(d, "lines", "_whole.wav"); a, sr = sf.read(p)
+    env = np.abs(a) > 10 ** (-45 / 20); idx = np.where(env)[0]
+    a = a[max(0, idx[0] - int(.03 * sr)): idx[-1] + int(.08 * sr)]
+    lead = getattr(S, "LEAD_IN", 0.12); tail = getattr(S, "TAIL", 0.5)
+    end = round(round((lead + len(a) / sr + tail) * 30) / 30, 4)
+    vo = np.zeros(int(end * sr)); i = int(lead * sr); vo[i:i + len(a)] = a[:len(vo) - i]
+    sf.write(B(d, "vo.wav"), vo, sr); sf.write(B(d, "lines", "_whole_trim.wav"), a, sr)
+    hw, ws = heard_tokens(align.words(B(d, "lines", "_whole_trim.wav")))
+    want = [(lid, align.norm(t)) for lid, t, _ in S.LINES]; flat = [w for _, x in want for w in x]
+    sm = difflib.SequenceMatcher(None, flat, hw)
+    mp = {x: y for blk in sm.get_matching_blocks() for x, y in zip(range(blk.a, blk.a + blk.size), range(blk.b, blk.b + blk.size))}
+    lines, words, k = {}, [], 0; res = {}
+    for lid, text, note in S.LINES:
+        n = len(want[[w[0] for w in want].index(lid)][1]); js = [mp[i] for i in range(k, k + n) if i in mp]; k += n
+        s0, e0 = ws[min(js)]["s"], ws[max(js)]["e"]
+        heard = [dict(ws[j], w=hw[j]) for j in sorted(set(js))]
+        lines[lid] = {"s": round(lead + s0, 3), "e": round(lead + e0, 3), "text": text}
+        for i_, w in enumerate(script_words(text, heard)):
+            words.append({"line": lid, "i": i_, "w": w["w"], "s": round(lead + w["s"], 3), "e": round(lead + w["e"], 3)})
+        res[lid] = {"text": text, "heard": " ".join(h["w"] for h in heard), "match": len(js) >= n - 1, "coverage": round(len(js) / n, 2)}
+    json.dump(res, open(B(d, "align.json"), "w"), indent=1)
+    TL = {"end": end, "frames": int(round(end * 30)), "lines": lines, "words": words, "whole_vo": True}
+    json.dump(TL, open(B(d, "timeline.json"), "w"), indent=1)
+    for lid, L in lines.items(): print(f"{lid} {L['s']:6.2f}-{L['e']:6.2f} cov {res[lid]['coverage']}  {L['text']}")
+    print(f"END {end}s  frames {TL['frames']} (whole-take VO)")
+    if not 25 <= end <= 35: print("!! END outside 25-35 s")
+
 def cmd_timeline(d):
     import soundfile as sf, numpy as np
-    S = load(d, "script"); A = json.load(open(B(d, "align.json")))
+    S = load(d, "script")
+    if getattr(S, "WHOLE_VO", False): return cmd_timeline_whole(d, S)
+    A = json.load(open(B(d, "align.json")))
     gaps = getattr(S, "GAPS", {}); t = getattr(S, "LEAD_IN", 0.12); sr = 24000
+    if os.path.exists(B(d, "gaps.json")): gaps = {**json.load(open(B(d, "gaps.json"))), **gaps}   # natural gaps from the chosen take
     lines, words, chunks = {}, [], []
     for lid, text, note in S.LINES:
         a, sr = sf.read(B(d, "lines", f"{lid}_trim.wav"))
@@ -225,6 +333,7 @@ if __name__ == "__main__":
     d, c, rest = ep_dir(a[0]), a[1], a[2:]
     t0 = time.time()
     if c == "tts": cmd_tts(d, rest)
+    elif c == "takes": cmd_takes(d, int([x for x in rest if x.isdigit()][0]) if any(x.isdigit() for x in rest) else 4, reuse="--reuse" in rest)
     elif c == "ttswhole": cmd_tts_whole(d, reuse="--reuse" in rest)
     elif c == "align": cmd_align(d)
     elif c == "timeline": cmd_timeline(d)

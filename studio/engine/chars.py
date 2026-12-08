@@ -265,3 +265,241 @@ def pelican_dive(c, x, y, s, T, angle=62, seed=0, xray=False):
     c.save(); c.translate(x, y); c.rotate(angle)
     pelican(c, 0, 0, s, T, head_rot=4, neck=1.0, wing="swept", seed=seed, xray=xray, look=(1, 0.3), bill_open=0, pouch=0, neck_fwd=True)
     c.restore()
+
+# ------------------------------------------------------------------ cricket  (EP07)
+CRK = {"body": hexc("#8a5a2b"), "dark": hexc("#4a2c14"), "light": hexc("#d39a55"), "leg": hexc("#6b4220")}
+
+def cricket(c, x, y, s, T, rot=0.0, kick=0.0, look=(1, 0), seed=0, xray=False, antenna=1.0, legs_only=False, glow=None):
+    """Field cricket, side view facing +x; origin at body centre; s=1 ≈ 260 px long. kick 0..1 extends hind legs.
+    legs_only draws just the two hind legs + feet (for 'legs sticking out of a mouth')."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    ph = T * 7 + seed
+    if xray:
+        col = hexc("#e9fdff")
+        body = blob(0, 0, 120, 48, n=12)
+        if glow is not None:
+            c.drawPath(blob(20, 0, 170, 80, n=12), P(alpha(glow, .55), blur=30)); col = shade(glow, .55)
+        c.drawPath(body, P(alpha(hexc("#bff3ff"), .30))); c.drawPath(body, P(col, stroke=5))
+        c.drawCircle(105, -6, 40, P(alpha(hexc("#bff3ff"), .30))); c.drawCircle(105, -6, 40, P(col, stroke=5))
+        for k in range(3): c.drawLine(-60 + k * 50, -40, -50 + k * 50, 40, P(alpha(col, .6), stroke=3))
+        kk = .4 + .6 * kick
+        c.drawPath(smooth_path([(-40, 10), (-90, -70 - 30 * kk), (-170 - 40 * kk, 40)], closed=False, tension=.2), P(col, stroke=8))
+        c.restore(); return
+    # hind legs (big jumping legs) — always drawn
+    kk = clamp(kick) ; wig = math.sin(ph * 2.3) * 8 * (0.4 + kk)
+    for side, sh in ((-1, -0.25), (1, 0)):
+        fx, fy = -10 + side * 8, 8
+        knee = (-60 + side * 10, -95 - 40 * kk + wig * side)
+        foot = (-170 - 90 * kk + wig, 40 - 30 * kk)
+        thigh = smooth_path([(fx - 20, fy + 10), (knee[0] - 10, knee[1] + 6), (knee[0] + 14, knee[1] - 6), (fx + 30, fy - 8)], tension=.4)
+        c.drawPath(thigh, lin((knee[0], knee[1]), (fx, fy), [shade(CRK["body"], .15 + sh), shade(CRK["leg"], sh)]))
+        c.drawPath(thigh, P(OUT, stroke=5))
+        c.drawLine(knee[0], knee[1], foot[0], foot[1], P(OUT, stroke=13)); c.drawLine(knee[0], knee[1], foot[0], foot[1], P(shade(CRK["leg"], sh), stroke=8))
+        for k in range(4):  # spines on the shin
+            u = .25 + k * .17; px, py = lerp(knee[0], foot[0], u), lerp(knee[1], foot[1], u)
+            c.drawLine(px, py, px + 6, py + 16, P(OUT, stroke=3))
+        c.drawLine(foot[0], foot[1], foot[0] - 22, foot[1] + 6, P(OUT, stroke=6))
+    if legs_only: c.restore(); return
+    # small legs
+    for i, lx in enumerate((30, 70)):
+        a = math.sin(ph * 3 + i) * 10
+        c.drawPath(smooth_path([(lx, 30), (lx + 10 + a, 70), (lx + 30 + a, 88)], closed=False), P(OUT, stroke=7))
+    # abdomen + wings
+    body = smooth_path([(-120, 0), (-90, -40), (0, -50), (70, -38), (90, 10), (40, 42), (-60, 40), (-110, 25)], tension=.5)
+    shaded(c, body, CRK["body"], rim=hexc("#ffcf8a"), rim_w=8, outline=OUT, ow=6)
+    wing = smooth_path([(-130, -8), (-60, -44), (60, -40), (70, -20), (-40, -12)], tension=.4)
+    c.drawPath(wing, lin((0, -44), (0, -8), [shade(CRK["dark"], .2), CRK["dark"]]))
+    for k in range(5): c.drawLine(-100 + k * 34, -12 - k * 2, -40 + k * 30, -38, P(alpha(CRK["light"], .45), stroke=3))
+    c.drawPath(wing, P(OUT, stroke=5))
+    # cerci (tail feelers)
+    for d in (-1, 1): c.drawLine(-118, 0, -170, -10 + d * 14, P(OUT, stroke=4))
+    # head
+    head = blob(100, -6, 46, 42, n=10)
+    shaded(c, head, shade(CRK["body"], -.12), rim=hexc("#ffcf8a"), rim_w=6, outline=OUT, ow=6)
+    eye(c, 112, -18, 15, T, look=look, blink_seed=seed + 5, iris=hexc("#2a1a10"))
+    c.drawPath(smooth_path([(132, 14), (140, 20), (130, 26)], closed=False), P(OUT, stroke=4))  # mouth
+    # antennae: long, springy
+    for k, base in enumerate((-.3, -.55)):
+        pts = []; ax, ay = 118, -40
+        for i in range(8):
+            u = i / 7; sway = math.sin(ph * 1.3 + u * 3 + k) * 26 * u * antenna
+            pts.append((ax + 230 * u, ay - 120 * math.sin(base * -1.2) * u + 60 * u * u + sway))
+        c.drawPath(smooth_path(pts, closed=False), P(OUT, stroke=4))
+    c.restore()
+
+# ------------------------------------------------------------------ frog  (EP07)
+FRG = {"skin": hexc("#4fb848"), "dark": hexc("#256b2c"), "belly": hexc("#eef0b4"), "spot": hexc("#2f7f33"),
+       "mouth": hexc("#7a1f3d"), "tongue": hexc("#ff7a9c"), "iris": hexc("#e8b52c"), "rim": hexc("#c9ff7a")}
+
+def frog_eye(c, x, y, r, T, sink=0.0, look=(0, 0), seed=0, lid=0.0, squash=0.0):
+    """Bulging frog eye with horizontal pupil. sink 0..1 pulls the eye down into the head (dome shrinks, lid closes)."""
+    rr = r * (1 - .38 * sink); yy = y + r * .75 * sink
+    ph = (T + 1.3 + seed * .53) % 3.7
+    bl = 1 - abs(ph - .08) / .08 if ph < .16 and T > .4 else 0.0
+    close = clamp(max(lid, bl, .75 * sink))
+    # skin dome around the eye
+    dome = blob(x, yy + rr * .25, rr * 1.32, rr * (1.18 - .25 * squash), n=12)
+    shaded(c, dome, FRG["skin"], rim=FRG["rim"], rim_w=7, outline=OUT, ow=6, gloss=False)
+    c.drawCircle(x, yy, rr * 1.02, P(hexc("#14121c")))
+    c.drawCircle(x, yy, rr * .95, rad((x - rr * .3, yy - rr * .35), rr * 1.3, [shade(FRG["iris"], .35), FRG["iris"], shade(FRG["iris"], -.35)], [0, .5, 1]))
+    k = math.floor(T * 1.5 + seed); gx = clamp(look[0] + noise1(k * 3.1, seed) * .15, -1, 1); gy = clamp(look[1] + noise1(k * 2.3, seed) * .1, -1, 1)
+    px, py = x + gx * rr * .25, yy + gy * rr * .2
+    c.drawOval(skia.Rect.MakeXYWH(px - rr * .58, py - rr * .26, rr * 1.16, rr * .52), P(hexc("#0d0d12")))
+    for i in range(7):  # iris flecks
+        a = i * .9 + seed; c.drawCircle(x + math.cos(a) * rr * .7, yy + math.sin(a) * rr * .7, rr * .06, P(alpha(hexc("#8a5a10"), .6)))
+    c.drawCircle(x - rr * .35, yy - rr * .42, rr * .2, P(skia.ColorWHITE))
+    c.drawCircle(x + rr * .3, yy + rr * .3, rr * .08, P(alpha(skia.ColorWHITE, .8)))
+    if close > 0:
+        c.save(); c.clipPath(skia.Path.Circle(x, yy, rr * 1.03), doAntiAlias=True)
+        top = yy - rr * 1.05 + 2.1 * rr * close
+        c.drawRect(skia.Rect.MakeLTRB(x - rr * 1.2, yy - rr * 1.2, x + rr * 1.2, top), lin((0, yy - rr), (0, top), [shade(FRG["skin"], .15), FRG["dark"]]))
+        c.drawLine(x - rr * 1.05, top, x + rr * 1.05, top, P(OUT, stroke=rr * .1))
+        c.restore()
+
+def frog_front(c, x, y, s, T, sink=0.0, mouth=0.0, throat=0.0, look=(0, 0), legs_out=0.0, seed=0, squint=0.0, breathe=1.0, cheeks=0.0):
+    """Frog face, front view; origin = head centre; s=1 → head ≈ 780 px wide.
+    sink: eyeball retraction 0..1. mouth: open 0..1. throat: puff 0..1. legs_out 0..1: cricket hind legs kicking from the mouth corner."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    br = math.sin(T * 2 * math.pi * .9) * 6 * breathe
+    # throat / body below
+    contact_shadow(c, 0, 470, 900, 90, .45)
+    body = blob(0, 300, 430, 230, n=14)
+    shaded(c, body, FRG["skin"], rim=FRG["rim"], outline=OUT, ow=8, gloss=False)
+    th = blob(0, 250 + 10 * throat, 260 + 60 * throat + br, 150 + 70 * throat + br, n=12)
+    shaded(c, th, FRG["belly"], light=(0, -.8), outline=OUT, ow=6, gloss=throat > .3)
+    # front feet
+    for d in (-1, 1):
+        fx = d * 300
+        for k in range(4):
+            a = math.radians(-120 + k * 25) if d < 0 else math.radians(-60 - k * 25)
+            tx, ty = fx + d * 20 + math.cos(a) * -70 * d, 430 + 10 * k % 3
+            c.drawLine(fx, 400, tx, ty, P(OUT, stroke=30)); c.drawLine(fx, 400, tx, ty, P(shade(FRG["skin"], -.05), stroke=20))
+            c.drawCircle(tx, ty, 15, P(OUT)); c.drawCircle(tx, ty, 11, P(FRG["belly"]))
+    # head
+    hy = -40 + 10 * sink
+    head = smooth_path([(-400, 40), (-330, -150), (-150, -210 + 30 * sink), (150, -210 + 30 * sink), (330, -150), (400, 40), (300, 160), (0, 190), (-300, 160)], tension=.55)
+    shaded(c, head, FRG["skin"], rim=FRG["rim"], rim_w=12, outline=OUT, ow=9)
+    c.save(); c.clipPath(head, doAntiAlias=True)
+    r = rng(4 + seed)
+    for i in range(9):  # spots
+        sx, sy = r.uniform(-330, 330), r.uniform(-150, 120)
+        if abs(sx) < 80 and sy < -60: continue
+        c.drawPath(blob(sx, sy, r.uniform(18, 40), r.uniform(14, 30), n=8, seed=i), P(alpha(FRG["spot"], .55)))
+    c.drawOval(skia.Rect.MakeXYWH(-220, -190, 220, 60), P(alpha(skia.ColorWHITE, .22), blur=18))  # gloss
+    c.restore()
+    # nostrils
+    for d in (-1, 1): c.drawOval(skia.Rect.MakeXYWH(d * 55 - 12, -60, 24, 14), P(alpha(OUT, .85)))
+    # blush
+    for d in (-1, 1): c.drawOval(skia.Rect.MakeXYWH(d * 250 - 55, 20, 110, 50), P(alpha(hexc("#ff7f8f"), .35 + .2 * cheeks), blur=14))
+    # mouth
+    mo = clamp(mouth)
+    if mo > 0.02:
+        mp = smooth_path([(-330, 70), (-150, 80 + 40 * mo), (0, 85 + 110 * mo), (150, 80 + 40 * mo), (330, 70), (150, 100), (0, 105), (-150, 100)], tension=.5)
+        c.drawPath(mp, P(FRG["mouth"]))
+        c.save(); c.clipPath(mp, doAntiAlias=True)
+        c.drawOval(skia.Rect.MakeXYWH(-120, 80 + 70 * mo, 240, 90), P(FRG["tongue"]))
+        c.restore(); c.drawPath(mp, P(OUT, stroke=8))
+    c.drawPath(smooth_path([(-380, 50), (-200, 95 - 20 * squint), (0, 104), (200, 95 - 20 * squint), (380, 50)], closed=False, tension=.5), P(OUT, stroke=10))
+    for d in (-1, 1): c.drawPath(smooth_path([(d * 380, 50), (d * 400, 20), (d * 390, 0)], closed=False), P(OUT, stroke=8))
+    # cricket legs sticking out of the right mouth corner
+    if legs_out > 0:
+        cricket(c, 250 + 60 * legs_out, 70, 1.5, T * 1.6, rot=-150, kick=.5 + .5 * math.sin(T * 9), legs_only=True)
+    # eyes on top
+    for d, sd in ((-1, 0), (1, 1)):
+        frog_eye(c, d * 230, hy - 200, 112, T, sink=sink, look=look, seed=seed + sd, lid=squint * .4)
+    c.restore()
+
+def frog_side(c, x, y, s, T, sink=0.0, mouth=0.0, tongue=None, xray=False, prey_u=None, look=(1, 0), throat=0.0, seed=0, crouch=0.0, eye_hi=False):
+    """Frog sitting, side view facing +x; origin at the ground under the body; s=1 ≈ 760 px long.
+    tongue: dict(tx, ty, ext 0..1, prey=bool) in local coords. xray: skull + orbit + mouth cavity;
+    sink pulls the eyeball down through the skull opening into the mouth; prey_u 0..1 moves a cricket from the mouth front to the throat."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    sq = crouch * 20
+    body = smooth_path([(-330, -40), (-300, -230 + sq), (-120, -330 + sq), (100, -370 + sq), (250, -360 + sq), (360, -300 + sq), (400, -230 + sq),
+                        (360, -170), (220, -120), (120, -40), (-100, 0), (-260, 0)], tension=.55)
+    head_c = (250, -300 + sq); eye_c = (190, -400 + sq + 70 * sink)
+    jaw_open = clamp(mouth)
+    if xray:
+        col = hexc("#bff3ff"); line = hexc("#e9fdff")
+        c.drawPath(body, P(alpha(col, .16))); c.drawPath(body, P(alpha(line, .35), stroke=16, blur=8)); c.drawPath(body, P(alpha(line, .9), stroke=5))
+        # back leg + front leg outlines
+        c.drawPath(smooth_path([(-260, -40), (-140, -160), (-60, -60), (-180, -10), (40, 0)], closed=False), P(alpha(line, .6), stroke=5))
+        c.drawPath(smooth_path([(120, -150), (150, -60), (190, 0)], closed=False), P(alpha(line, .6), stroke=5))
+        # mouth cavity (pink glow) under the skull roof
+        cav = smooth_path([(380, -250 + sq), (250, -270 + sq), (90, -265 + sq), (-20, -230), (60, -190), (250, -200 + 30 * jaw_open), (370, -215 + 20 * jaw_open)], tension=.5)
+        c.drawPath(cav, P(alpha(hexc("#ff8fb1"), .42)))
+        # throat tube (oesophagus) going back + down
+        c.drawPath(smooth_path([(-10, -235), (-120, -220), (-200, -170)], closed=False), P(alpha(hexc("#ff8fb1"), .45), stroke=46))
+        # skull: roof with a big opening (orbit) above the mouth
+        skull = smooth_path([(395, -265 + sq), (330, -330 + sq), (240, -345 + sq), (110, -330 + sq), (20, -300 + sq), (-30, -255 + sq), (40, -250 + sq), (390, -255 + sq)], tension=.4)
+        c.drawPath(skull, P(alpha(hexc("#ffffff"), .22)))
+        c.drawPath(skull, P(line, stroke=6))
+        orbit = skia.Rect.MakeXYWH(eye_c[0] - 95, -345 + sq, 190, 95)
+        c.drawOval(orbit, P(hexc("#061a33"))); c.drawOval(orbit, P(alpha(hexc("#7ff0ff"), .9), stroke=5))
+        # prey inside the mouth cavity
+        if prey_u is not None:
+            u = clamp(prey_u)
+            px, py = lerp(300, -110, ease_io(u)), lerp(-228, -205, u)
+            cricket(c, px, py, lerp(.95, .75, u), T, rot=180, xray=True, kick=.5 + .5 * math.sin(T * 8), glow=hexc("#ffb02e"))
+        # eyeball: a glowing sphere, sinks through the orbit into the cavity
+        ex, ey = eye_c[0], -395 + sq + 150 * sink
+        c.drawCircle(ex, ey, 74, P(alpha(hexc("#ffe066"), .5)))
+        c.drawCircle(ex, ey, 74, P(hexc("#fff3b0"), stroke=6))
+        c.drawOval(skia.Rect.MakeXYWH(ex - 30 + 12 * look[0], ey - 12, 60, 24), P(alpha(hexc("#fff3b0"), .9)))
+        # retractor muscle strands pulling down
+        for dx in (-40, 0, 40):
+            c.drawLine(ex + dx, ey + 60, ex + dx * .6, -250 + sq + 30, P(alpha(hexc("#ff6f91"), .7), stroke=7))
+        c.restore(); return
+    contact_shadow(c, 20, 5, 760, 60, .45)
+    # hind leg (folded)
+    thigh = blob(-170, -110, 170, 100, n=12, rot=-.35)
+    shaded(c, thigh, shade(FRG["skin"], -.06), rim=FRG["rim"], outline=OUT, ow=7, gloss=False)
+    c.drawPath(smooth_path([(-300, -10), (-120, -18), (40, -6), (120, 4)], closed=False), P(OUT, stroke=34))
+    c.drawPath(smooth_path([(-300, -10), (-120, -18), (40, -6), (120, 4)], closed=False), P(FRG["skin"], stroke=22))
+    for k in range(4): c.drawCircle(130 + k * 26, 6 - (k % 2) * 6, 12, P(FRG["belly"]))
+    # body
+    shaded(c, body, FRG["skin"], rim=FRG["rim"], rim_w=12, outline=OUT, ow=9)
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    c.drawPath(smooth_path([(400, -210), (220, -130), (100, -50), (-120, 10), (-300, 10), (-300, 80), (400, 80)], tension=.4), P(FRG["belly"]))
+    r = rng(9 + seed)
+    for i in range(8):
+        c.drawPath(blob(r.uniform(-260, 200), r.uniform(-320, -200), r.uniform(18, 38), r.uniform(12, 24), n=8, seed=i), P(alpha(FRG["spot"], .55)))
+    # dorsolateral ridge
+    c.drawPath(smooth_path([(-280, -230), (-60, -320), (150, -345)], closed=False), P(alpha(FRG["rim"], .5), stroke=10))
+    c.restore()
+    # throat puff
+    if throat > 0:
+        tp = blob(210, -150, 110 * throat + 20, 70 * throat + 10, n=10)
+        shaded(c, tp, FRG["belly"], outline=OUT, ow=6)
+    # front leg
+    c.drawPath(smooth_path([(110, -150), (150, -70), (190, -4)], closed=False), P(OUT, stroke=40))
+    c.drawPath(smooth_path([(110, -150), (150, -70), (190, -4)], closed=False), P(FRG["skin"], stroke=28))
+    for k in range(3): c.drawCircle(175 + k * 26, 0, 11, P(FRG["belly"]))
+    # mouth: upper jaw fixed, lower jaw rotates down about the hinge
+    hinge = (60, -245 + sq)
+    if jaw_open > .02:
+        a = math.radians(26 * jaw_open)
+        def rot(px, py): return hinge[0] + px * math.cos(a) - py * math.sin(a), hinge[1] + px * math.sin(a) + py * math.cos(a)
+        tip = rot(335, 18)
+        inside = smooth_path([hinge, (250, -250 + sq), (398, -232 + sq), tip, rot(200, 10)], tension=.3)
+        c.drawPath(inside, P(FRG["mouth"]))
+        lower = smooth_path([rot(0, 0), rot(200, 12), tip, rot(330, 48), rot(200, 58), rot(0, 40)], tension=.4)
+        shaded(c, lower, FRG["skin"], outline=OUT, ow=7, gloss=False)
+        c.drawPath(smooth_path([rot(40, 44), rot(200, 54), rot(320, 46)], closed=False), P(FRG["belly"], stroke=10))
+    c.drawPath(smooth_path([(hinge[0] - 30, hinge[1] - 10), (200, -238 + sq), (398, -232 + sq)], closed=False, tension=.5), P(OUT, stroke=9))
+    # tongue: attached at the front of the lower jaw, flips out to the target
+    if tongue and tongue.get("ext", 0) > 0:
+        ext = clamp(tongue["ext"]); jx = 330 - 20 * jaw_open; jy = -228 + sq + 120 * jaw_open
+        tx, ty = lerp(jx, tongue["tx"], ext), lerp(jy, tongue["ty"], ext)
+        mx, my = (jx + tx) / 2, (jy + ty) / 2 - 80 * math.sin(math.pi * ext) * tongue.get("arc", 1)
+        tp = smooth_path([(jx, jy), (mx, my), (tx, ty)], closed=False)
+        wob = tongue.get("wob", 0)
+        c.drawPath(tp, P(OUT, stroke=66 + wob)); c.drawPath(tp, P(FRG["tongue"], stroke=52 + wob))
+        c.drawPath(tp, P(alpha(skia.ColorWHITE, .35), stroke=12))
+        c.drawPath(blob(tx, ty, 58 + wob, 48 + wob, n=10, wob=.1, t=T * 3), P(OUT))
+        c.drawPath(blob(tx, ty, 50 + wob, 40 + wob, n=10, wob=.1, t=T * 3), rad((tx - 15, ty - 15), 60, [hexc("#ffc2d1"), FRG["tongue"]]))
+    # nostril + eardrum + eye
+    c.drawOval(skia.Rect.MakeXYWH(370, -290 + sq, 16, 10), P(OUT))
+    c.drawCircle(70, -300 + sq, 44, P(shade(FRG["skin"], -.25))); c.drawCircle(70, -300 + sq, 44, P(OUT, stroke=5))
+    frog_eye(c, eye_c[0], -410 + sq, 86, T, sink=sink, look=look, seed=seed)
+    c.restore()

@@ -23,7 +23,9 @@ Kit: `studio/`. One episode per session. Commit + push (main and session branch)
 - [ ] Line 1 ≤9 words: the impossible thing + open question. No banned openers.
 - [ ] Re-hook every 5–7 s; twist at ~60%; payoff = gulp + GULP sting + one number; last line loops into line 1.
 
-## 3. Voice
+## 3. Voice (CLAUDE.md §6: never robotic)
+- [ ] New PERSONA / SCENE / NOTES / TAGS / MUST_SAY in script.py (never reuse a persona); `WHOLE_VO = True`.
+- [ ] `build.py <ep> takes 4` → best take (Whisper coverage + judge scores). Free tier = 10 TTS calls/model/day: budget takes.
 - [ ] `build.py <ep> tts` (Gemini voice chosen by the owner; Kokoro fallback).
 - [ ] `build.py <ep> align`: compare heard text to script; reword any line whose meaning changes.
 - [ ] `build.py <ep> timeline`: gaps 0.12–0.40 s, END 25–35 s.
@@ -49,6 +51,11 @@ Kit: `studio/`. One episode per session. Commit + push (main and session branch)
 
 ## Owner rule (8 Dec 2026): NO narration captions
 - Auto-dubbing is on (21 languages). Never put word-by-word narration on screen. Only a few English words to point something out (labels, sound words, numbers, ≤5-word hook). Scenes must not set `CAPTIONS = True`.
+
+## Lessons from EP07
+- 2.5/3.8 TTS models hit the free-tier daily quota first; `gemini-3.1-flash-tts-preview` with a structured director's prompt gave the most natural takes (judge 9–10).
+- Re-stitching lines with fixed gaps sounded choppy (judge naturalness 7): keep the whole take (`WHOLE_VO`).
+- Whisper tokens: compare flattened normalised tokens (`heard_tokens`), or `74%` and `X-ray` look 'missing'.
 
 ## Lessons from EP06 (read before starting)
 - Start: `python studio/setup.py` then `python studio/build.py doctor` (the env setup script may not have run).

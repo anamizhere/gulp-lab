@@ -129,3 +129,107 @@ def number_slam(c, T, t0, big, small=None, y=620, color=None, t_out=None, size=2
 def sound_word(c, T, t0, word, x, y, size=200, color=None, rot=-8, t_out=None):
     s = pop(T, t0, .2, out_t=t_out or t0 + 1.0, out_dur=.2)
     text(c, word, x, y, size, fill=color or skia.ColorWHITE, name="Bangers-Regular.ttf", scale=s, rot=rot + 3 * math.sin(T * 20) * (1 - seg(T, t0, t0 + .3)), sw=size * .1)
+
+# ------------------------------------------------------------------ EP07 props (pond at night, icons)
+def pond_bg(c, T, pal, cam_x=0.0, blur=10, horizon=1100):
+    """Night pond: sky gradient, moon glow, blurred reeds + bokeh fireflies (bg layer), water plane."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .55, 1]))
+    c.drawCircle(780 - cam_x * .05, 430, 420, rad((780 - cam_x * .05, 430), 420, [alpha(pal["glow"], .35), alpha(pal["glow"], 0)]))
+    with blurred(c, blur):
+        r = rng(21)
+        for i in range(26):   # reeds (far)
+            x = (r.random() * 1600 - 260 - cam_x * .25) ; hgt = 500 + 600 * r.random(); sway = 18 * math.sin(T * .9 + i)
+            c.drawPath(smooth_path([(x, horizon + 40), (x + sway * .5, horizon - hgt * .5), (x + sway, horizon - hgt)], closed=False),
+                       P(alpha(pal["reed"], .85), stroke=10 + 10 * r.random()))
+            if i % 3 == 0:
+                c.drawRoundRect(skia.Rect.MakeXYWH(x + sway - 14, horizon - hgt - 10, 28, 110), 14, 14, P(alpha(shade(pal["reed"], -.2), .9)))
+        c.drawRect(skia.Rect.MakeLTRB(-50, horizon, W + 50, H + 50), lin((0, horizon), (0, H), [pal["water"], shade(pal["water"], -.5)]))
+        for i in range(14):   # moon glints on water
+            y = horizon + 30 + i * 30; w = 200 - i * 10 + 30 * math.sin(T * 2 + i)
+            c.drawRect(skia.Rect.MakeXYWH(780 - cam_x * .1 - w / 2 + 20 * math.sin(T + i), y, w, 6), P(alpha(pal["glow"], .25)))
+    r = rng(23)
+    for i in range(16):   # fireflies (bokeh)
+        x = (r.random() * W + 25 * math.sin(T * .7 + i * 2) - cam_x * .4) % W; y = 250 + r.random() * 900 + 30 * math.sin(T * .9 + i)
+        a = .35 + .35 * math.sin(T * 3 + i * 1.7)
+        c.drawCircle(x, y, 10 + 10 * r.random(), P(alpha(hexc("#fff3a0"), a * .5), blur=8))
+        c.drawCircle(x, y, 3, P(alpha(hexc("#fffbe0"), a)))
+
+def lily_pad(c, x, y, rx, T, col=None, seed=0, flower=False):
+    col = col or hexc("#2f8f46"); ry = rx * .34; bob = 4 * math.sin(T * 1.4 + seed)
+    contact_shadow(c, x, y + ry * .6 + bob, rx * 2.1, ry * .7, .4)
+    p = skia.Path(); p.addOval(skia.Rect.MakeXYWH(x - rx, y - ry + bob, 2 * rx, 2 * ry))
+    notch = skia.Path(); notch.moveTo(x, y + bob); notch.lineTo(x + rx * .2, y + ry * 1.2 + bob); notch.lineTo(x - rx * .2, y + ry * 1.2 + bob); notch.close()
+    p = skia.Op(p, notch, skia.PathOp.kDifference_PathOp) or p
+    shaded(c, p, col, light=(-.3, -.8), rim=hexc("#b8ff9e"), rim_w=6, outline=hexc("#0f2a18"), ow=5, gloss=False)
+    for k in range(6):
+        a = math.pi * (.15 + k * .14); c.drawLine(x, y + bob, x + math.cos(a + math.pi) * rx * .8, y + bob + math.sin(a + math.pi) * ry * .8, P(alpha(hexc("#b8ff9e"), .3), stroke=3))
+    if flower:
+        for k in range(7):
+            a = k / 7 * 2 * math.pi
+            c.drawPath(blob(x - rx * .4 + math.cos(a) * 28, y - 20 + bob + math.sin(a) * 12, 30, 14, n=8, rot=a), P(hexc("#ffc8dd")))
+        c.drawCircle(x - rx * .4, y - 24 + bob, 14, P(hexc("#ffd83a")))
+
+def reed_fg(c, T, x, h, col=None, seed=0):
+    col = col or hexc("#0d2418"); sway = 14 * math.sin(T * 1.1 + seed)
+    c.drawPath(smooth_path([(x, H + 40), (x + sway * .4, H - h * .5), (x + sway, H - h)], closed=False), P(col, stroke=22))
+
+def tooth_no(c, x, y, s, T, t0):
+    """Molar icon with a red cross (language-neutral 'no chewing')."""
+    k = pop(T, t0, .25)
+    if k <= 0: return
+    c.save(); c.translate(x, y); c.scale(s * k, s * k); c.rotate(-6)
+    tooth = smooth_path([(-70, -60), (-30, -80), (0, -66), (30, -80), (70, -60), (66, 10), (40, 90), (12, 30), (-12, 30), (-40, 90), (-66, 10)], tension=.45)
+    c.drawPath(tooth, P(alpha(skia.ColorBLACK, .4), blur=10))
+    shaded(c, tooth, hexc("#fbfbf2"), light=(-.4, -.7), outline=hexc("#14121c"), ow=9)
+    kx = ease_out(seg(T, t0 + .2, t0 + .45))
+    if kx > 0:
+        for d in (-1, 1):
+            c.drawLine(-110 * kx, -110 * kx * d, 110 * kx, 110 * kx * d, P(hexc("#14121c"), stroke=40))
+            c.drawLine(-110 * kx, -110 * kx * d, 110 * kx, 110 * kx * d, P(hexc("#ff2d3b"), stroke=26))
+    c.restore()
+
+def padlock(c, x, y, s, T, t0, shake_amp=0.0):
+    k = pop(T, t0, .25)
+    if k <= 0: return
+    c.save(); c.translate(x + shake_amp * math.sin(T * 50), y); c.scale(s * k, s * k)
+    c.drawPath(smooth_path([(-40, 0), (-40, -60), (0, -92), (40, -60), (40, 0)], closed=False, tension=.6), P(hexc("#14121c"), stroke=30))
+    c.drawPath(smooth_path([(-40, 0), (-40, -60), (0, -92), (40, -60), (40, 0)], closed=False, tension=.6), P(hexc("#c9ccd6"), stroke=18))
+    body = skia.Path(); body.addRoundRect(skia.Rect.MakeXYWH(-70, -10, 140, 110), 18, 18)
+    shaded(c, body, hexc("#ffc43a"), outline=hexc("#14121c"), ow=8)
+    c.drawCircle(0, 35, 14, P(hexc("#14121c"))); c.drawRect(skia.Rect.MakeXYWH(-6, 40, 12, 30), P(hexc("#14121c")))
+    c.restore()
+
+def arrow_glyph(c, x, y, size, color=None, a=1.0):
+    """'→' drawn as a path (Lilita One lacks it)."""
+    color = alpha(color or skia.ColorWHITE, a); L = size * .8; t = size * .14
+    p = skia.Path(); p.moveTo(x - L / 2, y - t / 2); p.lineTo(x + L / 2 - size * .3, y - t / 2); p.lineTo(x + L / 2 - size * .3, y - size * .3)
+    p.lineTo(x + L / 2, y); p.lineTo(x + L / 2 - size * .3, y + size * .3); p.lineTo(x + L / 2 - size * .3, y + t / 2); p.lineTo(x - L / 2, y + t / 2); p.close()
+    c.drawPath(p, P(alpha(hexc("#14121c"), a), stroke=size * .1)); c.drawPath(p, P(color))
+
+def drop_icon(c, x, y, r, col, thick=0.0):
+    """Liquid drop; thick>0 adds a honey-like drip string."""
+    p = skia.Path(); p.moveTo(x, y - r * 1.6); p.cubicTo(x + r * .4, y - r * .9, x + r, y - r * .3, x + r, y + r * .1)
+    p.arcTo(skia.Rect.MakeXYWH(x - r, y - r * .9, 2 * r, 2 * r), 0, 180, False); p.cubicTo(x - r, y - r * .3, x - r * .4, y - r * .9, x, y - r * 1.6); p.close()
+    shaded(c, p, col, outline=hexc("#14121c"), ow=6)
+    if thick > 0: c.drawLine(x, y + r, x, y + r + 60 * thick, P(col, stroke=r * .35))
+
+def gauge(c, x, y, R, k, T):
+    """Half-dial from a thin drop (left) to a thick drop (right); needle at k 0..1."""
+    arc = skia.Path(); arc.addArc(skia.Rect.MakeXYWH(x - R, y - R, 2 * R, 2 * R), 180, 180)
+    c.drawPath(arc, P(hexc("#14121c"), stroke=46))
+    p = lin((x - R, y), (x + R, y), [hexc("#7fe3ff"), hexc("#ffd166"), hexc("#ff8c1a")]); p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(30)
+    c.drawPath(arc, p)
+    drop_icon(c, x - R - 10, y + 80, 36, hexc("#9fe8ff"))
+    drop_icon(c, x + R + 10, y + 80, 36, hexc("#ffb02e"), thick=.6)
+    a = math.pi + math.pi * clamp(k) + .05 * math.sin(T * 30) * (0 < k < 1)
+    c.drawLine(x, y, x + math.cos(a) * R * .85, y + math.sin(a) * R * .85, P(hexc("#14121c"), stroke=22))
+    c.drawLine(x, y, x + math.cos(a) * R * .85, y + math.sin(a) * R * .85, P(hexc("#ff2d3b"), stroke=12))
+    c.drawCircle(x, y, 22, P(hexc("#14121c"))); c.drawCircle(x, y, 14, P(hexc("#ffd83a")))
+
+def gulp_icon(c, x, y, s, k, col=None):
+    """Tiny throat-gulp badge used as a counter unit."""
+    if k <= 0: return
+    c.save(); c.translate(x, y); c.scale(s * k, s * k)
+    c.drawCircle(0, 0, 34, P(hexc("#14121c"))); c.drawCircle(0, 0, 27, P(col or hexc("#7ff0ff")))
+    c.drawPath(smooth_path([(-12, -10), (0, 4), (12, -10)], closed=False), P(hexc("#14121c"), stroke=7))
+    c.restore()

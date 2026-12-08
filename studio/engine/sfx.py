@@ -125,3 +125,53 @@ def flap(n=4, seed=15):
 
 LIB = dict(whoosh=whoosh, splash=splash, pop=pop, slam=slam, rewind=rewind, freeze=freeze, marker=marker, pour=pour,
            gull=gull_call, gulp=gulp_sfx, tick=tick, boing=boing, flap=flap)
+
+# ------------------------------------------------------------------ EP07 sounds
+def tongue_snap(seed=31):
+    """elastic 'thwip': fast rising pitch zip + rubbery body + wet click."""
+    d = .22; t = t_(d)
+    zip_ = chirp(d, 180, 1900, "exp") * env(int(d * SR), .002, .09, 3)
+    body = np.sin(2 * np.pi * np.cumsum(140 + 260 * np.exp(-t * 30)) / SR) * env(int(d * SR), .001, .08) * .7
+    click = hp(noise(.02, seed), 2500) * env(int(.02 * SR), .0005, .006)
+    y = pad(zip_ * .5 + body, d); y[int(.15 * SR):int(.15 * SR) + len(click)] += click * .8
+    return norm(reverb(y.astype(np.float32), .12, .3), .9)
+def cricket_chirp(n=3, seed=32):
+    """synthesised field-cricket chirp: 4.5 kHz carrier, pulsed."""
+    out = np.zeros(int((n * .32 + .2) * SR), np.float32)
+    for k in range(n):
+        for p_ in range(4):
+            d = .022; t = t_(d); x = np.sin(2 * np.pi * (4500 + 60 * p_) * t) * np.sin(np.pi * t / d) ** 2
+            s = int((k * .32 + p_ * .035) * SR); out[s:s + len(x)] += x.astype(np.float32)
+    return norm(reverb(out, .2, .6), .5)
+def xray_on(d=.9, seed=33):
+    """power-up: rising saw hum + sparkle + low thump."""
+    t = t_(d); f = 60 * (240 / 60) ** (t / d)
+    saw = (2 * ((np.cumsum(f) / SR) % 1) - 1) * env(int(d * SR), .25, .5, 1.5)
+    saw = lp(saw.astype(np.float32), 1800) * .5
+    spark = bp(noise(d, seed), 5000, 9000) * np.linspace(0, 1, len(t)) ** 2 * .25
+    thump = np.sin(2 * np.pi * 55 * t_(.3)) * env(int(.3 * SR), .002, .12)
+    y = (saw + spark).astype(np.float32); y[:len(thump)] += thump.astype(np.float32) * .8
+    return norm(reverb(y, .2, .6), .8)
+def squelch(d=.5, seed=34):
+    """eyeball sinking: wet low glide down + squish noise."""
+    t = t_(d); f = 220 * (90 / 220) ** (t / d)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + .4 * np.sin(2 * np.pi * 23 * t)) * env(int(d * SR), .02, .25, 2)
+    wet = bp(noise(d, seed), 300, 1400) * env(int(d * SR), .01, .15) * .5
+    return norm(reverb((x + wet).astype(np.float32), .15, .4), .8)
+def clunk(seed=35):
+    """padlock: metallic click + body."""
+    d = .35; t = t_(d)
+    m = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in ((1800, 30), (2650, 40), (4100, 55))) * .3
+    thud = lp(noise(d, seed), 400) * env(int(d * SR), .001, .06)
+    return norm(reverb((m + thud).astype(np.float32), .15, .4), .8)
+def ding(f=1320):
+    d = .6; t = t_(d)
+    x = (np.sin(2 * np.pi * f * t) + .4 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 8)) * np.exp(-t * 6)
+    return norm(x.astype(np.float32), .5)
+def stretch(d=.5, seed=36):
+    """sticky goo stretch: slow rising wobble + crackle."""
+    t = t_(d); f = 120 + 200 * t / d + 30 * np.sin(2 * np.pi * 11 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(int(d * SR), .05, .3, 1.5) * .6
+    cr = bp(noise(d, seed), 1500, 4000) * (np.random.default_rng(seed).random(len(t)) > .995) * 3
+    return norm(reverb((x + cr).astype(np.float32), .15, .4), .7)
+LIB.update(tongue=tongue_snap, chirp=cricket_chirp, xray=xray_on, squelch=squelch, clunk=clunk, ding=ding, stretch=stretch)

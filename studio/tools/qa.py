@@ -33,6 +33,17 @@ def run(ep):
     al = json.load(open(os.path.join(d, "build", "align.json")))
     R["voice_heard_ok"] = all(v.get("match") or v.get("accepted") for v in al.values())
     R["no_captions_flag"] = not getattr(load_scenes(d), "CAPTIONS", False)
+    eps = sorted(x for x in os.listdir(os.path.join(HERE, "episodes")) if x < name and os.path.exists(os.path.join(HERE, "episodes", x, "script.py")))
+    U = getattr(S, "UNIQUE", None)
+    if U and eps:
+        sp = importlib.util.spec_from_file_location("p", os.path.join(HERE, "episodes", eps[-1], "script.py")); PS = importlib.util.module_from_spec(sp); sp.loader.exec_module(PS)
+        PU = getattr(PS, "UNIQUE", {}); same = [k for k in U if PU.get(k) and PU.get(k) == U[k]]
+        fmt_uses = 0
+        for x in eps[-9:]:
+            sp = importlib.util.spec_from_file_location("q", os.path.join(HERE, "episodes", x, "script.py")); Q = importlib.util.module_from_spec(sp); sp.loader.exec_module(Q)
+            fmt_uses += getattr(Q, "UNIQUE", {}).get("format") == U.get("format")
+        R["unique_vs_previous"] = not same and fmt_uses < 2; R["_unique_same_fields"] = same
+    else: R["unique_vs_previous"] = False
     R["sources_md"] = os.path.exists(os.path.join(d, "SOURCES.md"))
     R["upload_lint"] = not lint_upload.check(os.path.join(out, f"{name}_upload.md"))[0]
     R["thumbnail"] = os.path.exists(os.path.join(out, f"{name}_thumbnail.png"))

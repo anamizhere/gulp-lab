@@ -28,5 +28,7 @@ import re
 NUM = {"60": "sixty", "11": "eleven", "3": "three", "0": "zero", "30": "thirty", "5": "five", "2": "two", "1": "one", "10": "ten", "20": "twenty"}
 def norm(t):
     t = t.lower().replace("slow -mo", "slowmo").replace("slo-mo", "slowmo").replace("slow-mo", "slowmo").replace("slo -mo", "slowmo").replace("slow mo", "slowmo")
+    t = re.sub(r"\bx\s*-?\s*rays?\b", "xray", t).replace("%", " percent")
+    t = re.sub(r"\b74\b", "seventy four", t)
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]
