@@ -1,0 +1,15 @@
+{
+ "scores": {
+  "voice_naturalness": 10,
+  "intelligibility": 10,
+  "expressiveness": 10,
+  "pacing": 10,
+  "clipping_harshness": 10
+ },
+ "problems": [],
+ "heard_text": "This bird just caught a fish and it won't even chew it.",
+ "summary": "The narration is clean, well-paced, and natural with no noticeable technical or performance issues.",
+ "model": "gemini-3.5-flash-lite",
+ "min": 10,
+ "pass": true
+}

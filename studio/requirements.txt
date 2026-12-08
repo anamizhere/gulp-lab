@@ -1,0 +1,9 @@
+skia-python>=87
+numpy
+scipy
+soundfile
+mido
+pyloudnorm
+faster-whisper
+requests
+# Kokoro fallback voice (installed by setup.py: torch CPU wheel + kokoro/misaki without deps)

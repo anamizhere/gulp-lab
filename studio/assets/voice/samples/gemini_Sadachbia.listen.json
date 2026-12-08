@@ -1,0 +1,24 @@
+{
+ "scores": {
+  "voice_naturalness": 7,
+  "intelligibility": 9,
+  "expressiveness": 7,
+  "pacing": 7,
+  "clipping_harshness": 9
+ },
+ "problems": [
+  {
+   "t": 0.2,
+   "issue": "A bit of a heavy breath in before starting."
+  },
+  {
+   "t": 0.6,
+   "issue": "There's a noticeable digital artifact or glitch sound right in the middle of 'narrator'."
+  }
+ ],
+ "heard_text": "You are the narrator of a fun animal science short. Natural, warm, playful storyteller, not an announcer. Conversational American English, varied pitch, tiny smile in the voice. Delivery, hushed and amazed, like sharing a secret. Slight pause after fish. Say exactly this line and nothing else. This bird just caught a fish, and it won't even chew it.",
+ "summary": "Overall good delivery with a warm tone, but contains a noticeable digital glitch or artifact during the word 'narrator'.",
+ "model": "gemini-3.5-flash-lite",
+ "min": 7,
+ "pass": false
+}
