@@ -137,7 +137,7 @@ STOM = (-120, -150)
 def shot_E(c, T):
     t0 = TM["L5"]
     props.xray_bg(c, T)
-    with camera(c, 0.66, 120, -330, 0, 0, 60):
+    with camera(c, 0.8, 250, -320, 0, 0, 80):
         chars.pelican(c, 0, 0, 1.0, T, xray=True, neck=0.9, pouch=1.0, water=.6, fish_u=.35)
         # the stomach (small) glowing inside the body
         sx, sy = STOM
@@ -249,7 +249,6 @@ def shot_J(c, T):
         gs = "sit" if T < tb else "fall"
         gull_scene(c, T, PAL_I, tip=tip, pouch=lerp(.5, .25, seg(T, tb, tg)), swallow_u=su if T > tg else None,
                    gull_state=gs, gl=seg(T, tb, tb + 1.3), look=(.3, -1) if T < tb else (.6, -.2))
-        if T < tb: text(c, "TOO SLOW", W / 2, 330, 110, fill=skia.ColorWHITE, scale=pop(T, t0 + .1, .2, out_t=tb), rot=-5)
     else:
         props.xray_bg(c, T, hexc("#061a33"))
         dx, dy = shake(T, tg, .4, 26)
@@ -257,7 +256,7 @@ def shot_J(c, T):
             chars.pelican(c, 0, 0, 1.0, T, xray=True, neck=0.85, head_rot=-58, pouch=.2, water=0, swallow={"u": su, "scale": 1.15})
         props.gulpcam_frame(c, T)
         props.sound_word(c, T, tg, "GULP!", W / 2, 640, 260, color=hexc("#ffd83a"), t_out=tg + .9)
-        flash(c, T, tg, .14, peak=.8)
+        flash(c, T, tg, .1, peak=.4)
 
 # ---------------------------------------------------------------- K: zero chews
 def shot_K(c, T):

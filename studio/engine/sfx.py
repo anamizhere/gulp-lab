@@ -57,7 +57,7 @@ def splash(seed=2):
         s = int(SR * (0.15 + r.random() * 1.0)); d = .03 + .03 * r.random(); f = 900 + 1800 * r.random()
         dr = chirp(d, f, f * 1.8) * env(int(d * SR), .001, d / 2) * (.15 + .2 * r.random())
         x[s:s + len(dr)] += dr[:len(x) - s]
-    return norm(reverb(x, .25, .8), .95)
+    return norm(lp(reverb(x, .25, .8), 7000), .95)
 def pop(f=600, d=0.12):
     x = chirp(d, f * 2.2, f * .7) * env(int(d * SR), .001, d / 3)
     click = hp(noise(.01), 3000) * env(int(.01 * SR), .0005, .004) * .5; x[:len(click)] += click

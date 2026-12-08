@@ -1,7 +1,7 @@
 """EP06 sound: original music (F major, bouncy 'sports replay'), GULP sting, SFX cues synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, -15.0, 9.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 7.5, 8.0
 
 def _t(TL):
     L = {k: v["s"] for k, v in TL["lines"].items()}; Wd = TL["words"]
@@ -66,7 +66,7 @@ def cues(TL):
     add(L["L3"], "whoosh", -6, .2, d=max(.5, wf("L3", "splash") - L["L3"]), up=False)
     add(wf("L3", "sixty") , "pop", -12, .5, f=700)
     add(L["L3"] + .1, "marker", -12, -.3, d=.8)
-    add(wf("L3", "splash") - .02, "splash", -2)
+    add(wf("L3", "splash") - .02, "splash", -4)
     add(L["L4"] + .2, "pour", -14, 0, d=1.2)
     add(wf("L4", "three") - .02, "slam", -5)
     add(L["L5"], "whoosh", -10, -.2); add(L["L5"] + .15, "marker", -12, -.4, d=.35)

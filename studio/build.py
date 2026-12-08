@@ -26,6 +26,54 @@ def cmd_tts(d, only):
         info = tts.speak(text, note, B(d, "lines", f"{lid}.wav"), voice)
         print(lid, info["model"], info["voice"])
 
+def cmd_tts_whole(d, tries=4, reuse=False):
+    """One directed take of the whole script, split into lines by Whisper word times (more natural flow, consistent voice)."""
+    from engine import tts, align
+    import soundfile as sf, numpy as np, difflib
+    S = load(d, "script"); voice = getattr(S, "VOICE", tts.DEFAULT_VOICE).split(":")[1]
+    full = "\n".join(t for _, t, _ in S.LINES)
+    style = getattr(S, "WHOLE_STYLE", "an upbeat, fast-paced YouTube Short narrator: warm, playful and natural, about 175 words per minute, tight pauses")
+    want = [(lid, align.norm(t)) for lid, t, _ in S.LINES]
+    flat = [w for _, ws in want for w in ws]
+    for k in range(tries):
+        p = B(d, "lines", "_whole.wav")
+        models = tts.TTS_MODELS[k % 2:] + tts.TTS_MODELS[:k % 2]
+        if reuse and os.path.exists(p): info = {"model": "reused"}
+        else:
+            try: info = tts.gemini_tts(full, style, voice, p, models=models)
+            except Exception as e: print("tts error", str(e)[:100]); continue
+        ws = align.words(p); heard = [align.norm(w["w"]) for w in ws]
+        hw = [h[0] if h else "" for h in heard]
+        sm = difflib.SequenceMatcher(None, flat, hw); r = sm.ratio()
+        print(f"take {k}: {info['model']} match {r:.2f} dur {ws[-1]['e']:.1f}s")
+        if r < 0.85: continue
+        mp = {a: b for blk in sm.get_matching_blocks() for a, b in zip(range(blk.a, blk.a + blk.size), range(blk.b, blk.b + blk.size))}
+        a, sr = sf.read(p); idx = 0; bounds = []
+        for lid, wl in want:
+            i0, i1 = idx, idx + len(wl) - 1; idx += len(wl)
+            js = [mp[i] for i in range(i0, i1 + 1) if i in mp]
+            if not js: break
+            bounds.append((lid, ws[min(js)]["s"], ws[max(js)]["e"]))
+        if len(bounds) != len(want): print("could not map all lines"); continue
+        for n, (lid, s, e) in enumerate(bounds):
+            prev_e = bounds[n - 1][2] if n else 0; next_s = bounds[n + 1][1] if n + 1 < len(bounds) else len(a) / sr
+            cs = max((prev_e + s) / 2, s - 0.12); ce = min((e + next_s) / 2, e + 0.45)
+            sf.write(B(d, "lines", f"{lid}.wav"), a[int(cs * sr):int(ce * sr)], sr)
+        print("split into", len(bounds), "lines"); return True
+    return False
+
+def compress_pauses(a, sr, max_gap=0.22, thr_db=-38):
+    import numpy as np
+    fr = int(.01 * sr); n = len(a) // fr
+    e = np.array([np.sqrt((a[i * fr:(i + 1) * fr] ** 2).mean()) for i in range(n)]) > 10 ** (thr_db / 20)
+    out = []; run = 0; keep = int(max_gap / .01)
+    for i in range(n):
+        if e[i]: run = 0; out.append(a[i * fr:(i + 1) * fr])
+        else:
+            run += 1
+            if run <= keep: out.append(a[i * fr:(i + 1) * fr])
+    return np.concatenate(out) if out else a
+
 def cmd_align(d):
     from engine import align
     import soundfile as sf, numpy as np
@@ -36,10 +84,13 @@ def cmd_align(d):
         # trim leading/trailing silence (-45 dB)
         env = np.abs(a) > 10 ** (-45 / 20); idx = np.where(env)[0]
         s0, s1 = max(0, idx[0] - int(0.03 * sr)), min(len(a), idx[-1] + int(0.06 * sr))
-        sf.write(B(d, "lines", f"{lid}_trim.wav"), a[s0:s1], sr)
+        a = compress_pauses(a[s0:s1], sr, getattr(S, "MAX_PAUSE", 0.22)); s0, s1 = 0, len(a)
+        fade = min(len(a), int(.008 * sr)); a[:fade] *= np.linspace(0, 1, fade); a[-fade:] *= np.linspace(1, 0, fade)
+        sf.write(B(d, "lines", f"{lid}_trim.wav"), a, sr)
         ws = align.words(B(d, "lines", f"{lid}_trim.wav"))
         heard = " ".join(w["w"] for w in ws)
-        ok = align.norm(heard) == align.norm(text)
+        import difflib
+        ok = align.norm(heard) == align.norm(text) or difflib.SequenceMatcher(None, align.norm(heard), align.norm(text)).ratio() >= .85
         res[lid] = {"text": text, "heard": heard, "match": ok, "dur": round((s1 - s0) / sr, 3), "words": ws}
         print(f"{lid} {'OK ' if ok else 'DIFF'} {res[lid]['dur']:.2f}s | {heard}")
     json.dump(res, open(B(d, "align.json"), "w"), indent=1)
@@ -152,6 +203,7 @@ if __name__ == "__main__":
     d, c, rest = ep_dir(a[0]), a[1], a[2:]
     t0 = time.time()
     if c == "tts": cmd_tts(d, rest)
+    elif c == "ttswhole": cmd_tts_whole(d, reuse="--reuse" in rest)
     elif c == "align": cmd_align(d)
     elif c == "timeline": cmd_timeline(d)
     elif c == "still": cmd_still(d, [float(x) for x in rest])
