@@ -238,7 +238,8 @@ def red_ring(c, x, y, r, t, t0, sw=12):
     """Signature red ring, drawn on like a marker."""
     k = ease_out(seg(t, t0, t0 + 0.35))
     if k <= 0: return
-    p = skia.Path(); p.addArc(skia.Rect.MakeXYWH(x - r, y - r * .9, 2 * r, 1.8 * r), -100, 370 * k)
+    p = skia.Path(); p.addArc(skia.Rect.MakeXYWH(x - r, y - r * .9, 2 * r, 1.8 * r), -100, min(359.0, 370 * k))
+    if k >= 0.97: p = skia.Path(); p.addOval(skia.Rect.MakeXYWH(x - r, y - r * .9, 2 * r, 1.8 * r))
     c.drawPath(p, P(alpha(skia.ColorBLACK, .35), stroke=sw + 6, blur=3))
     c.drawPath(p, P(hexc("#ff2d3b"), stroke=sw))
 def red_arrow(c, x0, y0, x1, y1, t, t0, sw=14, color=None):

@@ -133,17 +133,21 @@ def pelican_head(c, T, bill_open=0.0, pouch=0.0, fish_u=None, fish_wig=1.0, wate
         c.drawOval(skia.Rect.MakeXYWH(bx1 * .25, sag * .25, bx1 * .35, sag * .2), P(alpha(skia.ColorWHITE, .18 * pouch), blur=18))
         c.restore()
         c.drawPath(pouch_path, P(OUT, stroke=7))
-    # drain droplets from the sides of the bill
+    # drain: water spilling over the edges of the bill and running down the outside of the pouch
     if drain > 0:
         r = rng(seed + 31)
-        for k in range(26):
-            ph = (T * (1.3 + r.random()) + r.random()) % 1
-            x0 = lerp(80, bx1 - 30, r.random()); y0 = 10 + sag * 0.15
-            c.drawCircle(x0 + ph * 30, y0 + ph * ph * 520, 6 + 6 * r.random(), P(alpha(hexc("#bfe9ff"), drain * (1 - ph))))
-        for k in range(3):
-            x0 = 120 + k * 120
-            p = smooth_path([(x0, 14), (x0 + 10, 120 + 30 * math.sin(T * 9 + k)), (x0 + 18, 300)], closed=False)
-            c.drawPath(p, P(alpha(hexc("#9fdcff"), .55 * drain), stroke=16 + 4 * math.sin(T * 7 + k)))
+        for k, (x0, lean) in enumerate(((bx1 - 40, 70), (bx0 + 10, -50))):   # spill at the bill tip and the corner
+            L = sag * (0.35 if k == 0 else 0.9) + 560
+            pts = [(x0, 4), (x0 + lean * .5 + 8 * math.sin(T * 8 + k), L * .22), (x0 + lean + 12 * math.sin(T * 6 + k * 2), L * .6), (x0 + lean * 1.2, L)]
+            p = smooth_path(pts, closed=False)
+            for j, (wd, col, aa) in enumerate(((34, hexc("#0d4f73"), .3), (24, hexc("#8fd8ff"), .9), (8, skia.ColorWHITE, .85))):
+                w = (wd + 5 * math.sin(T * 11 + k + j)) * drain
+                c.drawPath(p, P(alpha(col, aa * drain), stroke=w))
+        for k in range(22):
+            ph = (T * (1.4 + r.random()) + r.random()) % 1
+            x0 = bx1 - 40 + 70 * ph if k % 2 else bx0 + 10 - 50 * ph
+            x0 += 30 * (r.random() - .5)
+            c.drawCircle(x0, 6 + ph * ph * (sag + 560), 5 + 7 * r.random(), P(alpha(hexc("#d6f3ff"), drain * (1 - ph * .6))))
     # lower mandible rami
     ram = smooth_path([(bx0 - 10, -6), (bx1 + 8, 2), (bx1 + 8, 14), (bx0 - 10, 14)], tension=.2)
     c.drawPath(ram, P(shade(C["bill"], -.15) if not xray else alpha(hexc("#e9fdff"), .5)))
@@ -179,7 +183,7 @@ def pelican_head(c, T, bill_open=0.0, pouch=0.0, fish_u=None, fish_wig=1.0, wate
         c.drawCircle(30, -30, 24, P(hexc("#e9fdff"), stroke=5))
 
 def pelican(c, x, y, s, T, head_rot=0.0, neck=0.5, wing="fold", flap=0.0, body_rot=0.0, xray=False, swallow=None,
-            seed=0, **head):
+            seed=0, neck_fwd=False, show_body=True, **head):
     """Full pelican floating/standing. Origin (x,y) = waterline under body. s scale (1 ≈ 900 px long).
     neck 0..1 (tucked..extended), head_rot deg (neg = tip bill up), wing: fold|dive|spread.
     swallow: dict(u=0..1 along neck, scale) draws fish bulge in neck (GULP-CAM if xray)."""
@@ -200,6 +204,9 @@ def pelican(c, x, y, s, T, head_rot=0.0, neck=0.5, wing="fold", flap=0.0, body_r
     ext = lerp(0.0, 1.0, neck)
     hx, hy = lerp(150, 250, ext), lerp(-420, -640, ext)
     n_pts = [(nx0, ny0), (lerp(170, 210, ext), lerp(-290, -380, ext)), (lerp(120, 200, ext), lerp(-360, -520, ext)), (hx - 40, hy + 40)]
+    if neck_fwd:   # stretched straight forward (dive)
+        nx0, ny0 = 120, -170; hx, hy = 470, -190
+        n_pts = [(nx0, ny0), (250, -185), (hx - 60, hy + 5)]
     neck_path = smooth_path(n_pts, closed=False)
     bul = None
     if swallow:
@@ -256,5 +263,5 @@ def pelican_dive(c, x, y, s, T, angle=62, seed=0, xray=False):
     """Plunge-dive: side view, wings swept back, neck stretched, whole bird pitched down by `angle` deg.
     (x,y) = bill tip region centre of rotation is the body."""
     c.save(); c.translate(x, y); c.rotate(angle)
-    pelican(c, 0, 0, s, T, head_rot=72, neck=1.0, wing="swept", seed=seed, xray=xray, look=(0.4, 0.9), bill_open=0, pouch=0)
+    pelican(c, 0, 0, s, T, head_rot=4, neck=1.0, wing="swept", seed=seed, xray=xray, look=(1, 0.3), bill_open=0, pouch=0, neck_fwd=True)
     c.restore()

@@ -3,7 +3,7 @@ Gemini output = 24 kHz 16-bit mono PCM (base64) -> wav. Key: GEMINI_API_KEY_2 (T
 import os, base64, time, wave, json, requests
 import numpy as np
 
-TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-pro-preview-tts", "gemini-2.5-flash-preview-tts"]
+TTS_MODELS = ["gemini-2.5-pro-preview-tts", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]  # 3.8 tends to read the direction aloud: last
 DEFAULT_VOICE = os.environ.get("GULP_VOICE", "gemini:Laomedeia")  # owner pick pending (8 Dec): Laomedeia | Achird | kokoro:af_heart
 STYLE = "warm, playful, natural storyteller"
 
