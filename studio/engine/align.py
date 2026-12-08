@@ -1,0 +1,29 @@
+"""Word alignment with faster-whisper (MIT). Returns words with start/end per line wav."""
+_M = None
+def model():
+    global _M
+    if _M is None:
+        from faster_whisper import WhisperModel
+        _M = WhisperModel("small.en", device="cpu", compute_type="int8")
+    return _M
+
+def load16k(wav):
+    import soundfile as sf, numpy as np
+    from scipy.signal import resample_poly
+    from math import gcd
+    a, sr = sf.read(wav, dtype="float32")
+    if a.ndim > 1: a = a.mean(1)
+    g = gcd(sr, 16000)
+    return resample_poly(a, 16000 // g, sr // g).astype("float32")
+
+def words(wav, prompt=None):
+    segs, _ = model().transcribe(load16k(wav), word_timestamps=True, beam_size=5, initial_prompt=prompt, vad_filter=False)
+    out = []
+    for s in segs:
+        for w in s.words:
+            out.append({"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3), "p": round(w.probability, 3)})
+    return out
+
+import re
+def norm(t):
+    return re.sub(r"[^a-z0-9 ]", "", t.lower().replace("-", " ").replace("'", "")).split()

@@ -5,8 +5,7 @@ import numpy as np
 
 TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-pro-preview-tts", "gemini-2.5-flash-preview-tts"]
 DEFAULT_VOICE = os.environ.get("GULP_VOICE", "gemini:Laomedeia")  # owner pick pending (8 Dec): Laomedeia | Achird | kokoro:af_heart
-STYLE = ("You are the narrator of a fun animal-science Short. Natural, warm, playful storyteller, "
-         "not an announcer. Conversational American English, varied pitch, tiny smile in the voice. ")
+STYLE = "warm, playful, natural storyteller"
 
 def _key():
     return os.environ["GEMINI_API_KEY_2"]
@@ -16,7 +15,8 @@ def write_wav(path, pcm16, sr=24000):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm16)
 
 def gemini_tts(text, direction, voice, out_wav, models=TTS_MODELS, retries=3):
-    prompt = f"{STYLE}Delivery: {direction}\nSay exactly this line and nothing else:\n{text}"
+    d = direction.rstrip(". ")
+    prompt = f"Say in a {STYLE} voice ({d[0].lower() + d[1:]}): {text}"
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
@@ -56,13 +56,30 @@ def kokoro_tts(text, out_wav, voice="af_heart", speed=1.0):
     write_wav(out_wav, pcm, 24000)
     return {"model": "kokoro", "voice": voice, "sr": 24000}
 
-def speak(text, direction, out_wav, voice=DEFAULT_VOICE):
-    """voice = 'gemini:<Name>' or 'kokoro:<name>'. Falls back to Kokoro if Gemini fails."""
+def verify(text, wav):
+    """Whisper the take; reject if it says extra words (prompt read aloud) or misses many."""
+    from engine import align
+    heard = align.norm(" ".join(w["w"] for w in align.words(wav)))
+    want = align.norm(text)
+    import difflib
+    r = difflib.SequenceMatcher(None, want, heard).ratio()
+    return r >= 0.8 and len(heard) <= len(want) + 2, " ".join(heard), r
+
+def speak(text, direction, out_wav, voice=DEFAULT_VOICE, tries=4):
+    """voice = 'gemini:<Name>' or 'kokoro:<name>'. Every Gemini take is verified with Whisper;
+    bad takes are retried (rotating models), then Kokoro fallback."""
     kind, name = voice.split(":", 1)
     if kind == "gemini":
-        try:
-            return gemini_tts(text, direction, name, out_wav)
-        except Exception as e:
-            print("  ! Gemini TTS failed, Kokoro fallback:", str(e)[:120])
-            return kokoro_tts(text, out_wav)
+        for i in range(tries):
+            models = TTS_MODELS[i % len(TTS_MODELS):] + TTS_MODELS[:i % len(TTS_MODELS)]
+            try:
+                info = gemini_tts(text, direction, name, out_wav, models=models)
+            except Exception as e:
+                print("  ! Gemini TTS error:", str(e)[:120]); continue
+            ok, heard, r = verify(text, out_wav)
+            if ok:
+                info["heard"] = heard; return info
+            print(f"  ! take rejected ({info['model']}, match {r:.2f}): {heard[:80]}")
+        print("  ! Gemini failed verification, Kokoro fallback")
+        return kokoro_tts(text, out_wav)
     return kokoro_tts(text, out_wav, voice=name)

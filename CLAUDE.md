@@ -28,6 +28,10 @@ Read only the section you need.
 | (AI) | spicy/water, pineapple | scheduled 9 Dec 14:15 and 10 Dec 14:30 UTC (owner decision) | owner's original Gemini titles; altered content = No (owner decision); do not modify |
 | EP06→ | see `audit/CALENDAR_30_DAYS.md` | from 12 Dec | v2 |
 
+### Owner decisions
+- 8 Dec 2026: voice = **Gemini `Laomedeia` (female)**, owner-approved. Kokoro `af_heart` only as fallback.
+- 8 Dec 2026: owner authorises the production session to **schedule uploads itself** (private + `publishAt` at the calendar slot, then verify) without waiting for input, **only after** every item of §11 passes. Never publish below the bar; slip the date instead. Every episode must be unique (format, characters, structure): no repeated or mass-produced content.
+
 ## 1. Channel promise and identity
 - **The promise:** *something gets gulped, and we show you how* (animals 60%, your body 30%, plants/nature 10%).
 - **Audience:** curious adults aged 25–54 and families (77% of viewers are adults). All-ages tone, not kid-targeted.
