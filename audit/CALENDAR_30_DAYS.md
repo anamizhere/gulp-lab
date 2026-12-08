@@ -17,8 +17,8 @@
 
 | Date (UTC 14:00) | Day | Item | Format | Audience |
 |---|---|---|---|---|
-| Wed 9 Dec 14:15 | Wed | ~~Stop Drinking Water After Spicy Food!~~ **HOLD** (set private; AI-image style) | — | — |
-| Thu 10 Dec 14:30 | Thu | ~~This Fruit Literally Eats You Back!~~ **HOLD** (set private; AI-image style) | — | — |
+| Wed 9 Dec 14:15 | Wed | Why Milk Beats Water for Spicy Food 🌶️ (owner decision: publish; altered content = Yes) | existing video | food-science curious adults |
+| Thu 10 Dec 14:30 | Thu | Why Pineapple Bites Your Tongue Back 🍍 (owner decision: publish; altered content = Yes) | existing video | food-science curious adults |
 | Sat 12 Dec | Sat | **EP06** How a Pelican Swallows a Whole Fish 😳 | Slow-mo replay | animal lovers, families |
 | Tue 15 Dec | Tue | **EP07** This Frog Swallows With Its Eyeballs 🐸 | GULP-CAM X-ray | curious adults, teens |
 | Thu 17 Dec | Thu | **EP08** This Plant Can Count to Five 🪰 | Countdown thriller | nature and plant fans, families |
@@ -33,7 +33,7 @@
 | Tue 5 Jan | Tue | **EP16** This Snake's Heart Grows After a Big Meal 🐍 (derived from the long video; goes public **after** it) | Power-up transformation | animal and science fans |
 | Thu 7 Jan | Thu | **EP17** This Bird Throws Up Its Bones 🦉 | Mystery object (reverse reveal) | animal lovers, teens |
 
-**Reserves:** Why Your Stomach Doesn't Eat Itself 🤯 · How a Pitcher Plant Drowns Bugs 🪲 · Why Cows Chew Their Food Twice 🐄 · Why Water Can't Stop Spicy Burn 🌶️ (remake) · Why Pineapple Hurts Your Tongue 🍍 (remake).
+**Reserves:** Why Your Stomach Doesn't Eat Itself 🤯 · How a Pitcher Plant Drowns Bugs 🪲 · Why Cows Chew Their Food Twice 🐄 · (spicy and pineapple are published as they are, so no remakes are planned).
 
 **Variety rule:** no format twice in a row; each episode adds ≥1 new character or prop and 1 new signature sound.
 
