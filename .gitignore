@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+studio/out/*.mp4
+studio/out/frames/
+studio/assets/sf2/
+studio/episodes/*/build/
+*.sf2
+*.pt
+*.onnx
+.env

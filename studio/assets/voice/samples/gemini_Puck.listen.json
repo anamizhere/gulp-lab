@@ -1,0 +1,20 @@
+{
+ "scores": {
+  "voice_naturalness": 7,
+  "intelligibility": 10,
+  "expressiveness": 7,
+  "pacing": 8,
+  "clipping_harshness": 9
+ },
+ "problems": [
+  {
+   "t": 0.22,
+   "issue": "Slight mechanical artifact or mouth click on the word 'bird'."
+  }
+ ],
+ "heard_text": "This bird just caught a fish and it won't even chew it.",
+ "summary": "Clear, natural animal-science narration with a slight mouth click near the beginning.",
+ "model": "gemini-3.5-flash-lite",
+ "min": 7,
+ "pass": false
+}

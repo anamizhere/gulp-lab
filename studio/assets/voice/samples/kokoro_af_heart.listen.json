@@ -1,0 +1,15 @@
+{
+ "scores": {
+  "voice_naturalness": 10,
+  "intelligibility": 10,
+  "expressiveness": 10,
+  "pacing": 10,
+  "clipping_harshness": 10
+ },
+ "problems": [],
+ "heard_text": "This bird just caught a fish and it won't even chew it. Wait for it the head tips back and gulp, head first in one go.",
+ "summary": "The audio is of broadcast quality with no noticeable problems.",
+ "model": "gemini-3.5-flash-lite",
+ "min": 10,
+ "pass": true
+}
