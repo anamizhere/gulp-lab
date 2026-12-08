@@ -62,7 +62,8 @@ def shot_A(c, T):
         red_arrow(c, 250, 470, 330, 600, T, 0.25)
         red_arrow(c, 830, 470, 750, 600, T, 0.35)
     else:
-        red_ring(c, W / 2 + 255 * z * 0 + 280, 560, 150, T, TM["watch"] - TM["END"])
+        ey = 1060 - 40 + 10 * sink - 200 + 112 * .75 * sink
+        red_ring(c, W / 2 + 230 * z, H / 2 + 40 + (ey - 1000) * z, 150 * z, T, TM["watch"] - TM["END"])
 
 def pulse(t, t0, dur):
     return math.sin(math.pi * seg(t, t0, t0 + dur))
