@@ -27,7 +27,8 @@ Read only the section you need.
 | (AI) | mint, popcorn, 3 AM brain, vinegar egg, cardiac ×3 | 30 Nov–7 Dec | AI-image style: never again. Altered content reviewed frame-by-frame 9 Dec: **Yes** = 3 AM brain (photoreal lab mice), popcorn (photoreal kernels), vinegar egg (photoreal jar); **No** = mint, cardiac ×3 (clearly animated/cartoon) |
 | (AI) | spicy/water, pineapple | scheduled 9 Dec 14:15 and 10 Dec 14:30 UTC (owner decision) | owner's original Gemini titles; altered content = No (owner decision); do not modify |
 | EP06 | This Bird's Chin Is a Fishing Net! 🐟 (pelican, slow-mo replay) | scheduled Sat 12 Dec 14:00 UTC, `_zF3noLnSqY` | v2 kit; QA pass; listen 8/10/9/10/9 |
-| EP07→ | see `audit/CALENDAR_30_DAYS.md` | from 15 Dec | v2 |
+| EP07 | This Frog Swallows With Its Eyeballs! 🐸 (frog, GULP-CAM X-ray) | scheduled Tue 15 Dec 14:00 UTC, `2YAOB459Be4` | v2 kit, no captions, voice v2 (best of 4 takes); QA pass; listen 8/9/9/9/9 |
+| EP08→ | see `audit/CALENDAR_30_DAYS.md` | from 15 Dec | v2 |
 
 ### Owner decisions
 - 9 Dec 2026: **EP06 stays as is** (captions burned in, scheduled 12 Dec); do not re-render.
