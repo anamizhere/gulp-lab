@@ -31,7 +31,7 @@ def setup(ctx):
     TM["rain"] = wfind("L3", "raindrop"); TM["waits"] = wfind("L3", "waits")
     TM["bump2"] = wfind("L4", "bump"); TM["two"] = wfind("L4", "^two"); TM["snap"] = wfind("L4", "snap")
     TM["tenth"] = wfind("L5", "tenth"); TM["catch"] = wfind("L6", "catch"); TM["eating"] = wfind("L6", "eating")
-    TM["twig"] = wfind("L7", "twig"); TM["kick7"] = wfind("L7", "kick"); TM["day"] = wfind("L7", "day"); TM["reopens"] = wfind("L7", "reopens")
+    TM["twig"] = wfind("L7", "twig"); TM["kick7"] = wfind("L7", "kick"); TM["day"] = wfind("L7", "trap"); TM["reopens"] = wfind("L7", "reopens")
     TM["three"] = wfind("L8", "three"); TM["four"] = wfind("L8", "four"); TM["five"] = wfind("L8", "five")
     TM["food"] = wfind("L9", "food"); TM["juices"] = wfind("L9", "juices"); TM["gulp"] = wfind("L9", "gulp")
     TM["days"] = wfind("L10", "days"); TM["swings"] = wfind("L10", "swings"); TM["counting"] = wfind("L11", "counting")

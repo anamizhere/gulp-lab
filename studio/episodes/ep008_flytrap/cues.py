@@ -84,7 +84,7 @@ def cues(TL):
     add(wf("L6", "catch"), "pop", -12, -.4, f=700); add(wf("L6", "eating") - .1, "pop", -12, 0, f=600); add(wf("L6", "eating") + .1, "pop", -12, .4, f=900)
     add(wf("L7", "twig") - .1, "pop", -10, .4, f=400)
     add(wf("L7", "kick") + .05, "boing", -14, .3, f=180)                   # the red X: no kick
-    add(wf("L7", "day") - .2, "timelapse", -8, 0, d=1.4)
+    add(wf("L7", "trap") - .2, "timelapse", -8, 0, d=1.4)
     add(L["L8"] - .1, "xray", -6, 0, d=.8)                                 # match cut into GULP-CAM
     add(L["L8"] + .2, "buzz", -12, 0, d=.6)
     for i, w in enumerate(("three", "four", "five")):
