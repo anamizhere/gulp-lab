@@ -1,0 +1,16 @@
+{
+ "reviewed": "2026-12-09, final render contact sheet (12 stills) + loop check",
+ "frame0_mid_action_subject_60_80": true,
+ "frame0_note": "frog face ~80% of width, eyes mid-sink, cricket legs kicking from the mouth",
+ "hook_text_<=5_words_gone_2.5s": true,
+ "hook_note": "'EYES IN?!' (2 words) y~400, fades 2.1-2.4 s",
+ "rehook_every_<=7s": true,
+ "rehook_note": "SNAP ~6.3 s, 10x ~7.6, gauge/sticky ~10-12, no-chew + ? ~13-15, X-ray cut 15.7, GULP ~23.6, twist/padlock 24.4, +74% ~27.4, loop eye ring ~32.5",
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "captions_note": "CAPTIONS=False; on-screen English: EYES IN?!, SNAP!, 10x SOFTER, GULP-CAM, GULP!, ?!, +74%, 2.3, 4.0; nothing important in top 150 / bottom 420 / right 140 below y=900",
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true
+}
