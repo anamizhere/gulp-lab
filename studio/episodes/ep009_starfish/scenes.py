@@ -121,9 +121,9 @@ def shot_C(c, T):
             for i in range(7):
                 n_i = row * 7 + i; ti = TM["crew"] + .07 * n_i
                 reach = ease_out(seg(T, ti, ti + .35))
-                bx = 70 + i * 160 + row * 80; by = 790 + row * 24
+                bx = 90 + i * 150 + row * 75; by = 800 + row * 30
                 ex = bx + 24 * math.sin(T * 4 + n_i) * (1 - k); ey = lerp(by + 70, shell_y, reach) - 30 * abs(math.sin(T * 5 + n_i)) * (1 - k) * reach
-                chars.tube_foot(c, bx, by, ex, ey, T, w=40 - 8 * row, seed=n_i)
+                chars.tube_foot(c, bx, by, ex, ey, T, w=66 - 10 * row, seed=n_i)
         # top edge of the clam shell below
         sh_p = skia.Path(); sh_p.moveTo(-60, shell_y + 20); sh_p.cubicTo(300, shell_y - 30, 780, shell_y - 30, 1140, shell_y + 20); sh_p.lineTo(1140, 1700); sh_p.lineTo(-60, 1700); sh_p.close()
         shaded(c, sh_p, hexc("#efe2c8"), light=(-.2, -.8), outline=hexc("#2a1d14"), ow=7)
