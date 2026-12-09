@@ -814,7 +814,7 @@ def clam(c, x, y, s, T, gap=0.0, look=(0, 0), fear=0.0, strain=0.0, eyes=True, s
     c.restore()
     c.restore()
 
-def clam_side(c, x, y, s, T, gap=0.0, meat=1.0, muscle=1.0, xray=True, seed=0, col=None):
+def clam_side(c, x, y, s, T, gap=0.0, meat=1.0, muscle=1.0, xray=True, seed=0, col=None, thick=False):
     """Clam in side cut-away (GULP-CAM): hinge on the left, opening on the right. s=1 ≈ 600 px long.
     gap 0..1 opens the valves; meat 0..1 how much of the clam is left; muscle 0..1 adductor strength (fades/thins)."""
     col = col or hexc("#efe2c8"); out = hexc("#2a1d14")
@@ -825,7 +825,8 @@ def clam_side(c, x, y, s, T, gap=0.0, meat=1.0, muscle=1.0, xray=True, seed=0, c
         p = skia.Path(); p.moveTo(-290, 0)
         if up: p.cubicTo(-250, -170, 240, -170, 300, 0)
         else: p.cubicTo(-250, 140, 240, 140, 300, 0)
-        p.lineTo(260, 0 if up else 0); p.cubicTo(200, (-118 if up else 100), -230, (-118 if up else 100), -260, 0); p.close()
+        ki = .45 if thick else 1.0
+        p.lineTo(260, 0 if up else 0); p.cubicTo(200, (-118 if up else 100) * ki, -230, (-118 if up else 100) * ki, -260, 0); p.close()
         return p
     # meat (inside) and adductor muscle
     if meat > 0.02:
@@ -847,6 +848,12 @@ def clam_side(c, x, y, s, T, gap=0.0, meat=1.0, muscle=1.0, xray=True, seed=0, c
             c.drawPath(v, P(alpha(col, .92))); c.drawPath(v, P(alpha(shade(col, -.25), .9), stroke=4))
             c.drawPath(v, P(alpha(glow, .5), stroke=10, blur=6)); c.drawPath(v, P(out, stroke=6))
         else: shaded(c, v, col, outline=out, ow=6)
+        if thick:   # growth ribs across the shell
+            c.save(); c.clipPath(v, doAntiAlias=True)
+            for i in range(1, 6):
+                c.drawPath(smooth_path([(-280 + i * 8, 0), (0, (-150 if up else 125) * (1 - i * .13)), (290 - i * 10, 0)], closed=False),
+                           P(alpha(shade(col, -.3), .5), stroke=5))
+            c.restore()
         c.restore()
     c.drawCircle(-284, 0, 16, P(hexc("#6a4a2a"))); c.drawCircle(-284, 0, 16, P(out, stroke=5))
     c.restore()
