@@ -1,0 +1,75 @@
+[
+ {
+  "take": 0,
+  "model": "reused",
+  "dur": 33.68,
+  "coverage": 0.988,
+  "extra_words": 2,
+  "scores": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 10,
+   "pacing": 9,
+   "clipping_harshness": 10
+  },
+  "judge": "gemini-3-flash-preview",
+  "problems": [
+   {
+    "t": 0.0,
+    "issue": "The 'Shh' at the beginning is slightly louder than the following whisper, though it fits the naturalist persona well."
+   },
+   {
+    "t": 24.5,
+    "issue": "The pace speeds up significantly during the 'seventy-four percent' line to fit the time constraint, which slightly breaks the relaxed naturalist vibe."
+   }
+  ],
+  "score": 18.6
+ },
+ {
+  "take": 1,
+  "model": "reused",
+  "dur": 33.6,
+  "coverage": 0.976,
+  "extra_words": 3,
+  "missing": [
+   [
+    "L4",
+    [
+     "frog",
+     "spit"
+    ]
+   ]
+  ],
+  "rejected": "words/length"
+ },
+ {
+  "take": 2,
+  "model": "reused",
+  "dur": 35.58,
+  "coverage": 1.0,
+  "extra_words": 1,
+  "rejected": "words/length"
+ },
+ {
+  "take": 3,
+  "model": "reused",
+  "dur": 33.92,
+  "coverage": 1.0,
+  "extra_words": 1,
+  "scores": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 10,
+   "pacing": 9,
+   "clipping_harshness": 10
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 25.5,
+    "issue": "Pacing accelerates slightly on 'Scientists stopped the eyes from helping', though remains fully intelligible."
+   }
+  ],
+  "score": 18.6
+ }
+]

@@ -93,6 +93,8 @@ def cmd_takes(d, n=4, reuse=False):
             # pauses: keep the performance, only trim dead air > 0.40 s
             a, sr = sf.read(p); a = compress_pauses(a, sr, 0.40, -40); sf.write(p, a, sr)
         a, sr = sf.read(p)
+        mp_cap = getattr(S, "TAKE_MAX_PAUSE", 0.40)
+        if mp_cap < 0.40: a = compress_pauses(a, sr, mp_cap, -40); sf.write(p, a, sr)   # tighter beats, same performance
         hw, ws = heard_tokens(align.words(p))
         sm = difflib.SequenceMatcher(None, flat, hw); M = sum(b.size for b in sm.get_matching_blocks())
         cov, extra = M / len(flat), len(hw) - M

@@ -33,3 +33,4 @@ MUST_SAY = {"L2": ["snap"], "L3": ["ten"], "L4": ["spit", "runny", "thick", "sti
 WHOLE_VO = True   # the chosen take is used as one continuous performance
 UNIQUE = dict(format="GULP-CAM POV journey (X-ray inside the head)", persona="hushed night-time pond naturalist turned giddy X-ray nerd", palette="moonlit teal/violet pond + x-ray cyan + lab purple",
               music="A minor 96 bpm kalimba + upright bass, vibraphone in x-ray", signature_sfx="elastic tongue snap + X-ray power-up + eyeball squelch", structure="catch -> tongue/spit facts -> X-ray mechanism -> lab-test twist -> bar chart", new_chars="frog (front/side/x-ray), cricket")
+TAKE_MAX_PAUSE = 0.28   # 9 Dec: takes ran 35-38 s; cap dead air (no time-stretch)
