@@ -2,7 +2,7 @@
 GULP-CAM section adds a low tremolo string pad + timpani), GULP sting, SFX cues synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 5.8, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 10.6, 8.0
 
 def _t(TL):
     L = {k: v["s"] for k, v in TL["lines"].items()}; Wd = TL["words"]
