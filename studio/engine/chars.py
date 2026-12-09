@@ -1479,3 +1479,224 @@ def ep13_crumb(c, x, y, s, T, rot=0.0, look=(0, 0), fear=0.0, happy=0.0, seed=0,
         c.drawPath(smooth_path([(-10, 16), (0, 22), (10, 16)], closed=False), P(hexc("#4a2408"), stroke=4))
     for k in (-1, 1): c.drawOval(skia.Rect.MakeXYWH(k * 34 - 9, 8, 18, 9), P(alpha(hexc("#ff6a4a"), .4), blur=3))
     c.restore()
+
+# ------------------------------------------------------------------ EP14 black swallower + snake mackerel prey
+EP14_BODY = hexc("#141a36"); EP14_DARK = hexc("#05060f"); EP14_CYAN = hexc("#5ff6ff"); EP14_VIO = hexc("#9a6bff")
+EP14_OUT = hexc("#2c2f6e")
+
+def _ep14_ribbon(pts, widths):
+    """Closed path around a polyline spine with per-point half-widths."""
+    n = len(pts); L, R = [], []
+    for i in range(n):
+        a = pts[max(0, i - 1)]; b = pts[min(n - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]; m = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / m, dx / m; w = widths[i]
+        L.append((pts[i][0] + nx * w, pts[i][1] + ny * w)); R.append((pts[i][0] - nx * w, pts[i][1] - ny * w))
+    return smooth_path(L + R[::-1], closed=True, tension=0.4)
+
+def _ep14_resample(pts, n):
+    d = [0.0]
+    for i in range(1, len(pts)): d.append(d[-1] + math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    tot = d[-1] or 1.0; out = []; j = 0
+    for k in range(n):
+        tgt = tot * k / (n - 1)
+        while j < len(d) - 2 and d[j + 1] < tgt: j += 1
+        u = (tgt - d[j]) / ((d[j + 1] - d[j]) or 1.0)
+        out.append((lerp(pts[j][0], pts[j + 1][0], u), lerp(pts[j][1], pts[j + 1][1], u)))
+    return out, tot
+
+def ep14_mackerel(c, pts, w, T, a=1.0, xray=False, seed=0, look=(1, 0), dizzy=0.0):
+    """Snake mackerel (long, thin, silver, big eye, fangs) drawn along a spine polyline pts[0]=HEAD .. pts[-1]=TAIL. w = max half-width."""
+    sp, tot = _ep14_resample(pts, 48)
+    n = len(sp); ws = []
+    for i in range(n):
+        u = i / (n - 1)
+        ws.append(w * (0.55 + 0.45 * math.sin(math.pi * min(.5, u * 3.4 + .1))) if u < .15 else w * (1 - .75 * ((u - .15) / .85) ** 1.4))
+    body = _ep14_ribbon(sp, ws)
+    with layer_alpha(c, a):
+        tx, ty = sp[-1]; px, py = sp[-3]; ang = math.atan2(ty - py, tx - px)
+        tail = skia.Path(); tl = w * 1.5
+        tail.moveTo(tx, ty)
+        for da, r in ((.55, tl), (0, tl * .55), (-.55, tl)):
+            tail.lineTo(tx + math.cos(ang + da) * r, ty + math.sin(ang + da) * r)
+        tail.close()
+        if xray:
+            gl = hexc("#c9f7ff")
+            c.drawPath(tail, P(alpha(gl, .35))); c.drawPath(body, P(alpha(gl, .28)))
+            c.drawPath(body, P(alpha(gl, .9), stroke=4)); c.drawPath(tail, P(alpha(gl, .9), stroke=3))
+            c.drawPath(smooth_path(sp[2:-1], closed=False), P(alpha(skia.ColorWHITE, .85), stroke=3))
+            for i in range(4, n - 3, 3):
+                (x0, y0), (x1, y1) = sp[i - 1], sp[i + 1]; m = math.hypot(x1 - x0, y1 - y0) or 1
+                nx, ny = -(y1 - y0) / m, (x1 - x0) / m; ww = ws[i] * .8
+                c.drawLine(sp[i][0] - nx * ww, sp[i][1] - ny * ww, sp[i][0] + nx * ww, sp[i][1] + ny * ww, P(alpha(skia.ColorWHITE, .55), stroke=2))
+        else:
+            c.drawPath(tail, P(hexc("#5d7088"))); c.drawPath(tail, P(EP14_OUT, stroke=3))
+            hx, hy = sp[0]
+            c.drawPath(body, lin((hx, hy - w), (hx, hy + w), [hexc("#3a4f6e"), hexc("#b9cde0"), hexc("#eef6ff")], [0, .5, 1]))
+            c.save(); c.clipPath(body, doAntiAlias=True)
+            c.drawPath(smooth_path(sp[1:], closed=False), P(alpha(hexc("#1c2c4a"), .55), stroke=w * .5, blur=3))   # dark back stripe
+            sh = (T * .6 + seed * .3) % 1
+            i0 = int(sh * (n - 6)); c.drawPath(smooth_path(sp[i0:i0 + 6], closed=False), P(alpha(skia.ColorWHITE, .5), stroke=w * .4, blur=6))
+            c.restore()
+            c.drawPath(body, P(EP14_OUT, stroke=4))
+            # dorsal fin line
+            c.drawPath(smooth_path([(sp[i][0], sp[i][1]) for i in range(10, 40, 3)], closed=False), P(alpha(hexc("#7fa0c0"), .6), stroke=3))
+        # head: big eye + jaw + fangs
+        hx, hy = sp[0]; bx, by = sp[2]; ang = math.atan2(hy - by, hx - bx)
+        ca, sa = math.cos(ang), math.sin(ang)
+        def L2W(u, v): return (hx + ca * u - sa * v, hy + sa * u + ca * v)
+        jaw = skia.Path(); p0 = L2W(-w * 1.6, w * .2); jaw.moveTo(*p0); jaw.lineTo(*L2W(w * .6, w * .35))
+        c.drawPath(jaw, P(hexc("#16203a") if not xray else alpha(skia.ColorWHITE, .8), stroke=3))
+        for k in range(3):
+            fx, fy = L2W(w * (.2 - k * .5), w * .3)
+            fang = skia.Path(); fang.moveTo(fx - 3, fy); fang.lineTo(fx + 3, fy); fang.lineTo(*L2W(w * (.2 - k * .5), w * .62)); fang.close()
+            c.drawPath(fang, P(skia.ColorWHITE))
+        ex, ey = L2W(-w * .95, -w * .25)
+        if xray:
+            c.drawCircle(ex, ey, w * .55, P(alpha(skia.ColorWHITE, .9), stroke=3))
+        elif dizzy > 0:
+            c.drawCircle(ex, ey, w * .6, P(hexc("#f4f8ff"))); c.drawCircle(ex, ey, w * .6, P(EP14_OUT, stroke=3))
+            sp2 = skia.Path()
+            for k in range(30):
+                r = w * .5 * k / 30; an = k * .55 + T * 6
+                (sp2.moveTo if k == 0 else sp2.lineTo)(ex + r * math.cos(an), ey + r * math.sin(an))
+            c.drawPath(sp2, P(hexc("#1c2a38"), stroke=3))
+        else:
+            eye(c, ex, ey, w * .6, T, look=look, blink_seed=seed + 7, iris=hexc("#3a6a9a"))
+
+
+def ep14_swallower(c, x, y, s, T, rot=0.0, jaw=0.0, belly=0.0, teeth_fold=0.0, look=(1, 0), squint=0.0, swim=1.0,
+                   xray=False, glow=1.0, meal=None, seed=0, blush=1.0, mood="sly", fin=None):
+    """Black swallower, side view facing +x. Origin = middle of the body. Body ~560*s long (snout to tail fin).
+    jaw 0..1 (hinged jaws swing wide), belly 0..1 (see-through balloon stomach), teeth_fold 0..1 (teeth tip back),
+    meal(c, sac_cx, sac_cy, R) draws inside the sac in LOCAL coords (clipped), xray = GULP-CAM outlines."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    ph = T * 5.5 + seed
+    def bend(u): return math.sin(ph - u * 3.0) * swim * 14 * (0.15 + u * u)       # u=0 snout, u=1 tail root
+    # spine x from +230 (snout) to -300 (tail root)
+    top, bot = [], []
+    N = 14
+    for i in range(N + 1):
+        u = i / N; xx = 230 - 530 * u
+        h = 74 * (1 - u) ** 0.9 + 14
+        if u < .12: h *= .55 + .45 * (u / .12) ** .6
+        top.append((xx, bend(u) - h * .95)); bot.append((xx, bend(u) + h * .8 + (24 * (1 - abs(u - .35) / .35) if abs(u - .35) < .35 else 0) * (1 - belly)))
+    body = smooth_path(top + bot[::-1], closed=True, tension=0.45)
+    tx, ty = -300, bend(1.0)
+    tail = smooth_path([(tx + 8, ty - 10), (tx - 70, ty - 62 + bend(1.2)), (tx - 48, ty + bend(1.1)), (tx - 70, ty + 62 + bend(1.2)), (tx + 8, ty + 10)], closed=True, tension=.3)
+    fd = fin or {}
+    # fins (behind body)
+    d1 = smooth_path([(40, bend(.36) - 60), (0, bend(.43) - 98 - 6 * math.sin(ph)), (-90, bend(.6) - 70), (-110, bend(.64) - 45)], closed=False)
+    d2 = smooth_path([(-120, bend(.66) - 42), (-170, bend(.75) - 80 - 6 * math.sin(ph + 1)), (-260, bend(.92) - 38), (-280, bend(.96) - 22)], closed=False)
+    an = smooth_path([(-120, bend(.66) + 36), (-180, bend(.77) + 74 + 6 * math.sin(ph + 2)), (-262, bend(.93) + 34), (-282, bend(.97) + 20)], closed=False)
+    finc = alpha(EP14_VIO, .55 if not xray else .25)
+    for fp in (d1, d2, an):
+        q = skia.Path(fp); q.close(); c.drawPath(q, P(finc)); c.drawPath(fp, P(alpha(EP14_CYAN, .6 * glow), stroke=4))
+        for k in range(5):
+            pass
+    # --- balloon stomach (hangs under the belly, behind the body outline)
+    sac_cx, sac_cy, R = 0, 0, 0
+    if belly > 0.02:
+        R = lerp(40, 250, belly); sac_cx = lerp(20, -40, belly); sac_cy = bend(.4) + 30 + R * .78
+        sac = skia.Path(); sac.addOval(skia.Rect.MakeXYWH(sac_cx - R * 1.18, sac_cy - R, R * 2.36, R * 2))
+        neck = smooth_path([(90, bend(.27) + 30), (sac_cx + R * .9, sac_cy - R * .5), (sac_cx - R * .9, sac_cy - R * .5), (-120, bend(.66) + 25)], closed=True, tension=.4)
+        sac = skia.Op(sac, neck, skia.PathOp.kUnion_PathOp) or sac
+        thin = clamp((belly - .4) / .6)
+        c.drawOval(skia.Rect.MakeXYWH(sac_cx - R * 1.3, sac_cy - R * 1.1, R * 2.6, R * 2.2), P(alpha(EP14_CYAN, .22 * glow * belly), blur=40))
+        c.drawPath(sac, rad((sac_cx - R * .4, sac_cy - R * .5), R * 1.6,
+                            [alpha(hexc("#5a4bd8"), .55 - .25 * thin), alpha(hexc("#241a5a"), .75 - .35 * thin), alpha(hexc("#0c0a24"), .9 - .35 * thin)]))
+        if meal is not None:
+            c.save(); c.clipPath(sac, doAntiAlias=True); meal(c, sac_cx, sac_cy, R); c.restore()
+        # veins / stretch lines + rim
+        c.save(); c.clipPath(sac, doAntiAlias=True)
+        for k in range(5):
+            a0 = -2.4 + k * .45
+            c.drawArc(skia.Rect.MakeXYWH(sac_cx - R * (.6 + .1 * k), sac_cy - R * (.5 + .08 * k), R * (1.2 + .2 * k), R * (1 + .16 * k)),
+                      math.degrees(a0), 50, False, P(alpha(EP14_VIO, .35 * thin), stroke=3))
+        c.restore()
+        c.drawPath(sac, P(alpha(EP14_CYAN, .85 * glow), stroke=6))
+        c.drawOval(skia.Rect.MakeXYWH(sac_cx - R * .75, sac_cy - R * .7, R * .55, R * .28), P(alpha(skia.ColorWHITE, .45), blur=8))
+        c.drawCircle(sac_cx + R * .55, sac_cy + R * .35, R * .06, P(alpha(skia.ColorWHITE, .5), blur=3))
+    # --- tail + body
+    if xray:
+        c.drawPath(tail, P(alpha(EP14_CYAN, .18))); c.drawPath(tail, P(alpha(EP14_CYAN, .9), stroke=5))
+        c.drawPath(body, P(alpha(hexc("#1a2a6a"), .35))); c.drawPath(body, P(alpha(EP14_CYAN, .95), stroke=6))
+        c.drawPath(smooth_path([(150, bend(.15)), (0, bend(.43)), (-290, bend(.98))], closed=False), P(alpha(skia.ColorWHITE, .8), stroke=4))
+        for k in range(12):
+            u = .3 + k * .055; xx = 230 - 530 * u
+            c.drawLine(xx + 8, bend(u) - 40 * (1 - u) - 12, xx - 8, bend(u) + 34 * (1 - u) + 10, P(alpha(skia.ColorWHITE, .5), stroke=2.5))
+    else:
+        c.drawPath(tail, lin((tx, ty - 60), (tx - 70, ty + 60), [hexc("#2a2c66"), EP14_DARK]))
+        c.drawPath(tail, P(EP14_OUT, stroke=5))
+        shaded(c, body, EP14_BODY, light=(.35, -.7), rim=alpha(EP14_CYAN, .9 * glow), rim_w=9, gloss=False)
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        c.drawPath(smooth_path([(200, bend(.06) - 30), (0, bend(.43) - 55), (-290, bend(.98) - 10)], closed=False),
+                   P(alpha(EP14_VIO, .35), stroke=26, blur=14))                                 # violet sheen
+        for k in range(26):                                                                       # tiny glints (skin)
+            gx = 200 - (k * 97 % 480); gy = bend((230 - gx) / 530) + ((k * 53) % 90 - 45)
+            c.drawCircle(gx, gy, 2.2, P(alpha(EP14_CYAN, .25 + .2 * math.sin(T * 2 + k))))
+        c.drawOval(skia.Rect.MakeXYWH(60, bend(.3) - 62, 110, 22), P(alpha(skia.ColorWHITE, .28), blur=6))   # gloss
+        c.restore()
+        c.drawPath(body, P(EP14_OUT, stroke=6))
+        c.drawPath(body, P(alpha(EP14_CYAN, .35 * glow), stroke=3, blur=6))
+        # gill arc + pectoral fin
+        c.drawArc(skia.Rect.MakeXYWH(62, bend(.25) - 46, 60, 92), 100, 160, False, P(alpha(EP14_CYAN, .45), stroke=4))
+        pf = smooth_path([(70, bend(.3) + 10), (20, bend(.36) + 40 + 10 * math.sin(ph * 1.3)), (5, bend(.38) + 18)], closed=True)
+        c.drawPath(pf, P(alpha(EP14_VIO, .7))); c.drawPath(pf, P(alpha(EP14_CYAN, .7), stroke=3))
+    # --- jaws (hinge behind the eye; lower jaw juts past the upper)
+    hx, hy = 112, bend(.22) + 18
+    up_a = -32 * ease_out(jaw); lo_a = 58 * ease_out(jaw)
+    mouth_in = skia.Path(); mouth_in.moveTo(hx, hy)
+    ua, la = math.radians(up_a - 4), math.radians(lo_a + 4)
+    mouth_in.lineTo(hx + 135 * math.cos(ua), hy + 135 * math.sin(ua)); mouth_in.lineTo(hx + 150 * math.cos(la), hy + 150 * math.sin(la)); mouth_in.close()
+    if jaw > .03:
+        c.drawPath(mouth_in, rad((hx + 20, hy), 150, [hexc("#3a0f2e"), hexc("#12040e")]))
+    def teeth(c, L0, n, down):
+        for k in range(n):
+            u = .2 + .8 * k / (n - 1); tx0 = L0 * u
+            big = k >= n - 3; hh = (22 if big else 12) * (1.25 if big else 1)
+            fold = math.radians(-70 * teeth_fold * (1 if down else -1))
+            dx, dy = math.sin(fold) * hh, math.cos(fold) * hh * (1 if down else -1)
+            th = skia.Path(); th.moveTo(tx0 - 5, 0); th.lineTo(tx0 + 5, 0); th.lineTo(tx0 + dx, dy); th.close()
+            c.drawPath(th, P(hexc("#f4fbff") if not xray else alpha(skia.ColorWHITE, .9)))
+            c.drawPath(th, P(alpha(EP14_OUT, .8), stroke=1.5))
+    # lower jaw
+    c.save(); c.translate(hx, hy); c.rotate(lo_a)
+    lj = smooth_path([(-10, -6), (60, -8), (148, -10), (152, 6), (120, 26), (30, 30), (-14, 16)], closed=True, tension=.35)
+    if xray: c.drawPath(lj, P(alpha(EP14_CYAN, .2))); c.drawPath(lj, P(alpha(EP14_CYAN, .95), stroke=5))
+    else: shaded(c, lj, EP14_BODY, light=(.3, -.8), rim=alpha(EP14_CYAN, .8 * glow), rim_w=6, gloss=False); c.drawPath(lj, P(EP14_OUT, stroke=5))
+    teeth(c, 146, 7, False); c.restore()
+    # upper jaw / snout
+    c.save(); c.translate(hx, hy); c.rotate(up_a)
+    uj = smooth_path([(-30, -40), (40, -44), (120, -26), (132, -6), (116, 6), (20, 8), (-20, 4)], closed=True, tension=.35)
+    if xray: c.drawPath(uj, P(alpha(EP14_CYAN, .2))); c.drawPath(uj, P(alpha(EP14_CYAN, .95), stroke=5))
+    else: shaded(c, uj, EP14_BODY, light=(.3, -.8), rim=alpha(EP14_CYAN, .8 * glow), rim_w=6, gloss=False); c.drawPath(uj, P(EP14_OUT, stroke=5))
+    teeth(c, 126, 6, True)
+    # eye rides on the upper head
+    ex, ey = 62, -42
+    if xray:
+        c.drawCircle(ex, ey, 26, P(alpha(skia.ColorWHITE, .9), stroke=4)); c.drawCircle(ex + 6 * look[0], ey + 4 * look[1], 9, P(alpha(skia.ColorWHITE, .9)))
+    else:
+        c.drawCircle(ex, ey, 38, P(alpha(EP14_CYAN, .35 * glow), blur=12))
+        eye(c, ex, ey, 30, T, look=look, blink_seed=seed + 2, lid=squint, iris=hexc("#2fb7d6"))
+        # brow (mood)
+        bro = {"sly": -8, "shock": -22, "worried": 10, "happy": -14}.get(mood, -8)
+        c.drawLine(ex - 30, ey - 40 + (bro if mood == "worried" else 0), ex + 28, ey - 40 - (0 if mood == "worried" else -bro * .4) - 6,
+                   P(alpha(EP14_CYAN, .8), stroke=6))
+        if blush > 0: c.drawOval(skia.Rect.MakeXYWH(ex + 6, ey + 26, 44, 16), P(alpha(hexc("#c46bff"), .45 * blush), blur=6))
+    c.restore()
+    c.restore()
+    return sac_cx, sac_cy, R
+
+
+def ep14_coil_meal(k, R, cx, cy, turns=1.8, w=None, entry=None):
+    """Spine points for a prey coiled in the sac: from the entry (throat) spiralling inward; returns (pts HEAD->TAIL order reversed later)."""
+    pts = []
+    if entry: pts.append(entry)
+    n = 90
+    for i in range(n):
+        u = i / (n - 1); r = R * (.78 - .5 * u); a = -math.pi * .55 + u * turns * 2 * math.pi
+        pts.append((cx + r * 1.15 * math.cos(a), cy + r * .95 * math.sin(a)))
+    sp, tot = _ep14_resample(pts, 120)
+    m = max(2, int(len(sp) * clamp(k)))
+    return sp[:m]

@@ -1276,3 +1276,136 @@ def ep13_gust(c, T, t0, x, y0, y1, dur=.7, w=200, col=None):
         if v <= 0: continue
         yy = lerp(y0, y1, v)
         c.drawLine(x + ox, yy, x + ox * .9, yy + L, P(alpha(col, (1 - v) * .85), stroke=r.uniform(6, 14)))
+
+# ------------------------------------------------------------------ EP14 deep-sea props (abyss, searchlight, ruler, depth gauge, case card, gas bubbles)
+def ep14_abyss_bg(c, T, pal, cam_y=0.0, blur=10, snow=1.0, light=0.0, surface=None):
+    """3 parallax layers: far gradient + blurred glowing jellies/siphonophores, mid marine-snow, fg drifting specks.
+    light 0..1 brightens towards the surface; surface=y of the sea surface line (screen) or None."""
+    top = mixc(pal["top"], hexc("#2a7aa8"), light); low = mixc(pal["low"], hexc("#0e3a66"), light * .8)
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [top, pal["mid"], low], [0, .5, 1]))
+    if light > 0:
+        for i in range(6):                                                    # god rays near the surface
+            x0 = (i * 230 + 60 + 40 * math.sin(T * .4 + i)) % (W + 200) - 100
+            ray = skia.Path(); ray.moveTo(x0, -10); ray.lineTo(x0 + 120, -10); ray.lineTo(x0 + 260, H); ray.lineTo(x0 + 40, H); ray.close()
+            c.drawPath(ray, P(alpha(hexc("#bff6ff"), .07 * light), blur=30))
+    # far layer: blurred glowing jellies (bioluminescent), slow parallax
+    with blurred(c, blur):
+        for i in range(7):
+            r = rng(70 + i).random(4)
+            x = r[0] * W; y = (r[1] * H * 1.3 - cam_y * .25 + 30 * math.sin(T * .5 + i)) % (H + 300) - 150
+            col = pal["glow"] if i % 2 else pal["glow2"]
+            c.drawCircle(x, y, 26 + r[2] * 40, P(alpha(col, .45), blur=18))
+            for k in range(4):
+                c.drawLine(x - 14 + k * 9, y + 10, x - 14 + k * 9 + 10 * math.sin(T + k), y + 90 + 30 * r[3], P(alpha(col, .3), stroke=4))
+        # mid silhouettes: distant ridges
+        rp = skia.Path(); rp.moveTo(0, H)
+        for k in range(9):
+            rp.lineTo(k * 140, H - 260 - 140 * (0.5 + .5 * math.sin(k * 1.7)) + cam_y * .35)
+        rp.lineTo(W, H); rp.close(); c.drawPath(rp, P(alpha(pal["ridge"], .9)))
+    # marine snow (mid), drifting down
+    for i in range(int(70 * snow)):
+        r = rng(900 + i).random(3)
+        x = (r[0] * W + 18 * math.sin(T * .7 + i)) % W; y = (r[1] * H + T * (16 + 20 * r[2]) - cam_y * .6) % H
+        c.drawCircle(x, y, 1.5 + 2.5 * r[2], P(alpha(hexc("#cfe6ff"), .25 + .25 * r[2])))
+    if surface is not None:
+        sy = surface
+        c.drawRect(skia.Rect.MakeLTRB(0, -50, W, sy), lin((0, sy - 400), (0, sy), [hexc("#cfefff"), hexc("#7fd2f0")]))
+        wp = skia.Path(); wp.moveTo(0, sy)
+        for k in range(28): wp.lineTo(k * 40, sy + 10 * math.sin(k * .8 + T * 3))
+        wp.lineTo(W, sy); c.drawPath(wp, P(alpha(skia.ColorWHITE, .8), stroke=8))
+
+def ep14_fg_specks(c, T, n=16, seed=5, a=.5, cam_y=0.0):
+    """Foreground particles (large, blurred, fast parallax)."""
+    for i in range(n):
+        r = rng(seed * 100 + i).random(3)
+        x = (r[0] * W + 30 * math.sin(T * .9 + i)) % W; y = (r[1] * H + T * 40 - cam_y * 1.4) % (H + 80) - 40
+        c.drawCircle(x, y, 5 + 9 * r[2], P(alpha(hexc("#d8f3ff"), a * (.3 + .4 * r[2])), blur=4 + 4 * r[2]))
+
+def ep14_darkness(c, beam_x, beam_y, R, k=1.0, soft=.5):
+    """Darkness mask with a round searchlight pool at (beam_x, beam_y). k=1 full dark outside the pool."""
+    if k <= 0: return
+    c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial(
+        (beam_x, beam_y), max(R, 1) * 1.0,
+        [alpha(hexc("#000006"), 0), alpha(hexc("#000006"), .25 * k), alpha(hexc("#000006"), .97 * k)], [0, soft, 1]), AntiAlias=True))
+
+def ep14_beam(c, x0, y0, x1, y1, w1, a=1.0, col=None):
+    """Searchlight cone from (x0,y0) to a pool at (x1,y1) of half-width w1 (additive glow)."""
+    col = col or hexc("#bff6ff")
+    ang = math.atan2(y1 - y0, x1 - x0); nx, ny = -math.sin(ang), math.cos(ang)
+    p = skia.Path(); p.moveTo(x0 + nx * 10, y0 + ny * 10); p.lineTo(x1 + nx * w1, y1 + ny * w1); p.lineTo(x1 - nx * w1, y1 - ny * w1); p.lineTo(x0 - nx * 10, y0 - ny * 10); p.close()
+    paint = P(alpha(col, .14 * a), blur=24); paint.setBlendMode(skia.BlendMode.kPlus); c.drawPath(p, paint)
+
+def ep14_ruler(c, x, y, L, T, a=1.0, rot=0.0, cm=30, k=1.0):
+    """Wooden school ruler, left end at x,y, length L px for `cm` cm, extends by k (0..1)."""
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(rot)
+        LL = L * k; h = 74
+        r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(0, 0, LL, h), 10, 10)
+        c.drawRRect(r, lin((0, 0), (0, h), [hexc("#ffe7a6"), hexc("#e6b85c"), hexc("#b98634")], [0, .6, 1]))
+        c.drawRRect(r, P(hexc("#3a2410"), stroke=5))
+        for i in range(cm * 2 + 1):
+            xx = L * i / (cm * 2)
+            if xx > LL - 6: break
+            hh = 30 if i % 10 == 0 else 20 if i % 2 == 0 else 12
+            c.drawLine(xx + 8, 0, xx + 8, hh, P(hexc("#3a2410"), stroke=3 if i % 10 == 0 else 2))
+        c.drawRect(skia.Rect.MakeXYWH(6, h - 16, max(0, LL - 12), 6), P(alpha(skia.ColorWHITE, .25)))
+        c.restore()
+
+def ep14_depth_gauge(c, x, y, s, T, k, label="700 m+", a=1.0):
+    """Vertical depth gauge sliding down; k 0..1 fill."""
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-34, -300, 68, 600), 34, 34)
+        c.drawRRect(r, P(alpha(hexc("#0a1030"), .85))); c.drawRRect(r, P(hexc("#5ff6ff"), stroke=6))
+        fill = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-22, -288, 44, 576 * clamp(k)), 22, 22)
+        c.drawRRect(fill, lin((0, -288), (0, 288), [hexc("#2a7aa8"), hexc("#3a2aa8"), hexc("#12083a")]))
+        for i in range(7): c.drawLine(34, -260 + i * 87, 54, -260 + i * 87, P(hexc("#5ff6ff"), stroke=4))
+        c.drawCircle(0, -288 + 576 * clamp(k), 30, P(hexc("#ff3b5c"))); c.drawCircle(0, -288 + 576 * clamp(k), 30, P(hexc("#14121c"), stroke=5))
+        c.restore()
+
+def ep14_case_card(c, x, y, s, T, a=1.0, rot=-4, draw_inside=None, stamp_k=0.0, stamp="2007"):
+    """Polaroid-style case-file card (cream frame, dark photo), optional stamp; draw_inside(c, w, h) in card coords."""
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+        w, h = 860, 640
+        contact_shadow(c, 10, h / 2 + 30, w * .9, 70, .55)
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h + 60), 14, 14), lin((0, -h / 2), (0, h / 2), [hexc("#f7efd9"), hexc("#e3d6b4")]))
+        ph = skia.Rect.MakeXYWH(-w / 2 + 34, -h / 2 + 34, w - 68, h - 90)
+        c.drawRect(ph, lin((0, -h / 2), (0, h / 2), [hexc("#123a5a"), hexc("#0a1430")]))
+        if draw_inside:
+            c.save(); c.clipRect(ph, True); c.translate(ph.centerX(), ph.centerY()); draw_inside(c, ph.width(), ph.height()); c.restore()
+        c.drawRect(ph, P(hexc("#3a2a14"), stroke=4))
+        # tape
+        c.save(); c.rotate(8); c.drawRect(skia.Rect.MakeXYWH(-90, -h / 2 - 30, 180, 56), P(alpha(hexc("#fff6c8"), .75))); c.restore()
+        if stamp_k > 0:
+            sc = lerp(2.2, 1.0, ease_out(clamp(stamp_k * 1.6))); al = clamp(stamp_k * 3)
+            c.save(); c.translate(w / 2 - 170, h / 2 - 20); c.rotate(-14); c.scale(sc, sc)
+            col = alpha(hexc("#ff2d3b"), .9 * al)
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-140, -58, 280, 116), 16, 16), P(col, stroke=10))
+            text(c, stamp, 0, 30, 96, fill=col, stroke=None, a=al)
+            c.restore()
+        c.restore()
+
+def ep14_gas_bubbles(c, T, cx, cy, R, k, seed=3, a=1.0):
+    """Gas bubbles forming and wobbling inside a sac of radius R (k 0..1 amount)."""
+    n = int(4 + 22 * k)
+    for i in range(n):
+        r = rng(seed * 50 + i).random(4)
+        rr = R * (.05 + .09 * r[2]) * (0.6 + .4 * k)
+        ang = r[0] * 6.28 + T * (.4 + r[3]); dist = R * .55 * r[1]
+        y = cy + dist * math.sin(ang) * .8 - ((T * 60 * (1 + r[3])) % (R * .6)) * k
+        x = cx + dist * math.cos(ang) * 1.1
+        c.drawCircle(x, y, rr, P(alpha(hexc("#e8ffd0"), .22 * a))); c.drawCircle(x, y, rr, P(alpha(hexc("#f4ffe0"), .8 * a), stroke=3))
+        c.drawCircle(x - rr * .35, y - rr * .35, rr * .22, P(alpha(skia.ColorWHITE, .8 * a)))
+
+def ep14_plankton_burst(c, T, t0, x, y, n=40, seed=0, a=1.0, cols=None):
+    """Bioluminescent 'firework' burst of plankton sparks (new-year glow)."""
+    u = T - t0
+    if u < 0 or u > 1.8: return
+    cols = cols or [hexc("#5ff6ff"), hexc("#b38cff"), hexc("#7fffc4")]
+    for i in range(n):
+        r = rng(seed * 77 + i).random(3); ang = r[0] * 6.283; sp = 260 + 360 * r[1]
+        d = sp * ease_out(clamp(u / 1.2)); fade = 1 - clamp((u - .5) / 1.3)
+        px, py = x + d * math.cos(ang), y + d * math.sin(ang) + 60 * u * u
+        col = cols[i % len(cols)]
+        c.drawCircle(px, py, 5 + 6 * r[2], P(alpha(col, .9 * fade * a), blur=2)); c.drawCircle(px, py, 18, P(alpha(col, .25 * fade * a), blur=10))
