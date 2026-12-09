@@ -29,6 +29,7 @@ Read only the section you need.
 | EP06 | This Bird's Chin Is a Fishing Net! 🐟 (pelican, slow-mo replay) | scheduled Sat 12 Dec 14:00 UTC, `_zF3noLnSqY` | v2 kit; QA pass; listen 8/10/9/10/9 |
 | EP07 | This Frog Swallows With Its Eyeballs! 🐸 (frog, GULP-CAM X-ray) | scheduled Tue 15 Dec 14:00 UTC, `2YAOB459Be4` | v2 kit, no captions, voice v2 (best of 4 takes); QA pass; listen 8/9/9/9/9 |
 | EP08 | This Plant Can Count to Five! 🪰 (Venus flytrap, countdown/counter) | scheduled Thu 17 Dec 14:00 UTC, `In-X0W7H3aM` | v2, no captions; QA pass; listen 9/10/10/10/10; playlist Animals That Gulp 🐾 |
+| EP11 | Water Hits Your Blood Faster Than You Think! 💧 (water journey, GULP-CAM POV droplet-sub tour) | scheduled Thu 24 Dec 14:00 UTC, `1p1pxueeqqQ` | v2, no captions; QA pass; listen 8/9/9/9/9 (take 2 of 5, naturalness 8); playlist Inside Your Body 🫁 |
 | EP09→ | see `audit/CALENDAR_30_DAYS.md` | from 19 Dec | v2 |
 
 ### Owner decisions
