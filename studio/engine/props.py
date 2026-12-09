@@ -341,3 +341,126 @@ def day_dial(c, x, y, R, T, k, days_label=None, a=1.0):
                 c.drawCircle(px, py, 36, P(hexc("#eef3ff"))); c.drawCircle(px + 16, py - 10, 32, P(hexc("#1a2140")))
                 c.drawCircle(px, py, 36, P(alpha(hexc("#ffffff"), .5), stroke=4))
         if days_label: text(c, days_label, x, y + 40, 110, fill=hexc("#ffd83a"), name="Bangers-Regular.ttf", scale=pop(T, 0, .01))
+
+
+# ------------------------------------------------------------------ EP09 props (midnight harbour heist)
+def seabed_bg(c, T, pal, blur=10, cam_x=0.0, floor=1380, kelp=True):
+    """Night seabed: gradient water, moon rays, far rocks + kelp (blurred), sand floor with ripples. pal: top, mid, low, far, sand, glow."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .5, 1]))
+    with blurred(c, blur):
+        for i in range(6):
+            x = 80 + i * 190 + 50 * math.sin(T * .35 + i) - cam_x * .2
+            p = skia.Path(); p.moveTo(x - 40, -10); p.lineTo(x + 40, -10); p.lineTo(x + 260, H); p.lineTo(x + 60, H); p.close()
+            c.drawPath(p, P(alpha(pal["glow"], .06 + .03 * math.sin(T * .9 + i))))
+        r = rng(19)
+        for i in range(7):    # far rocks
+            rx = (i * 200 - cam_x * .35) % 1500 - 200
+            c.drawPath(blob(rx, floor - 40, 150 + 60 * r.random(), 110 + 60 * r.random(), n=9, seed=i), P(pal["far"]))
+        if kelp:
+            for i in range(6):
+                kx = (i * 230 + 90 - cam_x * .5) % 1400 - 150
+                pts = [(kx + 40 * math.sin(T * .9 + i + j * .6) * j / 6, floor - j * 150) for j in range(8)]
+                c.drawPath(smooth_path(pts, closed=False), P(shade(pal["far"], .12), stroke=34))
+    sand = skia.Path(); sand.moveTo(0, floor)
+    for i in range(13): sand.lineTo(i * 90, floor + 14 * math.sin(i * 1.3 + cam_x * .004))
+    sand.lineTo(W, H); sand.lineTo(0, H); sand.close()
+    c.drawPath(sand, lin((0, floor), (0, H), [pal["sand"], shade(pal["sand"], -.55)]))
+    for j in range(6):
+        yy = floor + 60 + j * 80
+        c.drawPath(smooth_path([(x_, yy + 8 * math.sin(x_ * .02 + j - cam_x * .01)) for x_ in range(-40, W + 80, 120)], closed=False),
+                   P(alpha(shade(pal["sand"], .2), .35), stroke=5))
+    bubbles(c, T, (0, 200, W, floor), n=12, seed=23, a=.35)
+
+def blueprint_bg(c, T, base=None, grid=None):
+    """Blueprint paper: deep blue, fine + bold cyan grid, light wear."""
+    base = base or hexc("#0d2a5c"); grid = grid or hexc("#7fd8ff")
+    c.drawRect(skia.Rect.MakeWH(W, H), rad((W / 2, 900), 1300, [shade(base, .15), base, shade(base, -.45)], [0, .5, 1]))
+    for i in range(0, W + 60, 60): c.drawLine(i, 0, i, H, P(alpha(grid, .10 if i % 240 else .22), stroke=2 if i % 240 else 3))
+    for j in range(0, H + 60, 60): c.drawLine(0, j, W, j, P(alpha(grid, .10 if j % 240 else .22), stroke=2 if j % 240 else 3))
+
+def sketch_line(c, pts, T, t0, dur=.5, col=None, sw=6, closed=False):
+    """Blueprint chalk line drawn on over dur seconds."""
+    k = seg(T, t0, t0 + dur)
+    if k <= 0: return
+    p = smooth_path(pts, closed=closed, tension=.5)
+    meas = skia.PathMeasure(p, False); L = meas.getLength()
+    seg_ = skia.Path(); meas.getSegment(0, L * k, seg_, True)
+    c.drawPath(seg_, P(col or hexc("#bff0ff"), stroke=sw))
+
+def target_stamp(c, x, y, s, T, t0, word="TARGET", col=None):
+    """Rubber-stamp box that slams in (rotated, red)."""
+    k = pop(T, t0, .22)
+    if k <= 0: return
+    col = col or hexc("#ff3b4a")
+    c.save(); c.translate(x, y); c.rotate(-10); c.scale(s * (1 + .6 * (1 - min(1, k))), s * (1 + .6 * (1 - min(1, k))))
+    w = measure(word, 110, "Bangers-Regular.ttf") + 60
+    box = skia.Path(); box.addRoundRect(skia.Rect.MakeXYWH(-w / 2, -95, w, 120), 14, 14)
+    c.drawPath(box, P(alpha(col, .9 * min(1, k)), stroke=12))
+    text(c, word, 0, 0, 110, fill=col, stroke=None, name="Bangers-Regular.ttf", shadow=False, a=min(1, k))
+    c.restore()
+
+def fatigue_meter(c, x, y, s, T, level, label=None, a=1.0):
+    """Battery-style strength meter (level 1 full green -> 0 empty red), blinking when low."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        body = skia.Path(); body.addRoundRect(skia.Rect.MakeXYWH(-150, -60, 300, 120), 22, 22)
+        c.drawPath(body, P(hexc("#14121c"))); c.drawRoundRect(skia.Rect.MakeXYWH(150, -26, 26, 52), 8, 8, P(hexc("#14121c")))
+        c.drawPath(body, P(hexc("#e8eef5"), stroke=10))
+        lv = clamp(level); col = mixc(hexc("#ff3b4a"), hexc("#5cff7a"), clamp(lv * 1.6 - .2))
+        blink = 1.0 if lv > .25 else .55 + .45 * (math.sin(T * 18) > 0)
+        n = 5
+        for i in range(n):
+            on = lv * n > i
+            c.drawRoundRect(skia.Rect.MakeXYWH(-134 + i * 54, -44, 46, 88), 8, 8, P(alpha(col, (.95 if on else .12) * blink)))
+        if label: text(c, label, 0, -88, 64)
+        c.restore()
+
+def safe_dial(c, x, y, R, T, ang, a=1.0, col=None):
+    """Combination dial (drawn ticks, no glyphs) turned to angle ang (degrees)."""
+    if a <= 0: return
+    col = col or hexc("#c9ccd6")
+    with layer_alpha(c, a):
+        c.drawCircle(x, y, R + 18, P(hexc("#14121c")))
+        c.drawCircle(x, y, R, rad((x - R * .3, y - R * .4), R * 1.6, [hexc("#ffffff"), col, shade(col, -.45)]))
+        c.save(); c.translate(x, y); c.rotate(ang)
+        for i in range(40):
+            L = 26 if i % 5 == 0 else 12
+            c.drawLine(0, -R + 8, 0, -R + 8 + L, P(hexc("#14121c"), stroke=6 if i % 5 == 0 else 3)); c.rotate(9)
+        c.restore()
+        c.drawCircle(x, y, R * .45, rad((x - 10, y - 14), R * .6, [hexc("#f4f6fa"), shade(col, -.2)]))
+        c.drawCircle(x, y, R * .45, P(hexc("#14121c"), stroke=6))
+        tri = skia.Path(); tri.moveTo(x - 18, y - R - 40); tri.lineTo(x + 18, y - R - 40); tri.lineTo(x, y - R - 10); tri.close()
+        c.drawPath(tri, P(hexc("#ff3b4a"))); c.drawPath(tri, P(hexc("#14121c"), stroke=5))
+
+def caliper(c, x, y, s, T, open_mm_px, a=1.0, col=None):
+    """Measuring caliper (jaws open by open_mm_px pixels at the tip), pointing down at (x, y)."""
+    if a <= 0: return
+    col = col or hexc("#d8dde8"); out = hexc("#14121c")
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        bar = skia.Path(); bar.addRoundRect(skia.Rect.MakeXYWH(-40, -520, 80, 380), 12, 12)
+        shaded(c, bar, col, outline=out, ow=6)
+        for i in range(16): c.drawLine(-40, -500 + i * 22, -40 + (24 if i % 5 == 0 else 12), -500 + i * 22, P(out, stroke=3))
+        for d, off in ((-1, -open_mm_px / 2), (1, open_mm_px / 2)):
+            jaw = skia.Path(); jaw.moveTo(off - 26 * (d < 0), -150); jaw.lineTo(off + 26 * (d > 0), -150); jaw.lineTo(off, 0); jaw.close()
+            shaded(c, jaw, shade(col, -.05), outline=out, ow=5)
+        c.restore()
+
+def laser_grid(c, T, t0, t1, a=1.0, col=None):
+    """Heist laser beams sweeping across the frame (on between t0..t1)."""
+    k = seg(T, t0, t0 + .25) * (1 - seg(T, t1 - .25, t1)) * a
+    if k <= 0: return
+    col = col or hexc("#ff2d3b")
+    for i in range(5):
+        y0 = 300 + i * 260 + 120 * math.sin(T * 1.3 + i * 1.7); y1 = y0 + 260 * math.sin(T * .8 + i)
+        c.drawLine(-20, y0, W + 20, y1, P(alpha(col, .35 * k), stroke=18, blur=10))
+        c.drawLine(-20, y0, W + 20, y1, P(alpha(hexc("#ffd0d4"), .9 * k), stroke=4))
+
+def drip_drops(c, T, x, y, n=6, col=None, a=1.0, seed=3, spread=120):
+    """Digestive-juice droplets falling/fizzing from (x, y)."""
+    col = col or hexc("#c8ff7a"); r = rng(seed)
+    for i in range(n):
+        ph = (T * (.9 + .4 * r.random()) + r.random()) % 1
+        dx = (r.random() - .5) * spread
+        c.drawPath(blob(x + dx, y + ph * 160, 9, 13, n=8), P(alpha(col, a * (1 - ph))))

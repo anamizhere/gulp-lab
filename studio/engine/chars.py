@@ -687,3 +687,228 @@ def fly(c, x, y, s, T, rot=0.0, buzz=0.0, kick=0.0, look=(0, 0), fear=0.0, seed=
     else:
         c.drawLine(0, -12, 0, 2, P(line, stroke=7)); c.drawCircle(0, 4, 6, P(line))
     c.restore()
+
+
+# ------------------------------------------------------------------ EP09 starfish + clam (heist)
+STAR_COL = hexc("#ff7a3d"); STAR_RIM = hexc("#ffd7a0"); STAR_OUT = hexc("#3a1208")
+STOMACH_COL = hexc("#ff8fa3")
+
+def _arm_path(a, L, w0, w1, bend=0.0, curl=0.0, n=14):
+    """One tapered starfish arm along a bent centreline (angle a in radians, length L, base/tip half-widths)."""
+    pts_l, pts_r, cen = [], [], []
+    for i in range(n + 1):
+        u = i / n; ang = a + bend * u + curl * u * u
+        if i == 0: x, y = 0.0, 0.0
+        else:
+            px, py = cen[-1]; step = L / n
+            x, y = px + math.cos(ang) * step, py + math.sin(ang) * step
+        cen.append((x, y))
+    for i, (x, y) in enumerate(cen):
+        u = i / n; ang = a + bend * u + curl * u * u; w = lerp(w0, w1, u ** .8)
+        nx, ny = -math.sin(ang), math.cos(ang)
+        pts_l.append((x + nx * w, y + ny * w)); pts_r.append((x - nx * w, y - ny * w))
+    tx, ty = cen[-1]; ang = a + bend + curl
+    tip = (tx + math.cos(ang) * w1 * 1.1, ty + math.sin(ang) * w1 * 1.1)
+    p = smooth_path(pts_l + [tip] + pts_r[::-1], closed=True, tension=.45)
+    return p, cen
+
+def starfish(c, x, y, s, T, rot=0.0, look=(0, 0), squint=0.0, mouth="grin", wiggle=1.0, curl=0.0, seed=0, xray=False,
+             stomachs=0.0, cardiac_out=0.0, mask=False, col=None):
+    """Coral-orange 5-armed sea star, top view, cartoon face on the disc. s=1 ≈ 520 px tip to tip.
+    curl: arms curl (hug); xray: translucent body showing 2 stomachs (stomachs 0..1 = highlight); cardiac_out: lower stomach slides out."""
+    col = col or STAR_COL
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    contact_shadow(c, 10, 30, 520, 170, .3)
+    arms = []; body = skia.Path.Circle(0, 0, 92)
+    for k in range(5):
+        a = math.radians(-90 + 72 * k) + .05 * wiggle * math.sin(T * 2.1 + k * 1.3 + seed)
+        bend = .25 * wiggle * math.sin(T * 1.7 + k * 2.1 + seed) + curl * .4
+        ap, cen = _arm_path(a, 250, 70, 22, bend=bend, curl=curl * .9)
+        arms.append((ap, cen, a)); body = skia.Op(body, ap, skia.PathOp.kUnion_PathOp)
+    if xray:
+        g = hexc("#bff6ff")
+        c.drawPath(body, P(alpha(hexc("#0e3a52"), .55))); c.drawPath(body, P(alpha(g, .9), stroke=7))
+        for ap, cen, a in arms:   # pyloric caeca: digestive glands down each arm
+            c.drawPath(smooth_path(cen[2:12], closed=False), P(alpha(hexc("#ffd36a"), .55 + .35 * stomachs), stroke=34))
+        # stomach 2 (pyloric, upper, small star) and stomach 1 (cardiac, lower, big frilly sac)
+        py_ = blob(0, -6, 62, 50, n=10, wob=.06, t=T, seed=4)
+        c.drawPath(py_, P(alpha(hexc("#ffd36a"), .8))); c.drawPath(py_, P(hexc("#fff3c4"), stroke=5))
+        k = cardiac_out
+        car = blob(0, 30 + 40 * k, 86 - 20 * k, 52 - 10 * k, n=14, wob=.14, t=T * 1.5, seed=5)
+        c.drawPath(car, rad((-20, 10), 110, [hexc("#ffc2cf"), STOMACH_COL, hexc("#d8506e")], [0, .5, 1]))
+        c.drawPath(car, P(hexc("#ffe4ea"), stroke=5))
+        c.drawOval(skia.Rect.MakeXYWH(-40, 8 + 40 * k, 34, 14), P(alpha(skia.ColorWHITE, .6), blur=3))
+        c.restore(); return
+    shaded(c, body, col, light=(-.35, -.55), rim=STAR_RIM, rim_w=12, outline=STAR_OUT, ow=8)
+    r = rng(90 + seed)
+    for ap, cen, a in arms:    # bumpy tubercles + a darker groove line down each arm
+        c.drawPath(smooth_path(cen[1:13], closed=False), P(alpha(shade(col, -.35), .5), stroke=10))
+        for i in range(2, 13):
+            cx_, cy_ = cen[i]; w = lerp(46, 16, i / 14)
+            for d in (-1, 1):
+                ang = a + math.pi / 2
+                bx, by = cx_ + d * math.cos(ang) * w * .55, cy_ + d * math.sin(ang) * w * .55
+                rr = lerp(11, 5, i / 14) * (.8 + .4 * r.random())
+                c.drawCircle(bx, by, rr, P(shade(col, .28))); c.drawCircle(bx - rr * .3, by - rr * .3, rr * .4, P(alpha(skia.ColorWHITE, .55)))
+    for i in range(14):
+        a = r.random() * math.tau; d = 30 + r.random() * 45
+        c.drawCircle(math.cos(a) * d, math.sin(a) * d + 18, 5 + r.random() * 4, P(shade(col, .25)))
+    if mask:   # heist mask band across the eyes
+        band = skia.Path(); band.addRoundRect(skia.Rect.MakeXYWH(-96, -48, 192, 52), 26, 26)
+        c.drawPath(band, P(hexc("#1b1530"))); c.drawPath(band, P(STAR_OUT, stroke=5))
+    lid = squint
+    for d in (-1, 1): eye(c, d * 36, -22, 25, T, look=look, blink_seed=seed + d, lid=lid, iris=hexc("#2b1a6a"))
+    c.drawCircle(-62, 14, 14, P(alpha(hexc("#ff3a5a"), .35), blur=6)); c.drawCircle(62, 14, 14, P(alpha(hexc("#ff3a5a"), .35), blur=6))
+    if mouth == "grin":
+        c.drawPath(smooth_path([(-30, 22), (0, 40), (30, 22)], closed=False), P(STAR_OUT, stroke=7))
+    elif mouth == "o":
+        c.drawOval(skia.Rect.MakeXYWH(-14, 20, 28, 26), P(STAR_OUT))
+    elif mouth == "smirk":
+        c.drawPath(smooth_path([(-24, 30), (6, 36), (30, 20)], closed=False), P(STAR_OUT, stroke=7))
+    c.restore()
+
+def clam(c, x, y, s, T, gap=0.0, look=(0, 0), fear=0.0, strain=0.0, eyes=True, seed=0, col=None, empty=False, lid=0.0):
+    """Hard-shelled clam, front view (lips facing camera). s=1 ≈ 420 px wide. gap 0..1 opens the top valve (crack).
+    strain: shell trembles + sweat; empty: no meat inside (open, eyeless shell)."""
+    col = col or hexc("#efe2c8"); out = hexc("#2a1d14")
+    c.save(); c.translate(x, y); c.scale(s, s)
+    tr = strain * 3 * math.sin(T * 47 + seed)
+    contact_shadow(c, 0, 92, 460, 70, .45)
+    g = 70 * gap
+    # inside (dark cavity with meat) visible through the gap
+    if g > 1:
+        cav = skia.Path(); cav.addOval(skia.Rect.MakeXYWH(-190, -g - 6, 380, g + 26))
+        c.drawPath(cav, P(hexc("#2a0f18")))
+        if not empty:
+            c.save(); c.clipPath(cav, doAntiAlias=True)
+            c.drawPath(blob(0, 4, 150, 18 + g * .25, n=10, wob=.1, t=T, seed=seed), rad((0, -5), 160, [hexc("#ffe6c4"), hexc("#f0a98a")]))
+            c.restore()
+    # bottom valve
+    bot = skia.Path(); bot.moveTo(-210, 0)
+    bot.cubicTo(-200, 95, 200, 95, 210, 0); bot.close()
+    shaded(c, bot, shade(col, -.08), light=(-.3, .2), rim=hexc("#ffffff"), rim_w=8, outline=out, ow=7)
+    for i in range(-4, 5):
+        c.drawLine(i * 40, 4, i * 30, 70 - abs(i) * 6, P(alpha(shade(col, -.35), .55), stroke=5))
+    # top valve (lifted by gap)
+    c.save(); c.translate(tr, -g)
+    top = skia.Path(); top.moveTo(-210, 0)
+    top.cubicTo(-205, -190, 205, -190, 210, 0)
+    for i in range(10, -11, -1):   # wavy lip
+        top.lineTo(i * 21, 5 * math.sin(i * 1.6))
+    top.close()
+    shaded(c, top, col, light=(-.4, -.7), rim=hexc("#c8b6ff"), rim_w=10, outline=out, ow=7)
+    for i, cc_ in enumerate((hexc("#b48ac8"), hexc("#e2a37a"))):   # growth bands
+        c.save(); c.clipPath(top, doAntiAlias=True)
+        c.drawPath(smooth_path([(-230, -40 - 50 * i), (0, -110 - 52 * i), (230, -40 - 50 * i)], closed=False), P(alpha(cc_, .55), stroke=16))
+        c.restore()
+    for i in range(-5, 6):
+        c.drawLine(i * 6, -150, i * 38, -8, P(alpha(shade(col, -.3), .45), stroke=4))
+    if eyes and not empty:
+        for d in (-1, 1): eye(c, d * 52, -78, 30, T, look=look, blink_seed=seed + 3 * d, lid=max(lid, .5 * strain), iris=hexc("#3a5a2a"))
+        if fear > 0:   # worried brows
+            for d in (-1, 1): c.drawLine(d * 22, -122 - 6 * fear, d * 84, -116 + 8 * fear, P(out, stroke=8))
+        if strain > 0:
+            ph = (T * 1.3 + seed) % 1
+            c.drawPath(blob(150, -120 + 140 * ph, 10, 15, n=8), P(alpha(hexc("#bfe9ff"), .9 * (1 - ph) * strain)))
+            c.drawPath(blob(-160, -90 + 110 * ((ph + .5) % 1), 9, 13, n=8), P(alpha(hexc("#bfe9ff"), .9 * strain)))
+    c.restore()
+    c.restore()
+
+def clam_side(c, x, y, s, T, gap=0.0, meat=1.0, muscle=1.0, xray=True, seed=0, col=None):
+    """Clam in side cut-away (GULP-CAM): hinge on the left, opening on the right. s=1 ≈ 600 px long.
+    gap 0..1 opens the valves; meat 0..1 how much of the clam is left; muscle 0..1 adductor strength (fades/thins)."""
+    col = col or hexc("#efe2c8"); out = hexc("#2a1d14")
+    c.save(); c.translate(x, y); c.scale(s, s)
+    ga = math.radians(16 * gap)
+    glow = hexc("#bff6ff")
+    def valve(up):
+        p = skia.Path(); p.moveTo(-290, 0)
+        if up: p.cubicTo(-250, -170, 240, -170, 300, 0)
+        else: p.cubicTo(-250, 140, 240, 140, 300, 0)
+        p.lineTo(260, 0 if up else 0); p.cubicTo(200, (-118 if up else 100), -230, (-118 if up else 100), -260, 0); p.close()
+        return p
+    # meat (inside) and adductor muscle
+    if meat > 0.02:
+        m = blob(-10, 4, 210 * (.35 + .65 * meat), 78 * (.4 + .6 * meat), n=12, wob=.1, t=T * .8, seed=seed)
+        c.drawPath(m, rad((-40, -20), 220, [hexc("#ffe8c8"), hexc("#f2a98a"), hexc("#c56a5a")], [0, .6, 1]))
+        c.drawPath(m, P(alpha(hexc("#7a2a2a"), .6), stroke=5))
+        c.drawOval(skia.Rect.MakeXYWH(-90, -40, 70, 22), P(alpha(skia.ColorWHITE, .45), blur=4))
+    mw = 46 * max(muscle, .25)
+    c.save(); c.rotate(-math.degrees(ga) / 2)
+    mus = skia.Path(); mus.addRoundRect(skia.Rect.MakeXYWH(120 - mw / 2, -92, mw, 184), mw / 2, mw / 2)
+    c.drawPath(mus, lin((120, -90), (120, 90), [hexc("#ff7a8a"), hexc("#c23a5a")]))
+    for i in range(5): c.drawLine(120 - mw / 2 + 6, -80 + i * 40, 120 + mw / 2 - 6, -70 + i * 40, P(alpha(hexc("#ffd0d8"), .6), stroke=3))
+    c.drawPath(mus, P(out, stroke=5))
+    c.restore()
+    for up in (True, False):
+        c.save(); c.translate(-280, 0); c.rotate(-math.degrees(ga) if up else math.degrees(ga) * .3); c.translate(280, 0)
+        v = valve(up)
+        if xray:
+            c.drawPath(v, P(alpha(col, .92))); c.drawPath(v, P(alpha(shade(col, -.25), .9), stroke=4))
+            c.drawPath(v, P(alpha(glow, .5), stroke=10, blur=6)); c.drawPath(v, P(out, stroke=6))
+        else: shaded(c, v, col, outline=out, ow=6)
+        c.restore()
+    c.drawCircle(-284, 0, 16, P(hexc("#6a4a2a"))); c.drawCircle(-284, 0, 16, P(out, stroke=5))
+    c.restore()
+
+def tube_foot(c, x0, y0, x1, y1, T, stick=1.0, w=12, col=None, seed=0):
+    """One stretchy tube foot from (x0,y0) on the arm to a suction disc at (x1,y1)."""
+    col = col or hexc("#ffb08a")
+    mx, my = (x0 + x1) / 2 + 6 * math.sin(T * 6 + seed), (y0 + y1) / 2
+    c.drawPath(smooth_path([(x0, y0), (mx, my), (x1, y1)], closed=False), P(hexc("#5a1e10"), stroke=w + 6))
+    c.drawPath(smooth_path([(x0, y0), (mx, my), (x1, y1)], closed=False), P(col, stroke=w))
+    c.drawPath(smooth_path([(x0 - 2, y0), (mx - 2, my), (x1 - 2, y1)], closed=False), P(alpha(skia.ColorWHITE, .35), stroke=w * .3))
+    c.drawOval(skia.Rect.MakeXYWH(x1 - w * 1.1, y1 - w * .45, w * 2.2, w * .9), P(hexc("#5a1e10")))
+    c.drawOval(skia.Rect.MakeXYWH(x1 - w * .9, y1 - w * .35, w * 1.8, w * .6), P(shade(col, .25 * stick)))
+
+def starfish_hump(c, x, y, s, T, lift=0.0, pull=0.0, stomach=0.0, look=(0, .4), squint=0.0, mouth="smirk", seed=0, feet=True, crack_y=None):
+    """Front view: the sea star humped over a clam (clam drawn by caller at (x, y+260*s) with scale s, BEFORE this).
+    lift: top valve raised (match clam gap); pull 0..1 arms flex (tube feet taut); stomach 0..1: pink stomach slides from the
+    centre of the underside down into the crack. s=1 ≈ 760 px wide."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    col = STAR_COL; fl = 8 * pull * math.sin(T * 7 + seed); ly = -20 * lift
+    # back arms: out to the sides behind the dome, curving down to the sand
+    for d in (-1, 1):
+        ap, _ = _arm_path(math.radians(90 - d * 95), 300, 56, 20, bend=d * (.9 + .1 * math.sin(T * 1.6 + d)), curl=d * .2)
+        c.save(); c.translate(d * 70, -40 + ly)
+        shaded(c, ap, shade(col, -.22), rim=STAR_RIM, rim_w=8, outline=STAR_OUT, ow=7); c.restore()
+    # front arms: drape down over the clam's shoulders, gripping with tube feet
+    for d in (-1, 1):
+        ap, cen = _arm_path(math.radians(90 - d * 74), 280 - 14 * pull, 60, 26, bend=d * (.75 + .2 * pull), curl=d * .2)
+        c.save(); c.translate(d * 120, 10 + ly + fl * .3)
+        if feet:
+            for i in (6, 8, 10, 12, 14):
+                bx, by = cen[i]
+                tube_foot(c, bx, by, bx - d * (22 + 18 * pull), by + 42 + 22 * pull, T, w=14, seed=i + d)
+        shaded(c, ap, col, light=(-.3 * d, -.5), rim=STAR_RIM, rim_w=10, outline=STAR_OUT, ow=7)
+        for i in range(2, 13, 2):
+            bx, by = cen[i]; c.drawCircle(bx, by, 9 - i * .35, P(shade(col, .28)))
+        c.restore()
+    # stomach: glossy pink sac from the mouth (under the dome) down into the crack (local y ≈ 255 - 70*lift)
+    if stomach > 0.01:
+        k = clamp(stomach); top_y = 40 + ly; cy_ = 262 - 70 * lift if crack_y is None else crack_y; bot_y = lerp(top_y + 30, cy_, min(1, k * 1.3))
+        wv = 10 * math.sin(T * 5 + seed); n0 = 40; n1 = lerp(50, 120, k)
+        st = skia.Path(); st.moveTo(-n0, top_y)
+        st.cubicTo(-n0 - 30 + wv, lerp(top_y, bot_y, .45), -n1 * .8, bot_y - 50, -n1, bot_y)
+        st.cubicTo(-n1 * .4, bot_y + 26, n1 * .4, bot_y + 22, n1, bot_y)
+        st.cubicTo(n1 * .8, bot_y - 50, n0 + 30 - wv, lerp(top_y, bot_y, .45), n0, top_y); st.close()
+        c.drawPath(st, rad((-20, lerp(top_y, bot_y, .3)), 200, [hexc("#ffd0da"), STOMACH_COL, hexc("#d4486c")], [0, .45, 1]))
+        for i in range(3):
+            fy = lerp(top_y, bot_y, (i + 1) / 4); ww = lerp(n0, n1, (i + 1) / 4) * .8
+            c.drawPath(smooth_path([(-ww, fy), (0, fy + 10 + 5 * math.sin(T * 4 + i)), (ww, fy)], closed=False), P(alpha(hexc("#b8305a"), .4), stroke=5))
+        c.drawPath(st, P(hexc("#7a1a34"), stroke=6))
+        c.drawPath(smooth_path([(-n0 * .5, top_y + 20), (-n0 * .9, lerp(top_y, bot_y, .6))], closed=False), P(alpha(skia.ColorWHITE, .75), stroke=10, blur=2))
+    # central dome (disc from the front) with face
+    dome = blob(0, -70 + ly, 175, 112, n=14, wob=.04, t=T, seed=seed)
+    shaded(c, dome, col, light=(-.35, -.6), rim=STAR_RIM, rim_w=12, outline=STAR_OUT, ow=8)
+    rr = rng(60 + seed)
+    for i in range(16):
+        a_ = rr.random() * math.tau; dd = .3 + .6 * rr.random()
+        c.drawCircle(math.cos(a_) * 140 * dd, -70 + ly + math.sin(a_) * 80 * dd - 20, 6 + rr.random() * 5, P(shade(col, .27)))
+    for d in (-1, 1): eye(c, d * 50, -88 + ly, 32, T, look=look, blink_seed=seed + d, lid=squint, iris=hexc("#2b1a6a"))
+    c.drawCircle(-104, -40 + ly, 18, P(alpha(hexc("#ff3a5a"), .35), blur=7)); c.drawCircle(104, -40 + ly, 18, P(alpha(hexc("#ff3a5a"), .35), blur=7))
+    yy = -40 + ly
+    if mouth == "smirk": c.drawPath(smooth_path([(-36, yy), (8, yy + 10), (40, yy - 10)], closed=False), P(STAR_OUT, stroke=8))
+    elif mouth == "o": c.drawOval(skia.Rect.MakeXYWH(-18, yy - 10, 36, 30), P(STAR_OUT))
+    else: c.drawPath(smooth_path([(-36, yy - 6), (0, yy + 16), (36, yy - 6)], closed=False), P(STAR_OUT, stroke=8))
+    c.restore()
