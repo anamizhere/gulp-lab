@@ -216,3 +216,43 @@ def timelapse(d=1.6, seed=45):
     y = y[:len(t)] * (np.sin(np.pi * t / d) ** 1.2) * (1 + .5 * np.sin(2 * np.pi * 12 * t))
     return norm(reverb(y.astype(np.float32), .3, .8), .6)
 LIB.update(blip=count_blip, clamp=trap_clamp, buzz=fly_buzz, ticktock=tick_tock, timelapse=timelapse)
+
+# ------------------------------------------------------------------ EP09 sounds (starfish heist)
+def tumbler(n=6, gap=.07, seed=51):
+    """signature: safe-dial tumbler clicks (metallic ticks, last one a deeper 'clunk' as it catches)."""
+    out = np.zeros(int((n * gap + .35) * SR), np.float32); r = np.random.default_rng(seed)
+    for i in range(n):
+        last = i == n - 1; d = .06 if not last else .18; t = t_(d)
+        f = (3200 + 400 * r.random()) if not last else 900
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t * (140 if not last else 40)) + hp(noise(d, seed + i), 2500) * np.exp(-t * 300) * .5
+        if last: x += np.sin(2 * np.pi * 140 * t) * np.exp(-t * 25) * .8
+        s = int(i * gap * (1 + .15 * r.random()) * SR); out[s:s + len(x)] += x.astype(np.float32) * (.6 if not last else 1)
+    return norm(reverb(out, .15, .4), .7)
+def suction(n=1, seed=52):
+    """signature: tube-foot suction-cup pop (wet rubbery 'thup' with a sucking pitch rise), n quick ones."""
+    out = np.zeros(int((n * .09 + .3) * SR), np.float32)
+    for i in range(n):
+        d = .16; t = t_(d)
+        f = 220 + 520 * (1 - np.exp(-t * 40)) + 40 * i
+        body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), .002, .06, 3)
+        wet = bp(noise(d, seed + i), 600, 3500) * env(len(t), .001, .03) * .4
+        s = int(i * .09 * SR); out[s:s + len(t)] += (body + wet).astype(np.float32)
+    return norm(reverb(out, .12, .3), .7)
+def slurp(d=.7, seed=53):
+    """signature: wet stomach slurp, gurgly bubbles riding a rising sucked-in sweep."""
+    t = t_(d); x = noise(d, seed)
+    y = sweep_bp(x, 300, 2200, q=4)[:len(t)] * np.sin(np.pi * t / d) ** .8
+    r = np.random.default_rng(seed); g = np.zeros(len(t), np.float32)
+    for i in range(14):
+        s = int(r.random() * (d - .08) * SR); bd = .05; tb = t_(bd)
+        b = np.sin(2 * np.pi * np.cumsum(300 + 900 * tb / bd + 200 * r.random()) / SR) * np.exp(-tb * 50)
+        g[s:s + len(b)] += b.astype(np.float32) * .5
+    return norm(reverb((y * .8 + g).astype(np.float32), .15, .4), .8)
+def stamp(seed=54):
+    """rubber-stamp thud: low body + papery slap."""
+    d = .3; t = t_(d)
+    body = np.sin(2 * np.pi * np.cumsum(np.linspace(130, 60, len(t))) / SR) * env(len(t), .001, .08, 3)
+    slap = bp(noise(.04, seed), 800, 5000) * env(int(.04 * SR), .0005, .012)
+    y = pad(slap, d) * .8 + body.astype(np.float32)
+    return norm(reverb(y.astype(np.float32), .12, .35), .9)
+LIB.update(tumbler=tumbler, suction=suction, slurp=slurp, stamp=stamp)
