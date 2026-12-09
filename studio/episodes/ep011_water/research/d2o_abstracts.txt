@@ -1,0 +1,19 @@
+21997675 Pharmacokinetic analysis of absorption, distribution and disappearance of ingested water labeled wit
+  - The kinetic parameters of absorption and distribution of ingested water (300 ml labeled with D(2)O; osmolality <20 mOsm kg(-1)) in the body water pool (BWP) and of its disappearance from this pool were estimated in 36 subjects from changes in plasma or urine deuterium to protium ratio (D/H) over 10 
+  - Ingested water appeared in plasma and blood cells within 5 min and the half-life of absorption (~11-13 min) indicates a complete absorption within ~75-120 min.
+  - The 2-CM showed that in 42% of the subjects, ingested water quickly distributed within a central compartment before diffusing with a very short half-life (12.5 ± 4.3 min) to a peripheral compartment (18.5 ± 4.3 and 31.6 ± 6.4 L, respectively), which were in complete equilibrium within ~90 min.
+3693238 Accumulation of deuterium oxide in body fluids after ingestion of D2O-labeled beverages.
+  - D2O concentration was measured in plasma and saliva samples taken at various intervals after ingestion of 20 ml of D2O mixed with five solutions differing in carbohydrate and electrolyte concentrations.
+  - When compared with values for distilled water, D2O accumulation in serial samples of plasma and saliva was slower for ingested solutions containing 40 and 15% glucose and faster for hypotonic saline and a 6% carbohydrate-electrolyte solution.
+  - These differences appear to reflect known differences in gastric emptying and intestinal absorption of these beverages.
+34716905 The Hydrating Effects of Hypertonic, Isotonic and Hypotonic Sports Drinks and Waters on Central Hydr
+  - <h4>Background</h4>Body-fluid loss during prolonged continuous exercise can impair cardiovascular function, harming performance.
+  - Delta percent plasma volume (dPV) represents the change in central and circulatory body-water volume and therefore hydration during exercise; however, the effect of carbohydrate-electrolyte drinks and water on the dPV response is unclear.<h4>Objective</h4>To determine by meta-analysis the effects of
+  - Random-effects meta-analyses with repeated measures provided estimates of effects and probability of superiority (p<sub>+</sub>) during 0-180 min of exercise, adjusted for drink osmolality, ingestion rate, metabolic rate and a weakly informative Bayesian prior.<h4>Results</h4>Mean drink effects on d
+19841933 Accumulation of 2H2O in plasma and eccrine sweat during exercise-heat stress. Armstrong LE, Klau JF, Ganio MS, McDermott BP, Yeargin SW, Lee EC, Maresh CM.
+  - The exercise of 14 males was controlled via cycle ergometry in a warm environment (60 min; 28.7 degrees C, 51%rh).
+  - Subjects consumed (2)H(2)O (0.15 mg kg(-1), 99.9% purity) mixed in flavored, non-caloric, colored water before exercise, then consumed 3.0 ml kg(-1) containing no (2)H(2)O every 15 min during exercise.
+  - We hypothesized that water transit from mouth to skin would occur before 15 min.
+  - (2)H(2)O appeared rapidly in both plasma and sweat (P < 0.05), within 10 min of water consumption.
+  - The ratio (2)H(2)O/H(2)O (D:H) was 47.3-55.0 times greater in plasma than in back sweat at minutes 10, 20, and 30 (DeltaD:H relative to baseline).
+  - At elapsed minute 20, the mean rate of deuterium accumulation (DeltaD:H min(-1)) in plasma was 14.9 and 23.7 times greater than in forehead and back sweat samples, respectively.
