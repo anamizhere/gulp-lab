@@ -40,6 +40,12 @@ def build_mix(d, C, TL, out, report=False):
     L = meter.integrated_loudness(mix); mix = mix * db(-14 - L)
     lim = db(-1.5); mix = np.tanh(mix / lim) * lim
     L2 = meter.integrated_loudness(mix); mix = mix * db(-14 - L2)
+    ceil = getattr(C, "PEAK_CEIL_DB", None)        # optional per-episode ceiling (leaves headroom for AAC/true-peak overshoot)
+    if ceil is not None:
+        for _ in range(4):
+            lim = db(ceil - 0.5); mix = np.tanh(mix / lim) * lim
+            mix = mix * db(-14 - meter.integrated_loudness(mix))
+        mix = np.clip(mix, -db(ceil), db(ceil))
     mix = np.clip(mix, -0.99, 0.99)
     sf.write(out, mix, SR, subtype="PCM_24")
     st = {"lufs": round(meter.integrated_loudness(mix), 2), "peak_db": round(20 * np.log10(np.abs(mix).max() + 1e-9), 2)}
