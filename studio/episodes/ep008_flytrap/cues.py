@@ -3,7 +3,7 @@ GULP-CAM section adds a low tremolo string pad + timpani), GULP sting, SFX cues 
 import re, numpy as np
 from engine import music as M, sfx as S
 VO_DB, MUSIC_DB, DUCK_DB = 0.0, 10.6, 8.0
-PEAK_CEIL_DB = -3.0      # true peak was +1.2 dBTP after AAC: keep sample peaks ≤ -3 dBFS
+PEAK_CEIL_DB = -1.5      # headroom for AAC/true-peak overshoot (GULP payoff stack at ~26 s)
 
 def _t(TL):
     L = {k: v["s"] for k, v in TL["lines"].items()}; Wd = TL["words"]
@@ -92,7 +92,7 @@ def cues(TL):
         t = wf("L8", w); add(t, "blip", -2 + i, .3 * (i - 1), n=3 + i); add(t - .02, "pop", -14, 0, f=300 + 80 * i)
     add(wf("L9", "food"), "ding", -8, 0, f=1175)
     add(wf("L9", "juices") - .05, "pour", -8, 0, d=1.2)
-    gp = wf("L9", "gulp"); add(gp - .03, "gulp", -1); add(gp - .03, sting(), -4)
+    gp = wf("L9", "gulp"); add(gp - .03, "gulp", -4); add(gp - .03, sting(), -6.5)
     add(L["L10"] - .05, "timelapse", -8, 0, d=1.8)
     add(wf("L10", "swings"), "stretch", -12, 0, d=.8)
     return C

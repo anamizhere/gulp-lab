@@ -42,8 +42,10 @@ def build_mix(d, C, TL, out, report=False):
     L2 = meter.integrated_loudness(mix); mix = mix * db(-14 - L2)
     ceil = getattr(C, "PEAK_CEIL_DB", None)        # optional per-episode ceiling (leaves headroom for AAC/true-peak overshoot)
     if ceil is not None:
+        top, thr = db(ceil - 0.3), db(ceil - 3.0)          # soft knee: only peaks above thr are bent toward top
         for _ in range(4):
-            lim = db(ceil - 0.5); mix = np.tanh(mix / lim) * lim
+            a = np.abs(mix); over = a > thr
+            mix = np.where(over, np.sign(mix) * (thr + (top - thr) * np.tanh((a - thr) / (top - thr))), mix)
             mix = mix * db(-14 - meter.integrated_loudness(mix))
         mix = np.clip(mix, -db(ceil), db(ceil))
     mix = np.clip(mix, -0.99, 0.99)

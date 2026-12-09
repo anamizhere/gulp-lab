@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 9 Dec on contact sheets (0-30.5 s) and the timeline of the final take. Frame 0: trap mid-snap in slow-mo (~80% of frame width), scared fly in the gap, counter '2' glowing; hook 'IT CAN COUNT' (3 words, y≈420) fades out 2.0-2.3 s. Re-hooks (max gap <5 s): 2.7 rewind to 0, 5.3 hair ring + count 1, 6.3 raindrop thought bubble + draining ring, 10.9 count 2 + SNAP, 12.2 0.1 s stopwatch slam, 14.3 '???' catch, 17.5 twig reveal, 18.5 1-2 DAYS time-lapse, 19.7 GULP-CAM cut, 20.5-22.5 counts 3/4/5, 23.4 FOOD, 26.3 GULP + sting, 26.6 5-12 DAYS time-lapse, 29.2 loop run-up. Twist ('here's the catch: snapping isn't eating' -> twig reopens) spans 14.3-19.2 s (45-60%). CAPTIONS=False; on-screen English limited to the hook, HAIR, SNAP!, 0.1 s, 1-2 DAYS, FOOD!, JUICES, GULP!, 5-12 DAYS, GULP-CAM; counter at x≤967/y 700 (above 900), nothing in top 150 px; GULP!/JUICES baselines above y 1500. Every spoken/on-screen claim has 2 sources in SOURCES.md (spoken 'day or two' cut; on-screen 1-2 DAYS sourced: SciAm + Front. Plant Sci. 2022). Format countdown/counter vs EP07 GULP-CAM POV. New: flytrap (head with eyes, plant, x-ray pod), fly, LED counter, window ring, twig, raindrop, day dial, bog_bg."
+}
