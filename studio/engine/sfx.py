@@ -256,3 +256,51 @@ def stamp(seed=54):
     y = pad(slap, d) * .8 + body.astype(np.float32)
     return norm(reverb(y.astype(np.float32), .12, .35), .9)
 LIB.update(tumbler=tumbler, suction=suction, slurp=slurp, stamp=stamp)
+# ------------------------------------------------------------------ EP10 sounds
+def start_beep(go=False, seed=51):
+    """race-start beep: square-ish 'beep' (A5) for the countdown lights, a longer higher (A6) 'boop' on GO, with a little room."""
+    f = 1760 if go else 880; d = .55 if go else .2; t = t_(d)
+    y = np.tanh(3 * np.sin(2 * np.pi * f * t)) * .5 + .3 * np.sin(2 * np.pi * f * 2 * t)
+    y = y * env(len(t), .004, d * (.9 if go else .7), 2)
+    return norm(reverb(y.astype(np.float32), .18, .5), .6)
+def inflate(d=.45, seed=52):
+    """cell plumps: rubbery balloon squeak rising in pitch + airy fill + soft 'boing' settle."""
+    t = t_(d)
+    f = 220 * 2 ** (1.6 * (t / d) ** .7)
+    squeak = np.sin(2 * np.pi * np.cumsum(f * (1 + .03 * np.sin(2 * np.pi * 28 * t))) / SR) * np.sin(np.pi * t / d) ** .6
+    air = bp(noise(d, seed), 800, 3000)[:len(t)] * np.sin(np.pi * t / d) * .25
+    y = squeak * .6 + air
+    return norm(reverb(np.concatenate([y, boing(520)[: int(.2 * SR)] * .3]).astype(np.float32), .15, .4), .7)
+def deflate(d=.7, seed=53):
+    """cell shrivels: wheezy falling squeak + crinkly noise (the raisin wrinkle)."""
+    t = t_(d)
+    f = 700 * 2 ** (-2.2 * t / d)
+    wheeze = np.sin(2 * np.pi * np.cumsum(f * (1 + .06 * np.sin(2 * np.pi * 17 * t))) / SR) * (1 - t / d) ** .5 * .5
+    crinkle = hp(noise(d, seed), 3000)[:len(t)] * (np.random.default_rng(seed).random(len(t)) > .985) * 1.5
+    air = bp(noise(d, seed + 1), 500, 2000)[:len(t)] * (1 - t / d) * .3
+    return norm(reverb((wheeze + crinkle + air).astype(np.float32), .15, .4), .7)
+def finish_bell(seed=54):
+    """finish-line bell: two bright inharmonic bell strikes with a long shimmer."""
+    d = 1.4; t = t_(d); y = np.zeros(len(t), np.float32)
+    for k, off in enumerate((0, .16)):
+        tt = np.clip(t - off, 0, None); on = t >= off
+        for ratio, amp in ((1, 1), (2.76, .5), (5.4, .25), (8.93, .12)):
+            y += (on * amp * np.sin(2 * np.pi * 1320 * ratio * tt) * np.exp(-tt * (3 + ratio))).astype(np.float32)
+    return norm(reverb(y, .3, 1.2), .6)
+def glug(n=3, seed=55):
+    """drink going down: n low bubbly glugs (pitched resonant pops in filtered noise)."""
+    d = .16 * n + .2; t = t_(d); y = np.zeros(len(t), np.float32)
+    for i in range(n):
+        s = int(i * .16 * SR); L = int(.14 * SR); tt = t_(.14)
+        g = np.sin(2 * np.pi * np.cumsum(np.linspace(260 - 20 * i, 120, L)) / SR) * env(L, .004, .1, 3)
+        g = g + lp(noise(.14, seed + i), 600)[:L] * env(L, .002, .06) * .4
+        y[s:s + L] += g.astype(np.float32)
+    return norm(reverb(y, .25, .6), .8)
+def sparkle(n=6, seed=56):
+    """salt crystals: tiny glassy tinkles."""
+    d = .6; t = t_(d); y = np.zeros(len(t), np.float32); r = np.random.default_rng(seed)
+    for i in range(n):
+        s = int(r.random() * .4 * SR); f = 2500 + 3000 * r.random(); L = int(.15 * SR); tt = t_(.15)
+        y[s:s + L] += (np.sin(2 * np.pi * f * tt[:L]) * np.exp(-tt[:L] * 30) * (.5 + .5 * r.random())).astype(np.float32)
+    return norm(reverb(y, .3, .6), .5)
+LIB.update(beep=start_beep, inflate=inflate, deflate=deflate, bell=finish_bell, glug=glug, sparkle=sparkle)
