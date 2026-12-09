@@ -918,6 +918,8 @@ def starfish_hump(c, x, y, s, T, lift=0.0, pull=0.0, stomach=0.0, look=(0, .4), 
     if mouth == "smirk": c.drawPath(smooth_path([(-36, yy), (8, yy + 10), (40, yy - 10)], closed=False), P(STAR_OUT, stroke=8))
     elif mouth == "o": c.drawOval(skia.Rect.MakeXYWH(-18, yy - 10, 36, 30), P(STAR_OUT))
     else: c.drawPath(smooth_path([(-36, yy - 6), (0, yy + 16), (36, yy - 6)], closed=False), P(STAR_OUT, stroke=8))
+    c.restore()
+
 # ------------------------------------------------------------------ EP10: water cell racer, glass racers, kidney
 CELL = dict(body=hexc("#ff8fa6"), rim=hexc("#ffe0ea"), line=hexc("#5a1830"), nuc=hexc("#b8326a"), dry=hexc("#b4735e"), cheek=hexc("#ff5a7a"))
 def _cell_path(R, plump, T, seed=0, squash=0.0):
