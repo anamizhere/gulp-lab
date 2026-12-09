@@ -918,4 +918,184 @@ def starfish_hump(c, x, y, s, T, lift=0.0, pull=0.0, stomach=0.0, look=(0, .4), 
     if mouth == "smirk": c.drawPath(smooth_path([(-36, yy), (8, yy + 10), (40, yy - 10)], closed=False), P(STAR_OUT, stroke=8))
     elif mouth == "o": c.drawOval(skia.Rect.MakeXYWH(-18, yy - 10, 36, 30), P(STAR_OUT))
     else: c.drawPath(smooth_path([(-36, yy - 6), (0, yy + 16), (36, yy - 6)], closed=False), P(STAR_OUT, stroke=8))
+# ------------------------------------------------------------------ EP10: water cell racer, glass racers, kidney
+CELL = dict(body=hexc("#ff8fa6"), rim=hexc("#ffe0ea"), line=hexc("#5a1830"), nuc=hexc("#b8326a"), dry=hexc("#b4735e"), cheek=hexc("#ff5a7a"))
+def _cell_path(R, plump, T, seed=0, squash=0.0):
+    """Round cell outline; plump 1 = smooth full circle, 0 = shrivelled raisin (crenated, wrinkly)."""
+    k = clamp(plump); wr = (1 - k) * .16; n = 26; pts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        w = wr * (math.sin(7 * a + seed) * .6 + math.sin(11 * a + 2 * seed) * .4) + (1 - k) * .05 * noise1(i * .7, seed)
+        wob = .02 * math.sin(T * 3.1 + i * .9 + seed) * k
+        r = R * (1 + w + wob)
+        pts.append((r * math.cos(a) * (1 + squash), r * math.sin(a) * (1 - squash)))
+    return smooth_path(pts, tension=.5)
+
+def water_cell(c, x, y, s, T, plump=1.0, look=(0, 0), mood=0.0, seed=0, col=None, squash=0.0, blink_seed=0, sweat=0.0, glow=0.0):
+    """EP10 body-cell racer, front view; origin = centre, s=1 ≈ 400 px wide when plump. plump 1 → 0 shrinks to a wrinkled raisin
+    (~62% size, duller colour, wrinkle lines, tired eyes). mood +1 = big smile, -1 = wince. sweat 0..1 = drops flying off."""
+    k = clamp(plump); base = col or CELL["body"]
+    body = mixc(CELL["dry"], base, k)
+    R = 200 * lerp(.62, 1.0, ease_out(k))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    contact_shadow(c, 0, R * 1.05, R * 1.5, 46, .3)
+    if glow > 0: c.drawCircle(0, 0, R * 1.5, P(alpha(hexc("#7ff0ff"), .35 * glow), blur=40))
+    path = _cell_path(R, k, T, seed, squash)
+    shaded(c, path, body, light=(-.35, -.6), rim=mixc(CELL["rim"], hexc("#ffd9b0"), 1 - k), rim_w=12, gloss=k > .3, outline=CELL["line"], ow=9)
+    # cytoplasm specks + nucleus (moves off-centre, a little behind the face)
+    r = rng(seed + 90)
+    for i in range(9):
+        a = r.random() * 6.283; d = R * (.35 + .45 * r.random())
+        c.drawCircle(d * math.cos(a) + 6 * math.sin(T * 1.7 + i), d * math.sin(a) * .9, R * (.03 + .03 * r.random()), P(alpha(shade(body, -.3), .6)))
+    c.drawOval(skia.Rect.MakeXYWH(R * .18, R * .28, R * .42, R * .34), P(alpha(CELL["nuc"], .55)))
+    c.drawOval(skia.Rect.MakeXYWH(R * .26, R * .34, R * .12, R * .09), P(alpha(skia.ColorWHITE, .35)))
+    if k < .8:   # wrinkle creases
+        for i in range(5):
+            a = .6 + i * 1.2 + seed
+            c.drawPath(smooth_path([(R * .55 * math.cos(a), R * .55 * math.sin(a)), (R * .78 * math.cos(a + .18), R * .8 * math.sin(a + .18)),
+                                    (R * .92 * math.cos(a + .05), R * .92 * math.sin(a + .05))], closed=False),
+                       P(alpha(CELL["line"], .55 * (1 - k / .8)), stroke=6))
+    # face
+    er = R * lerp(.17, .2, k); ey = -R * .18; lid = lerp(.45, 0, k)
+    for sx in (-1, 1):
+        eye(c, sx * R * .3, ey, er, T, look=look, blink_seed=blink_seed + (sx > 0) * .2, lid=lid)
+    if k > .4 and mood >= 0:
+        c.drawOval(skia.Rect.MakeXYWH(-R * .62, R * .02, R * .22, R * .12), P(alpha(CELL["cheek"], .55), blur=8))
+        c.drawOval(skia.Rect.MakeXYWH(R * .4, R * .02, R * .22, R * .12), P(alpha(CELL["cheek"], .55), blur=8))
+    my = R * .2; mw = R * .28
+    if mood >= 0:
+        sm = skia.Path(); sm.moveTo(-mw, my); sm.quadTo(0, my + mw * (.4 + .9 * mood), mw, my); sm.quadTo(0, my + mw * (.1 + .3 * mood), -mw, my); sm.close()
+        c.drawPath(sm, P(hexc("#5a1424"))); c.drawPath(sm, P(CELL["line"], stroke=5))
+        if mood > .5: c.drawOval(skia.Rect.MakeXYWH(-mw * .4, my + mw * .45 * mood, mw * .8, mw * .35), P(hexc("#ff6f8a")))
+    else:   # wince: wavy line + tongue
+        m = -mood
+        c.drawPath(smooth_path([(-mw, my), (-mw * .5, my - 8 * m), (0, my + 4), (mw * .5, my - 8 * m), (mw, my + 2)], closed=False), P(CELL["line"], stroke=7))
+        if m > .5: c.drawOval(skia.Rect.MakeXYWH(-mw * .1, my, mw * .4, mw * .45 * m), P(hexc("#e8607a")))
+    if sweat > 0:
+        for i in range(3):
+            ph = (T * 1.6 + i / 3) % 1; a = -2.3 + i * .55
+            dx, dy = (R + 30 + 120 * ph) * math.cos(a), (R + 30 + 120 * ph) * math.sin(a) + 160 * ph * ph
+            _drop(c, dx, dy, 18 * (1 - ph * .5), hexc("#8fe8ff"), a=sweat * (1 - ph))
+    c.restore()
+
+def _drop(c, x, y, r, col, a=1.0):
+    p = skia.Path(); p.moveTo(x, y - r * 1.9); p.cubicTo(x + r * .4, y - r, x + r, y - r * .4, x + r, y + r * .15)
+    p.cubicTo(x + r, y + r * .75, x + r * .5, y + r, x, y + r); p.cubicTo(x - r * .5, y + r, x - r, y + r * .75, x - r, y + r * .15)
+    p.cubicTo(x - r, y - r * .4, x - r * .4, y - r, x, y - r * 1.9); p.close()
+    c.drawPath(p, P(alpha(col, a))); c.drawPath(p, P(alpha(hexc("#0e2a3a"), a), stroke=max(2, r * .16)))
+    c.drawCircle(x - r * .35, y - r * .1, r * .22, P(alpha(skia.ColorWHITE, .8 * a)))
+
+GLASS = dict(fresh=hexc("#4fd6ff"), salt=hexc("#6fa69a"), line=hexc("#14222e"), glass=hexc("#dff6ff"))
+def glass_racer(c, x, y, s, T, kind="fresh", level=1.0, run=0.0, look=(0, 0), mood=0.5, lean=0.0, seed=0, crystals=None, tired=0.0, blink_seed=0):
+    """EP10 drinking-glass racer with a face and running legs. origin = ground point between the feet; s=1 ≈ 300 px wide, 520 px tall.
+    kind 'fresh' (clear blue) or 'salt' (murky green-grey with salt crystals). level 0..1 = water fill. run = run speed (0 = standing).
+    lean in degrees (forward = +). tired 0..1 droops the glass and the eyelids."""
+    wcol = GLASS[kind]; ln = GLASS["line"]
+    crystals = (kind == "salt") if crystals is None else crystals
+    ph = T * 9 * (run > 0) + seed; bob = -abs(math.sin(ph)) * 22 * run
+    c.save(); c.translate(x, y); c.scale(s, s)
+    contact_shadow(c, 0, 4, 260, 34, .35)
+    # legs (behind the glass) — sneakers, alternate stride
+    for i, side in enumerate((-1, 1)):
+        a = math.sin(ph + i * math.pi) * .7 * run
+        hx, hy = side * 50, -120 + bob
+        kx, ky = hx + 50 * math.sin(a), hy + 70 - 10 * abs(math.sin(a))
+        fx, fy = hx + 80 * math.sin(a) + 10, min(0, hy + 120 - 30 * max(0, math.sin(a)))
+        c.drawPath(smooth_path([(hx, hy), (kx, ky), (fx, fy - 16)], closed=False), P(ln, stroke=20))
+        shoe = skia.Path(); shoe.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(fx - 30, fy - 34, 74, 34), 16, 16))
+        shaded(c, shoe, hexc("#ff3d6e") if kind == "fresh" else hexc("#ffb03a"), rim=hexc("#ffffff"), rim_w=4, gloss=False, outline=ln, ow=5)
+    c.translate(0, bob); c.rotate(lean + 6 * tired)
+    # arms swinging
+    for i, side in enumerate((-1, 1)):
+        a = math.sin(ph + i * math.pi + math.pi) * .8 * run - .3 * tired
+        sx0, sy0 = side * 120, -300
+        c.drawPath(smooth_path([(sx0, sy0), (sx0 + side * 40 + 40 * math.sin(a), sy0 + 60), (sx0 + side * 30 + 70 * math.sin(a), sy0 + 120 - 20 * run)], closed=False),
+                   P(ln, stroke=16))
+        c.drawCircle(sx0 + side * 30 + 70 * math.sin(a), sy0 + 124 - 20 * run, 18, P(GLASS["glass"])); c.drawCircle(sx0 + side * 30 + 70 * math.sin(a), sy0 + 124 - 20 * run, 18, P(ln, stroke=5))
+    # glass body (tumbler: wider top)
+    top, bot = -520 + 30 * tired, -110
+    gp = skia.Path(); gp.moveTo(-150, top); gp.lineTo(150, top); gp.lineTo(118, bot); gp.quadTo(0, bot + 18, -118, bot); gp.close()
+    c.drawPath(gp, P(alpha(GLASS["glass"], .28)))
+    # water
+    lv = clamp(level)
+    if lv > 0.01:
+        wy = lerp(bot, top + 40, lv); slosh = 14 * math.sin(T * 6 + seed) * (.3 + run)
+        c.save(); c.clipPath(gp, doAntiAlias=True)
+        wp = skia.Path(); wp.moveTo(-160, wy - slosh)
+        for i in range(1, 9): wp.lineTo(-160 + i * 40, wy - slosh * (1 - i / 4) + 5 * math.sin(T * 7 + i))
+        wp.lineTo(160, bot + 40); wp.lineTo(-160, bot + 40); wp.close()
+        c.drawPath(wp, lin((0, wy), (0, bot), [shade(wcol, .25), wcol, shade(wcol, -.3)]))
+        c.drawPath(smooth_path([(-160, wy - slosh)] + [(-160 + i * 40, wy - slosh * (1 - i / 4) + 5 * math.sin(T * 7 + i)) for i in range(1, 9)], closed=False),
+                   P(alpha(skia.ColorWHITE, .6), stroke=6))
+        r = rng(seed + 7)
+        for i in range(8 if kind == "fresh" else 5):   # bubbles
+            bx = -100 + 200 * r.random(); by = bot - ((T * 70 * (1 + r.random()) + 300 * r.random()) % max(1, bot - wy))
+            c.drawCircle(bx, by, 5 + 6 * r.random(), P(alpha(skia.ColorWHITE, .55), stroke=3))
+        if crystals:
+            for i in range(9):
+                bx = -105 + 210 * r.random(); by = lerp(wy + 30, bot - 20, r.random()) + 10 * math.sin(T * 2 + i)
+                if by > wy + 10: salt_cube(c, bx, by, 14 + 8 * r.random(), T * 40 * (r.random() - .5) + i * 30)
+        c.restore()
+    # glass rim highlight + outline + gloss streaks
+    c.drawPath(gp, P(alpha(skia.ColorWHITE, .5), stroke=16, blur=6))
+    c.drawPath(gp, P(ln, stroke=9))
+    c.drawOval(skia.Rect.MakeXYWH(-150, top - 16, 300, 32), P(alpha(GLASS["glass"], .5))); c.drawOval(skia.Rect.MakeXYWH(-150, top - 16, 300, 32), P(ln, stroke=7))
+    c.drawLine(-110, top + 50, -92, bot - 50, P(alpha(skia.ColorWHITE, .55), stroke=14)); c.drawLine(-78, top + 70, -70, top + 170, P(alpha(skia.ColorWHITE, .4), stroke=8))
+    # face on the glass
+    fy = top + 150
+    for sx in (-1, 1):
+        eye(c, sx * 48, fy, 34, T, look=look, blink_seed=blink_seed + seed + (sx > 0) * .3, lid=.5 * tired)
+    mw, my = 42, fy + 70
+    if mood >= 0:
+        sm = skia.Path(); sm.moveTo(-mw, my); sm.quadTo(0, my + mw * (.5 + mood), mw, my); sm.quadTo(0, my + mw * .3, -mw, my); sm.close()
+        c.drawPath(sm, P(hexc("#2a1020"))); c.drawPath(sm, P(ln, stroke=5))
+    else:
+        c.drawPath(smooth_path([(-mw, my + 8), (0, my - 10 * -mood), (mw, my + 8)], closed=False), P(ln, stroke=7))
+    c.drawOval(skia.Rect.MakeXYWH(-112, fy + 30, 40, 22), P(alpha(hexc("#ff6f9a"), .45), blur=6)); c.drawOval(skia.Rect.MakeXYWH(72, fy + 30, 40, 22), P(alpha(hexc("#ff6f9a"), .45), blur=6))
+    c.restore()
+
+def salt_cube(c, x, y, r, rot=0.0, a=1.0):
+    """A sparkly salt crystal (cube in 3/4 view), centre x,y, half-size r."""
+    c.save(); c.translate(x, y); c.rotate(rot)
+    top = skia.Path(); top.moveTo(-r, -r * .45); top.lineTo(0, -r * .95); top.lineTo(r, -r * .45); top.lineTo(0, 0); top.close()
+    lf = skia.Path(); lf.moveTo(-r, -r * .45); lf.lineTo(0, 0); lf.lineTo(0, r); lf.lineTo(-r, r * .5); lf.close()
+    rf = skia.Path(); rf.moveTo(r, -r * .45); rf.lineTo(0, 0); rf.lineTo(0, r); rf.lineTo(r, r * .5); rf.close()
+    c.drawPath(top, P(alpha(hexc("#ffffff"), a))); c.drawPath(lf, P(alpha(hexc("#d8e8f0"), a))); c.drawPath(rf, P(alpha(hexc("#a8c0d0"), a)))
+    for pth in (top, lf, rf): c.drawPath(pth, P(alpha(hexc("#3a5060"), a), stroke=max(1.5, r * .12)))
+    c.restore()
+
+KID = dict(body=hexc("#c8465c"), rim=hexc("#ffb0a0"), line=hexc("#3e0c1a"), tube=hexc("#ffd23a"))
+def kidney(c, x, y, s, T, strain=0.0, look=(0, 0), mood=0.3, seed=0, drip=0.0, blink_seed=0):
+    """EP10 kidney 'checkpoint' character: bean shape facing right (hilum notch on the left), face, ureter tube at the bottom.
+    origin = centre; s=1 ≈ 360 px wide. strain 0..1 = squeezing/sweating; drip 0..1 = yellowish drops leave the tube."""
+    sq = .05 * strain * math.sin(T * 14)
+    c.save(); c.translate(x, y); c.scale(s * (1 + sq), s * (1 - sq))
+    contact_shadow(c, 0, 250, 300, 40, .28)
+    # ureter
+    c.drawPath(smooth_path([(-90, 40), (-120, 150), (-60, 230), (-40, 320)], closed=False), P(KID["line"], stroke=34))
+    c.drawPath(smooth_path([(-90, 40), (-120, 150), (-60, 230), (-40, 320)], closed=False), P(hexc("#f2c26a"), stroke=22))
+    if drip > 0:
+        for i in range(3):
+            ph = (T * 1.4 + i / 3) % 1
+            _drop(c, -40, 330 + 160 * ph, 16, KID["tube"], a=drip * (1 - ph))
+    bean = smooth_path([(20, -230), (150, -170), (190, -20), (150, 160), (20, 230), (-110, 190), (-160, 90), (-70, 20), (-70, -40), (-160, -100), (-120, -200)], tension=.45)
+    shaded(c, bean, KID["body"], light=(.2, -.6), rim=KID["rim"], rim_w=12, outline=KID["line"], ow=9)
+    for i in range(4):   # subtle lobes
+        c.drawPath(smooth_path([(0, -140 + i * 90), (60, -120 + i * 90), (110, -130 + i * 90)], closed=False), P(alpha(KID["line"], .25), stroke=5))
+    for sx in (-1, 1):
+        eye(c, 40 + sx * 50, -60, 36, T, look=look, blink_seed=blink_seed + seed + (sx > 0) * .4, lid=.25 * strain)
+        c.drawLine(40 + sx * 50 - 30, -112 - 12 * strain * (sx < 0) + 6 * strain * (sx > 0), 40 + sx * 50 + 30, -112 + 12 * strain * (sx < 0) - 6 * strain * (sx > 0), P(KID["line"], stroke=9))
+    mw, my = 40, 30
+    if mood >= 0 and strain < .5:
+        sm = skia.Path(); sm.moveTo(40 - mw, my); sm.quadTo(40, my + mw * (.5 + mood), 40 + mw, my); sm.quadTo(40, my + mw * .3, 40 - mw, my); sm.close()
+        c.drawPath(sm, P(hexc("#2a0812"))); c.drawPath(sm, P(KID["line"], stroke=5))
+    else:   # gritted teeth
+        rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(40 - mw, my - 14, 2 * mw, 30), 10, 10)
+        c.drawRRect(rr, P(skia.ColorWHITE)); c.drawLine(40 - mw, my + 1, 40 + mw, my + 1, P(KID["line"], stroke=4))
+        for i in range(1, 4): c.drawLine(40 - mw + i * mw / 2, my - 14, 40 - mw + i * mw / 2, my + 16, P(KID["line"], stroke=3))
+        c.drawRRect(rr, P(KID["line"], stroke=5))
+    if strain > 0:
+        for i in range(2):
+            ph = (T * 1.2 + i * .5) % 1
+            _drop(c, 170 + 30 * ph, -170 + 120 * ph, 20, hexc("#8fe8ff"), a=strain * (1 - ph))
     c.restore()

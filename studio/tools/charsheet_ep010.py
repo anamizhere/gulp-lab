@@ -1,0 +1,26 @@
+"""EP10 character test sheet (cell plump/half/shrunk, glass racers fresh/salt running/tired, kidney calm/strain, props). python tools/charsheet_ep010.py"""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from engine.lib import *
+from engine import chars, props
+s = skia.Surface(2160, 1920); c = s.getCanvas()
+pal = dict(top=hexc("#0c2a3a"), mid=hexc("#8a2a6a"), low=hexc("#ff7a4a"), glow=hexc("#ffc06a"), sea=hexc("#1a4a6a"), sand=hexc("#5a3a4a"), far=hexc("#1a1028"))
+props.beach_race_bg(c, 1.0, pal)
+chars.water_cell(c, 260, 300, .9, 0.7, plump=1.0, mood=1.0)
+chars.water_cell(c, 700, 300, .9, 0.7, plump=.5, mood=-.3, sweat=1)
+chars.water_cell(c, 1100, 300, .9, 0.7, plump=0.0, mood=-1, sweat=1, look=(-.5, .3))
+chars.glass_racer(c, 300, 1100, 1.0, 0.33, kind="fresh", level=.9, run=1, lean=8, mood=.8)
+chars.glass_racer(c, 700, 1100, 1.0, 0.33, kind="salt", level=.8, run=.6, mood=-.5, tired=.6)
+chars.glass_racer(c, 1100, 1100, 1.0, 0.33, kind="salt", level=0.0, run=0, mood=-.8, tired=1)
+chars.kidney(c, 1500, 330, .9, 0.6, strain=0.0, mood=.6)
+chars.kidney(c, 1900, 330, .9, 0.6, strain=1.0, drip=1, look=(-.4, .5))
+props.start_lights(c, 1700, 750, .9, 1.0, lit=2)
+props.salt_meter(c, 1500, 1350, .6, 1.0, .7)
+props.salt_bars(c, 1850, 1300, .6, 1.0, 1.0, .55, max_line=1)
+props.water_scoreboard(c, 400, 1600, .4, 1.0, 1.0, 1.3)
+props.body_xray(c, 900, 1400, .45, 1.0)
+props.trophy(c, 1250, 1900, .8, 1.0, shine=1)
+props.finish_tape(c, 1600, 2100, 1700, 1.0, broke=.4)
+props.versus_split(c, 1.0, .5, x=2160 - 120)
+p = "out/stills/charsheet_ep010.png"; os.makedirs("out/stills", exist_ok=True)
+img = s.makeImageSnapshot(); img.resize(1080, 960).save(p, skia.kPNG); print(p)

@@ -464,3 +464,207 @@ def drip_drops(c, T, x, y, n=6, col=None, a=1.0, seed=3, spread=120):
         ph = (T * (.9 + .4 * r.random()) + r.random()) % 1
         dx = (r.random() - .5) * spread
         c.drawPath(blob(x + dx, y + ph * 160, 9, 13, n=8), P(alpha(col, a * (1 - ph))))
+# ------------------------------------------------------------------ EP10: beach race track, versus split, meters, scoreboard, body X-ray
+def beach_race_bg(c, T, pal, cam_x=0.0, blur=10, horizon=820, lanes=True, lane_cols=None):
+    """Dusk beach: teal sky to magenta sunset, low sun, blurred palms + sea (bg/mid parallax), sand with two race lanes in perspective.
+    pal: dict(top, mid, low, glow, sea, sand, far). lane_cols: (left, right) lane tints."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, horizon), [pal["top"], pal["mid"], pal["low"]], [0, .62, 1]))
+    sx = 760 - cam_x * .04
+    c.drawCircle(sx, horizon - 60, 560, rad((sx, horizon - 60), 560, [alpha(pal["glow"], .6), alpha(pal["glow"], 0)]))
+    c.drawCircle(sx, horizon - 40, 120, P(alpha(pal["glow"], .95), blur=8))
+    with blurred(c, blur):
+        r = rng(101)
+        for i in range(5):   # palm silhouettes
+            x = (r.random() * 1400 - 150 - cam_x * .15); hgt = 420 + 260 * r.random(); lean = (r.random() - .5) * 160
+            c.drawPath(smooth_path([(x, horizon + 30), (x + lean * .4, horizon - hgt * .5), (x + lean, horizon - hgt)], closed=False), P(pal["far"], stroke=22))
+            for k in range(6):
+                a = -math.pi * (.05 + k * .18) + .05 * math.sin(T * 1.3 + i + k)
+                ex, ey = x + lean + 190 * math.cos(a), horizon - hgt - 150 * math.sin(a) * .6 + 60
+                c.drawPath(smooth_path([(x + lean, horizon - hgt), ((x + lean + ex) / 2, horizon - hgt - 60), (ex, ey)], closed=False), P(pal["far"], stroke=26))
+        c.drawRect(skia.Rect.MakeLTRB(-50, horizon - 10, W + 50, horizon + 140), lin((0, horizon), (0, horizon + 140), [pal["sea"], shade(pal["sea"], -.4)]))
+        for i in range(6):   # glints on the sea
+            gx = (sx - 200 + i * 80 + 30 * math.sin(T * 1.5 + i)); c.drawLine(gx, horizon + 20 + i * 18, gx + 90, horizon + 20 + i * 18, P(alpha(pal["glow"], .55), stroke=6))
+    c.drawRect(skia.Rect.MakeLTRB(-50, horizon + 130, W + 50, H + 50), lin((0, horizon + 130), (0, H), [pal["sand"], shade(pal["sand"], -.55)]))
+    if lanes:
+        lc = lane_cols or (hexc("#33c8ff"), hexc("#ff7a5a"))
+        vx, vy = W / 2 - cam_x * .3, horizon + 40
+        for j, col in enumerate(lc):
+            p = skia.Path(); x0, x1 = (-420, W / 2) if j == 0 else (W / 2, W + 420)
+            p.moveTo(vx + (x0 - vx) * .08, horizon + 140); p.lineTo(vx + (x1 - vx) * .08, horizon + 140); p.lineTo(x1, H + 20); p.lineTo(x0, H + 20); p.close()
+            c.drawPath(p, P(alpha(col, .28)))
+        for xb in (-420, W / 2, W + 420):   # chalk lines
+            c.drawLine(vx + (xb - vx) * .08, horizon + 140, xb, H + 20, P(alpha(hexc("#fff6e6"), .75), stroke=10))
+        for k in range(7):   # dashes moving toward camera (speed hint)
+            u = ((k / 7) + T * .35) % 1; yy = horizon + 140 + (H - horizon - 140) * u * u
+            c.drawLine(W / 2 - 300 * u * u - 60, yy, W / 2 - 300 * u * u - 20, yy, P(alpha(hexc("#fff6e6"), .25), stroke=4 + 10 * u))
+    r = rng(103)
+    for i in range(18):   # sea-spray / sand sparkles (fg)
+        x = (r.random() * W + 30 * math.sin(T * .7 + i) - cam_x * .6) % W; y = (300 + r.random() * 1400 - T * 22 * (1 + r.random())) % 1700 + 100
+        a = .3 + .3 * math.sin(T * 2.1 + i * 1.7)
+        c.drawCircle(x, y, 6 + 6 * r.random(), P(alpha(pal["glow"], a * .4), blur=6)); c.drawCircle(x, y, 2.5, P(alpha(hexc("#fffbe8"), a)))
+
+def versus_split(c, T, k=1.0, cols=None, tilt=8, x=W / 2):
+    """Diagonal versus divider: tints the two halves, white lightning seam. k 0..1 = how far it has wiped in."""
+    if k <= 0: return
+    lc = cols or (hexc("#1ea8ff"), hexc("#ff5a3a"))
+    dx = math.tan(math.radians(tilt)) * H / 2
+    left = skia.Path(); left.moveTo(-10, -10); left.lineTo(x + dx, -10); left.lineTo(x - dx, H + 10); left.lineTo(-10, H + 10); left.close()
+    right = skia.Path(); right.moveTo(x + dx, -10); right.lineTo(W + 10, -10); right.lineTo(W + 10, H + 10); right.lineTo(x - dx, H + 10); right.close()
+    c.drawPath(left, P(alpha(lc[0], .22 * k))); c.drawPath(right, P(alpha(lc[1], .22 * k)))
+    seam = skia.Path(); seam.moveTo(x + dx, -10)
+    n = 14
+    for i in range(1, n + 1):
+        u = i / n; jx = 18 * math.sin(i * 2.7 + T * 12) * (i < n)
+        seam.lineTo(lerp(x + dx, x - dx, u) + jx, lerp(-10, H + 10, u * k))
+    c.drawPath(seam, P(alpha(hexc("#ffffff"), .5), stroke=26, blur=12)); c.drawPath(seam, P(hexc("#ffffff"), stroke=8))
+
+def start_lights(c, x, y, s, T, lit=0, go=False, a=1.0):
+    """Race start gantry: 3 round lights (red as they count) then all green on GO. lit = 0..3."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-230, -80, 460, 160), 40, 40)
+        c.drawRRect(rr, P(alpha(skia.ColorBLACK, .5), blur=18))
+        c.drawRRect(rr, lin((0, -80), (0, 80), [hexc("#3a3f4a"), hexc("#16181e")])); c.drawRRect(rr, P(hexc("#0c0d10"), stroke=8))
+        for i in range(3):
+            cx = -140 + i * 140; on = go or i < lit
+            col = hexc("#3dff7a") if go else hexc("#ff3b3b")
+            if on: c.drawCircle(cx, 0, 90, P(alpha(col, .55), blur=30))
+            c.drawCircle(cx, 0, 52, P(col if on else hexc("#2a1e22"))); c.drawCircle(cx, 0, 52, P(hexc("#0c0d10"), stroke=7))
+            if on: c.drawCircle(cx - 16, -18, 14, P(alpha(skia.ColorWHITE, .7)))
+        c.restore()
+
+def salt_meter(c, x, y, s, T, k, a=1.0, pct=3.5, col=None):
+    """Vertical 'SALT' tube meter (no glyph text inside): fills to k (0..1 of full scale) with salty water + crystals; tick marks."""
+    if a <= 0: return
+    col = col or hexc("#7fd0c0")
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        tube = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-70, -380, 140, 760), 70, 70)
+        c.drawRRect(tube, P(alpha(skia.ColorBLACK, .45), blur=20)); c.drawRRect(tube, P(alpha(hexc("#e8fbff"), .22)))
+        lvl = lerp(360, -360, clamp(k))
+        c.save(); c.clipRRect(tube, doAntiAlias=True)
+        wp = skia.Path(); wp.moveTo(-80, lvl)
+        for i in range(1, 9): wp.lineTo(-80 + i * 20, lvl + 6 * math.sin(T * 8 + i))
+        wp.lineTo(80, 400); wp.lineTo(-80, 400); wp.close()
+        c.drawPath(wp, lin((0, lvl), (0, 380), [shade(col, .3), shade(col, -.35)]))
+        r = rng(77)
+        for i in range(10):
+            by = lvl + 30 + (380 - lvl) * r.random()
+            if by < 370: from engine.chars import salt_cube; salt_cube(c, -40 + 80 * r.random(), by, 10 + 6 * r.random(), T * 30 + i * 40)
+        c.restore()
+        for i in range(9): c.drawLine(70, -320 + i * 80, 100 - 12 * (i % 2), -320 + i * 80, P(hexc("#f4fbff"), stroke=6))
+        c.drawRRect(tube, P(alpha(skia.ColorWHITE, .55), stroke=14, blur=5)); c.drawRRect(tube, P(hexc("#10202a"), stroke=9))
+        c.drawLine(-40, -300, -40, 260, P(alpha(skia.ColorWHITE, .5), stroke=12))
+        c.restore()
+
+def salt_bars(c, x, y, s, T, k_sea=1.0, k_urine=1.0, a=1.0, max_line=0.0, cols=None):
+    """Two side-by-side saltiness bars (left = urine, right = seawater), heights k * full; drawn icon labels (drop / wave) under them.
+    max_line 0..1 shows a dashed 'kidney max' line at the urine bar's ceiling."""
+    if a <= 0: return
+    cu, cs = cols or (hexc("#ffd23a"), hexc("#5ad0b8"))
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        base = 300; full = 600
+        card = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-300, -360, 600, 760), 40, 40)
+        c.drawRRect(card, P(alpha(skia.ColorBLACK, .45), blur=24)); c.drawRRect(card, P(alpha(hexc("#10162a"), .82))); c.drawRRect(card, P(alpha(hexc("#ffffff"), .7), stroke=6))
+        for j, (bx, kk, col) in enumerate(((-130, k_urine, cu), (130, k_sea, cs))):
+            h = full * clamp(kk) * .82; rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx - 80, base - h, 160, h), 22, 22)
+            if h > 2:
+                c.drawRRect(rr, lin((0, base - h), (0, base), [shade(col, .3), shade(col, -.35)])); c.drawRRect(rr, P(hexc("#0c0d12"), stroke=7))
+                c.drawLine(bx - 50, base - h + 30, bx - 50, base - 20, P(alpha(skia.ColorWHITE, .45), stroke=10))
+        if max_line > 0:
+            yy = base - full * .82 * k_urine
+            for i in range(9):
+                x0 = -280 + i * 64
+                if (i / 9) < max_line: c.drawLine(x0, yy, x0 + 36, yy, P(hexc("#ff2d3b"), stroke=10))
+        from engine.chars import _drop
+        _drop(c, -130, base + 52, 24, cu)
+        wv = skia.Path(); wv.moveTo(80, base + 52)
+        for i in range(1, 7): wv.quadTo(80 + i * 17 - 8, base + 52 + (-18 if i % 2 else 18), 80 + i * 17, base + 52)
+        c.drawPath(wv, P(hexc("#0c0d12"), stroke=18)); c.drawPath(wv, P(cs, stroke=10))
+        c.restore()
+
+def water_scoreboard(c, x, y, s, T, k_in=1.0, k_out=1.0, a=1.0):
+    """IN vs OUT water tally: two glass columns of drops. k_* = fill (OUT goes to 1.35 = more than drank). Labels drawn by the scene."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        card = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-360, -420, 720, 860), 44, 44)
+        c.drawRRect(card, P(alpha(skia.ColorBLACK, .5), blur=26)); c.drawRRect(card, lin((0, -420), (0, 440), [hexc("#15324a"), hexc("#0a1424")])); c.drawRRect(card, P(hexc("#e8f6ff"), stroke=7))
+        base, full = 330, 480
+        for bx, kk, col in ((-160, k_in, hexc("#4fd6ff")), (160, k_out, hexc("#ff7a5a"))):
+            tube = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx - 95, base - full * 1.4, 190, full * 1.4), 30, 30)
+            c.drawRRect(tube, P(alpha(hexc("#e8fbff"), .12)))
+            h = full * max(0, kk)
+            c.save(); c.clipRRect(tube, doAntiAlias=True)
+            wp = skia.Path(); wy = base - h; wp.moveTo(bx - 100, wy)
+            for i in range(1, 11): wp.lineTo(bx - 100 + i * 20, wy + 7 * math.sin(T * 9 + i + bx))
+            wp.lineTo(bx + 100, base + 10); wp.lineTo(bx - 100, base + 10); wp.close()
+            c.drawPath(wp, lin((0, wy), (0, base), [shade(col, .3), shade(col, -.3)]))
+            c.restore()
+            c.drawRRect(tube, P(hexc("#e8f6ff"), stroke=6))
+        yy = base - full    # '1 glass' reference line
+        for i in range(10): c.drawLine(-300 + i * 64, yy, -270 + i * 64, yy, P(alpha(hexc("#ffffff"), .8), stroke=6))
+        c.restore()
+
+def body_xray(c, x, y, s, T, a=1.0, glow=hexc("#7ff0ff"), kidneys=True):
+    """GULP-CAM: side-view head + torso silhouette in X-ray lines (throat, stomach, a kidney, blood vessels). origin = chin; s=1 ≈ 900 px tall.
+    Returns key points (in canvas coords) for the drink's path: mouth, throat, stomach, vessel, kidney."""
+    pts = dict(mouth=(-40, -120), throat=(10, 120), stomach=(60, 560), vessel=(-140, 520), kidney=(-150, 700))
+    if a > 0:
+        with layer_alpha(c, a):
+            c.save(); c.translate(x, y); c.scale(s, s)
+            sil = smooth_path([(-60, -520), (120, -520), (220, -380), (210, -220), (170, -120), (60, -60), (60, 60), (330, 180), (420, 420), (380, 900),
+                               (-320, 900), (-360, 420), (-250, 180), (-100, 60), (-110, -40), (-200, -120), (-230, -320), (-170, -470)], tension=.45)
+            c.drawPath(sil, P(alpha(hexc("#0c3048"), .8))); c.drawPath(sil, P(alpha(glow, .35), stroke=26, blur=14)); c.drawPath(sil, P(glow, stroke=7))
+            for i in range(5):   # ribs
+                yy = 260 + i * 80; c.drawPath(smooth_path([(-290, yy), (40, yy + 50), (360, yy)], closed=False), P(alpha(glow, .22), stroke=16))
+            c.drawLine(-60, 160, -60, 900, P(alpha(glow, .18), stroke=40))   # spine
+            gut = smooth_path([(-40, -120), (0, 0), (20, 200), (30, 420)], closed=False)
+            c.drawPath(gut, P(alpha(glow, .5), stroke=54)); c.drawPath(gut, P(hexc("#0c3048"), stroke=38))
+            st = smooth_path([(20, 430), (180, 440), (220, 560), (120, 660), (0, 620), (-10, 520)], tension=.5)
+            c.drawPath(st, P(alpha(hexc("#ff8fa6"), .35))); c.drawPath(st, P(alpha(glow, .9), stroke=7))
+            vp = smooth_path([(-140, 220), (-150, 450), (-150, 650), (-140, 880)], closed=False)
+            c.drawPath(vp, P(alpha(hexc("#ff4a6a"), .6), stroke=26)); c.drawPath(vp, P(alpha(hexc("#ffd0d8"), .6), stroke=6))
+            if kidneys:
+                kp = smooth_path([(-200, 640), (-110, 630), (-90, 700), (-120, 770), (-200, 760), (-230, 700)], tension=.5)
+                c.drawPath(kp, P(alpha(hexc("#c8465c"), .7))); c.drawPath(kp, P(glow, stroke=6))
+            c.restore()
+    return {k: (x + v[0] * s, y + v[1] * s) for k, v in pts.items()}
+
+def finish_tape(c, x0, x1, y, T, broke=0.0, a=1.0):
+    """Finish-line tape between two posts; broke 0..1 snaps it in the middle and flutters the halves away."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        for px in (x0, x1):
+            c.drawLine(px, y - 20, px, y + 380, P(hexc("#14121c"), stroke=26)); c.drawLine(px, y - 20, px, y + 380, P(hexc("#f4f4f4"), stroke=14))
+        mid = (x0 + x1) / 2; b = ease_out(clamp(broke))
+        for side, xa in ((-1, x0), (1, x1)):
+            tip = (lerp(mid, xa + side * -60, b), y + 40 * b + 30 * b * math.sin(T * 12 + side))
+            pth = smooth_path([(xa, y), (lerp(xa, tip[0], .5), y + 18 * math.sin(T * 6 + side) + 50 * b), tip], closed=False)
+            c.drawPath(pth, P(hexc("#14121c"), stroke=30))
+            dash = skia.Paint(AntiAlias=True, Color=hexc("#ffffff"), Style=skia.Paint.kStroke_Style, StrokeWidth=20)
+            dash.setPathEffect(skia.DashPathEffect.Make([30, 30], T * 0)); c.drawPath(pth, P(hexc("#ff2d3b"), stroke=20)); c.drawPath(pth, dash)
+
+def trophy(c, x, y, s, T, a=1.0, shine=0.0):
+    """Gold cup with handles + star sparkle. origin = base centre; s=1 ≈ 300 px tall."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        gold = hexc("#ffc83a"); ln = hexc("#3a2408")
+        contact_shadow(c, 0, 6, 220, 30, .35)
+        base = skia.Path(); base.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-90, -50, 180, 50), 12, 12))
+        shaded(c, base, shade(gold, -.2), rim=hexc("#fff3c0"), rim_w=5, gloss=False, outline=ln, ow=6)
+        c.drawRect(skia.Rect.MakeXYWH(-22, -110, 44, 62), P(shade(gold, -.1))); c.drawRect(skia.Rect.MakeXYWH(-22, -110, 44, 62), P(ln, stroke=6))
+        for sd in (-1, 1):
+            c.drawPath(smooth_path([(sd * 100, -270), (sd * 170, -250), (sd * 150, -170), (sd * 70, -150)], closed=False), P(ln, stroke=28))
+            c.drawPath(smooth_path([(sd * 100, -270), (sd * 170, -250), (sd * 150, -170), (sd * 70, -150)], closed=False), P(gold, stroke=14))
+        cup = skia.Path(); cup.moveTo(-130, -310); cup.lineTo(130, -310); cup.cubicTo(130, -170, 60, -110, 0, -110); cup.cubicTo(-60, -110, -130, -170, -130, -310); cup.close()
+        shaded(c, cup, gold, rim=hexc("#fff6d0"), rim_w=10, outline=ln, ow=8)
+        if shine > 0:
+            k = (T * 1.5) % 1; sx, sy = -60 + 120 * k, -250
+            for ang in range(4):
+                c.save(); c.translate(sx, sy); c.rotate(ang * 45 + T * 90)
+                c.drawLine(0, -40 * shine, 0, 40 * shine, P(alpha(skia.ColorWHITE, .9), stroke=6)); c.restore()
+        c.restore()
