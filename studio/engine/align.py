@@ -30,5 +30,6 @@ def norm(t):
     t = t.lower().replace("slow -mo", "slowmo").replace("slo-mo", "slowmo").replace("slow-mo", "slowmo").replace("slo -mo", "slowmo").replace("slow mo", "slowmo")
     t = re.sub(r"\bx\s*-?\s*rays?\b", "xray", t).replace("%", " percent")
     t = re.sub(r"\b74\b", "seventy four", t)
+    t = re.sub(r"\b180\b", "a hundred and eighty", t)          # EP11: Whisper writes the spoken number as digits
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]

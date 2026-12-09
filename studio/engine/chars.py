@@ -1101,3 +1101,145 @@ def kidney(c, x, y, s, T, strain=0.0, look=(0, 0), mood=0.3, seed=0, drip=0.0, b
             ph = (T * 1.2 + i * .5) % 1
             _drop(c, 170 + 30 * ph, -170 + 120 * ph, 20, hexc("#8fe8ff"), a=strain * (1 - ph))
     c.restore()
+
+
+# ================================================================ EP11 (water journey): droplet submarine, villus, red blood cell
+EP11 = dict(body=hexc("#3fd6ff"), deep=hexc("#0f86c4"), rim=hexc("#d4fcff"), line=hexc("#08365a"), cheek=hexc("#ff8fb0"),
+            mouth=hexc("#0b2846"), tongue=hexc("#ff7f9e"), brass=hexc("#ffc94a"), flag=hexc("#ff6a4a"), flag2=hexc("#ffe14d"))
+
+def _ep11_drop_path(R, squash=0.0, T=0.0, wob=0.0):
+    sx, sy = 1 + .5 * squash, 1 - squash
+    pts = [(0, -1.55 * R)]
+    for i in range(11):
+        a = math.radians(-38 + i * (256 / 10))
+        k = 1 + wob * .03 * math.sin(T * 7 + i * 1.3)
+        pts.append((R * math.cos(a) * k, R * math.sin(a) * k))
+    return smooth_path([(x * sx, y * sy) for x, y in pts], tension=.62)
+
+def ep11_droplet_sub(c, x, y, s, T, look=(0, 0), mood=0.8, arms_up=0.0, flag=True, tilt=0.0, squash=0.0, blink_seed=0,
+                     spin=None, glow=0.35, wave=0.0, mouth_open=0.4, periscope=1.0, a=1.0):
+    """EP11 hero: a water-droplet submarine with a face (the 'passenger' the guide flies). Origin = body centre, s=1 ≈ 300 px wide.
+    arms_up 0 = arms out, 1 = both up (waterslide whee); flag = tour-guide pennant in the right hand; wave 0..1 waves the left hand;
+    periscope on the tip, propeller under the belly (spin = angle, default from T)."""
+    R = 150.0; C = EP11
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
+    if a < .999: c.saveLayerAlpha(None, int(255 * clamp(a)))
+    if glow > 0: c.drawCircle(0, -R * .1, R * 1.45, P(alpha(hexc("#7ff4ff"), .3 * glow), blur=45))
+    # propeller (behind the belly)
+    sp = T * 26 if spin is None else spin
+    c.drawRect(skia.Rect.MakeXYWH(-10, R * .9, 20, 44), P(shade(C["brass"], -.25)))
+    for k in (0, 1):
+        w = abs(math.cos(sp + k * math.pi / 2)) * 70 + 8
+        c.drawOval(skia.Rect.MakeXYWH(-w, R * .9 + 34, 2 * w, 26), P(alpha(shade(C["brass"], .1 - .25 * k), .95)))
+    c.drawCircle(0, R * .9 + 47, 14, P(C["brass"])); c.drawCircle(-4, R * .9 + 43, 5, P(alpha(skia.ColorWHITE, .7)))
+    # periscope from the tip
+    if periscope > 0:
+        h = 70 * periscope; px0, py0 = R * .08, -1.42 * R
+        c.drawLine(px0, py0, px0, py0 - h, P(C["line"], stroke=30)); c.drawLine(px0, py0, px0, py0 - h, P(shade(C["brass"], -.1), stroke=20))
+        c.drawLine(px0, py0 - h, px0 + 46, py0 - h, P(C["line"], stroke=30)); c.drawLine(px0, py0 - h, px0 + 46, py0 - h, P(C["brass"], stroke=20))
+        c.drawCircle(px0 + 52, py0 - h, 17, P(C["line"])); c.drawCircle(px0 + 52, py0 - h, 12, rad((px0 + 48, py0 - h - 4), 14, [hexc("#ffffff"), hexc("#7fe8ff")]))
+    # arms (behind body edge): shoulder -> hand
+    def arm(sx_, up, wv):
+        shx, shy = sx_ * R * .86, R * .12
+        ang = lerp(math.radians(25), math.radians(-62), up) + wv
+        ang = ang if sx_ > 0 else math.pi - ang
+        el = (shx + math.cos(ang) * 62, shy + math.sin(ang) * 62)
+        hx, hy = el[0] + math.cos(ang - sx_ * .35) * 58, el[1] + math.sin(ang - sx_ * .35) * 58
+        path = smooth_path([(shx, shy), el, (hx, hy)], closed=False)
+        c.drawPath(path, P(C["line"], stroke=30)); c.drawPath(path, P(C["body"], stroke=20))
+        c.drawCircle(hx, hy, 20, P(C["line"])); c.drawCircle(hx, hy, 15, P(shade(C["body"], .15)))
+        return hx, hy
+    wv = .45 * math.sin(T * 14) * wave
+    arm(-1, max(arms_up, wave * .9), wv)
+    hx, hy = arm(1, arms_up, 0.0)
+    if flag:
+        top = (hx + 6, hy - 150)
+        c.drawLine(hx, hy + 10, *top, P(hexc("#2a1a10"), stroke=9))
+        fl = [(top[0], top[1] + 4)]
+        for i in range(1, 6):
+            u = i / 5; fl.append((top[0] + 120 * u, top[1] + 4 + 30 * u + 9 * math.sin(T * 9 - u * 4) * u))
+        fl += [(top[0], top[1] + 62)]
+        pth = smooth_path(fl, tension=.3)
+        c.drawPath(pth, lin((top[0], top[1]), (top[0] + 120, top[1] + 40), [C["flag"], C["flag2"]]))
+        c.drawPath(pth, P(C["line"], stroke=5))
+        c.drawCircle(*top, 8, P(C["brass"]))
+    # body
+    body = _ep11_drop_path(R, squash, T, wob=1.0)
+    contact = skia.Path(body)
+    shaded(c, body, C["body"], light=(-.35, -.55), rim=C["rim"], rim_w=13, gloss=True, outline=C["line"], ow=9)
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    c.drawOval(skia.Rect.MakeXYWH(-R * .2, R * .35, R * 1.3, R * .9), P(alpha(C["deep"], .45), blur=30))   # deep core
+    r = rng(111)
+    for i in range(6):                                                                  # tiny inner bubbles drifting up
+        bx = (r.random() - .5) * R * 1.3; ph = (T * (.3 + .3 * r.random()) + r.random()) % 1
+        by = lerp(R * .8, -R * .9, ph); br = 6 + 9 * r.random()
+        c.drawCircle(bx, by, br, P(alpha(skia.ColorWHITE, .45 * math.sin(math.pi * ph)), stroke=2.5))
+    c.restore()
+    c.drawPath(smooth_path([(-R * .62, -R * .55), (-R * .72, -R * .1), (-R * .62, R * .3)], closed=False), P(alpha(skia.ColorWHITE, .55), stroke=12))
+    # face
+    er = R * .24; ey = -R * .12
+    for sx_ in (-1, 1):
+        eye(c, sx_ * R * .34, ey, er, T, look=look, blink_seed=blink_seed, iris=hexc("#1a4a8a"))
+    for sx_ in (-1, 1):
+        c.drawOval(skia.Rect.MakeXYWH(sx_ * R * .58 - R * .14, R * .12, R * .28, R * .14), P(alpha(C["cheek"], .6), blur=8))
+    my, mw = R * .3, R * .3
+    mo = clamp(mouth_open)
+    sm = skia.Path(); sm.moveTo(-mw, my); sm.quadTo(0, my + mw * (.35 + .55 * mood + .9 * mo), mw, my)
+    sm.quadTo(0, my + mw * (.1 + .2 * mood), -mw, my); sm.close()
+    c.drawPath(sm, P(C["mouth"]))
+    if mo > .25:
+        c.save(); c.clipPath(sm, doAntiAlias=True)
+        c.drawOval(skia.Rect.MakeXYWH(-mw * .45, my + mw * (.25 + .5 * mo), mw * .9, mw * .6), P(C["tongue"])); c.restore()
+    c.drawPath(sm, P(C["line"], stroke=6))
+    if a < .999: c.restore()
+    c.restore()
+
+VIL = dict(body=hexc("#ff6f8c"), deep=hexc("#b8284c"), rim=hexc("#ffd6de"), line=hexc("#4a0a1e"), cap_r=hexc("#ff2a3a"), cap_b=hexc("#6a7cff"))
+
+def _ep11_villus_path(x, y, h, w, sway, T, seed):
+    L, R_ = [], []
+    n = 9
+    for i in range(n + 1):
+        u = i / n
+        cx = x + sway * h * .28 * u * u + 10 * math.sin(T * 1.6 + seed + u * 2) * u
+        cy = y - h * u
+        ww = w * (.5 - .08 * u) * (1 + .06 * math.sin(T * 2 + seed * 3 + u * 5))
+        L.append((cx - ww, cy)); R_.append((cx + ww, cy))
+    tip = (L[-1][0] + R_[-1][0]) / 2, L[-1][1] - w * .42
+    return smooth_path(L + [tip] + R_[::-1], tension=.55), tip
+
+def ep11_villus(c, x, y, h, w, T, sway=0.0, soak=0.0, seed=0, col=None, lit=0.0):
+    """EP11 villus: a soft finger standing on the gut wall (base at x,y; height h; width w). sway bends it;
+    soak 0..1 = aqua water specks drawn in through the tip and down its middle into a capillary; lit = aqua glow."""
+    base = col or VIL["body"]
+    path, tip = _ep11_villus_path(x, y, h, w, sway, T, seed)
+    if lit > 0: c.drawPath(path, P(alpha(hexc("#7ff4ff"), .5 * lit), blur=26))
+    shaded(c, path, base, light=(-.4, -.5), rim=VIL["rim"], rim_w=max(4, w * .09), gloss=True, outline=VIL["line"], ow=max(3, w * .06))
+    c.save(); c.clipPath(path, doAntiAlias=True)
+    for k, col_ in ((-.18, VIL["cap_r"]), (.18, VIL["cap_b"])):           # capillary loop inside
+        pts = []
+        for i in range(8):
+            u = .05 + .85 * i / 7
+            cx = x + sway * h * .28 * u * u + 10 * math.sin(T * 1.6 + seed + u * 2) * u
+            pts.append((cx + k * w * (1 - .3 * u) + 4 * math.sin(i * 1.7 + seed), y - h * u))
+        c.drawPath(smooth_path(pts, closed=False), P(alpha(col_, .55), stroke=max(2, w * .05)))
+    if soak > 0:
+        r = rng(seed + 300)
+        for i in range(7):
+            ph = (T * .9 + i / 7 + r.random() * .1) % 1
+            u = 1.02 - ph
+            cx = x + sway * h * .28 * u * u + 10 * math.sin(T * 1.6 + seed + u * 2) * u
+            c.drawCircle(cx, y - h * u, max(3, w * .07) * (1 - .4 * ph), P(alpha(hexc("#9ff6ff"), soak * math.sin(math.pi * ph))))
+    c.restore()
+
+def ep11_rbc(c, x, y, r, T=0.0, rot=0.0, tilt=0.55, a=1.0, col=None):
+    """EP11 red blood cell: biconcave disc (rx = r, ry = r*tilt), darker dimple, gloss."""
+    col = col or hexc("#e5283c")
+    c.save(); c.translate(x, y); c.rotate(rot)
+    rx, ry = r, r * clamp(tilt, .18, 1)
+    o = skia.Rect.MakeXYWH(-rx, -ry, 2 * rx, 2 * ry)
+    c.drawOval(o, rad((-rx * .3, -ry * .5), rx * 1.4, [alpha(shade(col, .25), a), alpha(col, a), alpha(shade(col, -.45), a)], [0, .5, 1]))
+    c.drawOval(skia.Rect.MakeXYWH(-rx * .55, -ry * .5 + ry * .08, rx * 1.1, ry * 1.0), P(alpha(shade(col, -.3), .7 * a), blur=max(2, r * .12)))
+    c.drawOval(skia.Rect.MakeXYWH(-rx * .7, -ry * .82, rx * .7, ry * .3), P(alpha(skia.ColorWHITE, .35 * a), blur=max(1, r * .06)))
+    c.drawOval(o, P(alpha(hexc("#4a0610"), a), stroke=max(2, r * .07)))
+    c.restore()

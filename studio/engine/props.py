@@ -668,3 +668,178 @@ def trophy(c, x, y, s, T, a=1.0, shine=0.0):
                 c.save(); c.translate(sx, sy); c.rotate(ang * 45 + T * 90)
                 c.drawLine(0, -40 * shine, 0, 40 * shine, P(alpha(skia.ColorWHITE, .9), stroke=6)); c.restore()
         c.restore()
+
+
+# ================================================================ EP11 (water journey) props
+def ep11_tunnel(c, T, pal, speed=1.0, vp=(540, 900), bend=(0.0, 0.0), n=14, a_glow=1.0, phase=None):
+    """EP11 GULP-CAM throat/gut tunnel, looking down the tube. pal: far, wall, near, rib, glow.
+    Ribs rush toward the camera (phase = distance travelled; default T*speed); bend shifts the far end (curving tube)."""
+    c.drawRect(skia.Rect.MakeWH(W, H), rad(vp, 1500, [pal["glow"], pal["far"], pal["wall"], pal["near"]], [0, .1, .45, 1]))
+    ph = (T * speed if phase is None else phase)
+    sp = 1.0
+    for i in range(n, 0, -1):
+        z = i * sp - (ph % sp) + .35
+        f = 1 / z
+        k = clamp(1 - z / (n * sp))                              # 0 far .. 1 near
+        cx = vp[0] + bend[0] * 900 * (1 - f) * .5; cy = vp[1] + bend[1] * 900 * (1 - f) * .5
+        cx = lerp(vp[0] + bend[0] * 400, W / 2, clamp(f * 1.3)); cy = lerp(vp[1] + bend[1] * 400, 960, clamp(f * 1.3))
+        rx, ry = 760 * f, 1050 * f
+        if rx < 12: continue
+        o = skia.Rect.MakeXYWH(cx - rx, cy - ry, 2 * rx, 2 * ry)
+        sw = 70 * f + 3
+        col = mixc(pal["far"], pal["rib"], k ** .7)
+        c.drawOval(o, P(alpha(shade(col, -.45), .85), stroke=sw * 1.25, blur=sw * .25))
+        c.drawOval(o, P(col, stroke=sw))
+        hl = skia.Path(); hl.addArc(o, 200, 140)
+        c.drawPath(hl, P(alpha(mixc(pal["rib"], skia.ColorWHITE, .55), .55 * k + .1), stroke=sw * .28, blur=sw * .12))
+    # wet folds: long streaks from the far end outward (slow drift)
+    for j in range(10):
+        ang = j * 2 * math.pi / 10 + .15 * math.sin(T * .7 + j)
+        r0, r1 = 120, 1500
+        c.drawLine(vp[0] + math.cos(ang) * r0, vp[1] + math.sin(ang) * r0 * 1.35, vp[0] + math.cos(ang) * r1, vp[1] + math.sin(ang) * r1 * 1.35,
+                   P(alpha(mixc(pal["rib"], skia.ColorWHITE, .4), .07), stroke=26, blur=10))
+    c.drawCircle(*vp, 160, P(alpha(pal["glow"], .55 * a_glow), blur=70))
+
+def ep11_stomach_bg(c, T, pal, slosh=0.0, pool_y=1240, blur=10):
+    """EP11 stomach chamber: rounded cavern with wavy rugae folds and a sloshing pool. pal: top, wall, fold, pool, glow."""
+    with blurred(c, blur):
+        c.drawRect(skia.Rect.MakeWH(W, H), rad((540, 700), 1400, [pal["glow"], pal["wall"], pal["top"]], [0, .45, 1]))
+        for i in range(9):
+            y0 = 160 + i * 150; pts = []
+            for k in range(9):
+                x = -80 + k * 155
+                pts.append((x, y0 + 46 * math.sin(k * 1.1 + i * .8 + T * .8) + 30 * math.sin(T * .5 + i)))
+            p = smooth_path(pts, closed=False)
+            c.drawPath(p, P(alpha(shade(pal["fold"], -.4), .6), stroke=44, blur=6))
+            c.drawPath(p, P(alpha(pal["fold"], .8), stroke=28))
+            c.drawPath(p, P(alpha(mixc(pal["fold"], skia.ColorWHITE, .5), .35), stroke=8))
+    pts = [(-60, H + 50)]
+    for k in range(13):
+        x = -60 + k * 100
+        pts.append((x, pool_y + (18 + 40 * slosh) * math.sin(k * .9 + T * 4.5) + 30 * slosh * math.sin(k * .35 - T * 2)))
+    pts.append((W + 60, H + 50))
+    pool = smooth_path(pts, tension=.4)
+    c.drawPath(pool, lin((0, pool_y - 60), (0, H), [alpha(pal["pool"], .92), shade(pal["pool"], -.5)]))
+    c.drawPath(smooth_path(pts[1:-1], closed=False), P(alpha(skia.ColorWHITE, .5), stroke=7))
+
+def ep11_vessel_bg(c, T, pal, flow=1.0, n=26, seed=21, blur=7, phase=None):
+    """EP11 bloodstream: inside a vessel, plasma glow, walls top/bottom of a diagonal tube, red blood cells streaming
+    left -> right in 2 depth layers (far ones blurred). phase = distance (default T*flow)."""
+    from engine import chars
+    c.drawRect(skia.Rect.MakeWH(W, H), rad((540, 960), 1300, [pal["glow"], pal["plasma"], pal["dark"]], [0, .45, 1]))
+    ph = T * flow if phase is None else phase
+    r = rng(seed)
+    with blurred(c, blur):
+        for i in range(n):
+            x = (r.random() * 1600 + ph * 520 * (.6 + .3 * r.random())) % 1600 - 260; y = 260 + r.random() * 1400
+            chars.ep11_rbc(c, x, y, 50 + 30 * r.random(), T, rot=r.random() * 3, tilt=.35 + .6 * abs(math.sin(T * 1.3 + i)), a=.75,
+                           col=mixc(hexc("#c8203a"), pal["dark"], .35))
+    for side, yy in ((-1, 150), (1, H - 150)):
+        pts = [(x, yy + side * (30 * math.sin(x / 210 + T * 2) - 60)) for x in range(-100, W + 200, 120)]
+        edge = smooth_path(pts, closed=False)
+        c.drawPath(edge, P(alpha(pal["wall"], .9), stroke=240))
+        c.drawPath(edge, P(alpha(mixc(pal["wall"], skia.ColorWHITE, .45), .5), stroke=24, blur=6))
+
+KST = dict(body=hexc("#8a2f78"), rim=hexc("#ffb3ea"), line=hexc("#2a0626"), mesh=hexc("#ffe59a"), win=hexc("#1a0b2e"),
+           art=hexc("#e8283a"), vein=hexc("#5a5cff"), ure=hexc("#ffd84a"))
+
+def ep11_kidney_station(c, x, y, s, T, filt=1.0, back=0.0, out=0.0, glow=0.0, seed=4):
+    """EP11 kidney filter station: a big bean (plum) with a glowing mesh window where droplets are sieved.
+    filt = droplets raining through the mesh; back 0..1 = most droplets curve back up into the blue 'return' pipe;
+    out 0..1 = a thin golden trickle down the exit pipe. Origin = centre, s=1 ≈ 760 px wide."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    # pipes behind
+    c.drawPath(smooth_path([(-700, -520), (-480, -420), (-330, -250)], closed=False), P(KST["line"], stroke=120))
+    c.drawPath(smooth_path([(-700, -520), (-480, -420), (-330, -250)], closed=False), P(KST["art"], stroke=96))
+    c.drawPath(smooth_path([(330, -250), (480, -420), (700, -520)], closed=False), P(KST["line"], stroke=120))
+    c.drawPath(smooth_path([(330, -250), (480, -420), (700, -520)], closed=False), P(mixc(KST["vein"], KST["art"], .25), stroke=96))
+    c.drawPath(smooth_path([(0, 300), (10, 460), (-20, 700)], closed=False), P(KST["line"], stroke=56))
+    c.drawPath(smooth_path([(0, 300), (10, 460), (-20, 700)], closed=False), P(shade(KST["ure"], -.35), stroke=38))
+    if glow > 0: c.drawCircle(0, 0, 520, P(alpha(KST["rim"], .3 * glow), blur=60))
+    bean = smooth_path([(-360, -40), (-300, -250), (-80, -320), (120, -300), (330, -200), (380, 20), (300, 250), (90, 330),
+                        (40, 200), (-40, 190), (-120, 320), (-300, 250)], tension=.55)
+    shaded(c, bean, KST["body"], light=(-.35, -.55), rim=KST["rim"], rim_w=16, gloss=True, outline=KST["line"], ow=12)
+    # mesh window
+    win = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-230, -210, 460, 330), 90, 90)
+    c.drawRRect(win, P(KST["win"])); c.save(); c.clipRRect(win, doAntiAlias=True)
+    c.drawRect(skia.Rect.MakeXYWH(-230, -210, 460, 330), rad((0, -40), 300, [alpha(KST["mesh"], .35), alpha(KST["mesh"], 0)]))
+    for gx in range(-220, 240, 44):
+        c.drawLine(gx, -210, gx + 30, 130, P(alpha(KST["mesh"], .55), stroke=5))
+    for gy in range(-190, 140, 44):
+        c.drawLine(-230, gy, 230, gy + 10, P(alpha(KST["mesh"], .55), stroke=5))
+    r = rng(seed)
+    for i in range(16):
+        ph = (T * (.9 + .4 * r.random()) + r.random()) % 1; dx = -190 + 380 * r.random()
+        yy = lerp(-230, 150, ph); xx = dx
+        if back > 0 and i % 12 != 0:                                  # most curve back up to the right (return pipe)
+            q = ease_io(clamp((ph - .45) / .55)) * back
+            xx = lerp(dx, 260, q); yy = lerp(yy, -150, q)
+        rr = 13 if i % 12 else 9
+        col = hexc("#9ff6ff") if i % 12 else KST["ure"]
+        c.drawCircle(xx, yy, rr, P(alpha(col, filt * math.sin(math.pi * ph) * .95)))
+    c.restore()
+    c.drawRRect(win, P(KST["line"], stroke=14)); c.drawRRect(win, P(alpha(KST["rim"], .6), stroke=4))
+    if out > 0:                                                        # golden trickle out the bottom pipe
+        for i in range(4):
+            ph = (T * 1.4 + i / 4) % 1
+            c.drawCircle(lerp(5, -18, ph), lerp(320, 690, ph), 10, P(alpha(KST["ure"], out * (1 - ph * .3))))
+    c.restore()
+
+def ep11_route_map(c, x, y, s, T, k=0.0, a=1.0):
+    """EP11 tour route map (no words): a mini body silhouette with the water route
+    mouth(0) -> stomach(1) -> small intestine(2) -> blood(3) -> kidneys(4); k = progress along the stops; current dot pulses."""
+    if a <= .01: return
+    c.save(); c.translate(x, y); c.scale(s, s); c.saveLayerAlpha(None, int(255 * clamp(a)))
+    pan = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-120, -190, 240, 380), 36, 36)
+    c.drawRRect(pan, P(alpha(hexc("#0a1830"), .82))); c.drawRRect(pan, P(alpha(hexc("#7ff4ff"), .7), stroke=5))
+    sil = skia.Path(); sil.addCircle(0, -125, 38)
+    sil.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-62, -80, 124, 230), 50, 50))
+    c.drawPath(sil, P(alpha(hexc("#ff8fa6"), .28))); c.drawPath(sil, P(alpha(hexc("#ffd0da"), .6), stroke=4))
+    stops = [(0, -112), (-18, -30), (8, 50), (40, 0), (-26, 20)]
+    path = smooth_path([(0, -112), (0, -70), (-18, -30), (-8, 20), (8, 50), (30, 40), (40, 0), (10, 5), (-26, 20)], closed=False)
+    c.drawPath(path, P(alpha(skia.ColorWHITE, .3), stroke=7))
+    me = skia.PathMeasure(path, False); Lp = me.getLength(); frac = clamp(k / 4)
+    dst = skia.Path(); me.getSegment(0, Lp * frac, dst, True)
+    c.drawPath(dst, P(hexc("#7ff4ff"), stroke=9))
+    for i, (sx, sy) in enumerate(stops):
+        on = k >= i - .02
+        c.drawCircle(sx, sy, 12, P(hexc("#ffd84a") if on else alpha(skia.ColorWHITE, .4)))
+        c.drawCircle(sx, sy, 12, P(hexc("#0a1830"), stroke=3))
+    pos = me.getPosTan(Lp * frac)[0] if frac > 0 else skia.Point(0, -112)
+    pr = 16 + 6 * math.sin(T * 9)
+    c.drawCircle(pos.x(), pos.y(), pr + 10, P(alpha(hexc("#7ff4ff"), .45), blur=8)); c.drawCircle(pos.x(), pos.y(), pr * .8, P(hexc("#e9feff")))
+    c.restore(); c.restore()
+
+def ep11_exit_door(c, x, y, s, T, a=1.0, open_=0.0):
+    """EP11 tiny exit door at the end of the golden pipe: a lit sign with a running-droplet pictogram and an arrow (no words)."""
+    if a <= .01: return
+    c.save(); c.translate(x, y); c.scale(s, s); c.saveLayerAlpha(None, int(255 * clamp(a)))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-110, -170, 220, 340), 24, 24), P(hexc("#3a1a08")))
+    door = skia.Rect.MakeXYWH(-90, -150, 180 * (1 - .75 * open_), 300)
+    c.drawRect(skia.Rect.MakeXYWH(-90, -150, 180, 300), P(hexc("#ffe9a0")))
+    c.drawRect(door, lin((0, -150), (0, 150), [hexc("#d98a2a"), hexc("#8a4a14")])); c.drawRect(door, P(hexc("#2a1204"), stroke=6))
+    sg = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-120, -290, 240, 100), 18, 18)
+    c.drawRRect(sg, P(alpha(hexc("#7dff8a"), .45), blur=18)); c.drawRRect(sg, P(hexc("#18c44a"))); c.drawRRect(sg, P(hexc("#0a3a14"), stroke=6))
+    d = skia.Path(); d.moveTo(-60, -275); d.quadTo(-38, -245, -38, -228); d.quadTo(-38, -205, -60, -205); d.quadTo(-82, -205, -82, -228); d.quadTo(-82, -245, -60, -275)
+    c.drawPath(d, P(skia.ColorWHITE))
+    c.drawLine(-10, -240, 70, -240, P(skia.ColorWHITE, stroke=14)); c.drawLine(70, -240, 45, -262, P(skia.ColorWHITE, stroke=14)); c.drawLine(70, -240, 45, -218, P(skia.ColorWHITE, stroke=14))
+    c.restore(); c.restore()
+
+def ep11_sonar_ping(c, x, y, T, t0, col=None, r1=420, dur=.9):
+    """EP11 sonar ping rings expanding from a point (sync with the sonar SFX at each tour stop)."""
+    col = col or hexc("#7ff4ff")
+    for j in range(3):
+        k = seg(T, t0 + j * .12, t0 + j * .12 + dur)
+        if 0 < k < 1:
+            c.drawCircle(x, y, lerp(30, r1, ease_out(k)), P(alpha(col, .8 * (1 - k)), stroke=10 * (1 - k) + 2))
+
+def ep11_curved_arrow(c, pts, t, t0, dur=.4, color=None, sw=16, head=1.0):
+    """EP11 curved telestrator arrow (U-turns): path revealed over time with an arrowhead that follows the tip."""
+    color = color or hexc("#ff2d3b"); k = ease_out(seg(t, t0, t0 + dur))
+    if k <= 0: return
+    path = smooth_path(pts, closed=False); me = skia.PathMeasure(path, False); L = me.getLength()
+    dst = skia.Path(); me.getSegment(0, L * k, dst, True)
+    c.drawPath(dst, P(alpha(skia.ColorBLACK, .35), stroke=sw + 8, blur=3)); c.drawPath(dst, P(color, stroke=sw))
+    pos, tan = me.getPosTan(L * k); ang = math.atan2(tan.y(), tan.x()); Lh = sw * 3 * head
+    for sgn in (-1, 1):
+        c.drawLine(pos.x(), pos.y(), pos.x() - Lh * math.cos(ang + sgn * .5), pos.y() - Lh * math.sin(ang + sgn * .5), P(color, stroke=sw))

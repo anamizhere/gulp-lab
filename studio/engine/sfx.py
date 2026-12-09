@@ -304,3 +304,31 @@ def sparkle(n=6, seed=56):
         y[s:s + L] += (np.sin(2 * np.pi * f * tt[:L]) * np.exp(-tt[:L] * 30) * (.5 + .5 * r.random())).astype(np.float32)
     return norm(reverb(y, .3, .6), .5)
 LIB.update(beep=start_beep, inflate=inflate, deflate=deflate, bell=finish_bell, glug=glug, sparkle=sparkle)
+
+# ================================================================ EP11 (water journey) signature sounds
+def ep11_sonar(f=1480, d=1.2, seed=51):
+    """Submarine sonar ping: pure tone with a fast attack, a long ringing decay and a soft echo (convolution reverb)."""
+    t = t_(d); x = np.sin(2 * np.pi * f * t) * np.exp(-t * 4.5) + .35 * np.sin(2 * np.pi * f * 2.01 * t) * np.exp(-t * 9)
+    x = x * np.minimum(1, t / .004)
+    e = np.zeros_like(x); k = int(.28 * SR); e[k:] = x[:-k] * .35
+    return norm(reverb((x + e).astype(np.float32), wet=.35, d=1.0, decay=3.0, bright=6000), .8)
+
+def ep11_glide(d=1.0, seed=52):
+    """Waterslide glide: band-passed noise sweeping down + wet bubbly gurgle body + a rising whee-whistle tail."""
+    n = noise(d, seed); body = sweep_bp(n, 2600, 500, q=2.5) * env(len(n), a=.08, d=d * .9, curve=2.0)
+    t = t_(d); gurg = np.sin(2 * np.pi * (180 + 60 * np.sin(2 * np.pi * 11 * t)) * t) * .25 * np.exp(-t * 2)
+    wh = chirp(d * .6, 700, 1400) * .12; wh = np.pad(wh, (int(d * .4 * SR), 0))[:len(t)]
+    return norm(reverb((body + gurg + wh[:len(t)]).astype(np.float32), wet=.2), .8)
+
+def ep11_trickle(d=1.4, seed=53):
+    """Kidney sieve trickle: many tiny pitched droplet blips over filtered running-water noise."""
+    r = np.random.default_rng(seed); out = np.zeros(int(d * SR), np.float32)
+    bed = bp(noise(d, seed), 1500, 5000) * .18 * env(int(d * SR), a=.1, d=d, curve=1.5)
+    out += bed
+    for i in range(int(d * 26)):
+        s = int(r.random() * (d - .08) * SR); f0 = 900 + 1800 * r.random()
+        b = chirp(.05, f0, f0 * 1.8) * env(int(.05 * SR), a=.002, d=.05, curve=6) * (.2 + .25 * r.random())
+        out[s:s + len(b)] += b[:len(out) - s]
+    return norm(reverb(out, wet=.25), .75)
+
+LIB.update(sonar=ep11_sonar, glide=ep11_glide, trickle=ep11_trickle)
