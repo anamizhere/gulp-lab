@@ -30,7 +30,7 @@ def listen(path, context="", voice_only=False, transcript=None):
     for m in MODELS:
         for a in range(3):
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY_2"]}, json=body, timeout=300)
+                              headers={"x-goog-api-key": os.environ[os.environ.get("GULP_KEY", "GEMINI_API_KEY_2")]}, json=body, timeout=300)
             if r.status_code == 200:
                 try:
                     txt = r.json()["candidates"][0]["content"]["parts"][-1]["text"]

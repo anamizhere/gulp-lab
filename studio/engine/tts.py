@@ -8,7 +8,8 @@ DEFAULT_VOICE = os.environ.get("GULP_VOICE", "gemini:Laomedeia")  # owner pick p
 STYLE = "warm, playful, natural storyteller"
 
 def _key():
-    return os.environ["GEMINI_API_KEY_2"]
+    """Each episode session uses ONE key (owner decision 9 Dec): set GULP_KEY=GEMINI_API_KEY_3 (etc.) for the session; default _2."""
+    return os.environ[os.environ.get("GULP_KEY", "GEMINI_API_KEY_2")]
 
 def write_wav(path, pcm16, sr=24000):
     with wave.open(path, "wb") as w:

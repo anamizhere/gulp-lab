@@ -325,7 +325,7 @@ def doctor():
         try: __import__(m); print(m, "ok")
         except Exception as e: print(m, "MISSING", e)
     print("sf2", os.path.exists(os.path.join(HERE, "assets", "sf2", "FluidR3_GM.sf2")) or os.path.exists("/usr/share/sounds/sf2/FluidR3_GM.sf2"))
-    for k in ["GEMINI_API_KEY_2", "YT_CLIENT_ID", "YT_REFRESH_TOKEN_Gulp"]: print(k, "set" if os.environ.get(k) else "MISSING")
+    for k in [os.environ.get("GULP_KEY", "GEMINI_API_KEY_2"), "YT_CLIENT_ID", "YT_REFRESH_TOKEN_Gulp"]: print(k, "set" if os.environ.get(k) else "MISSING")
 
 if __name__ == "__main__":
     a = sys.argv[1:]
