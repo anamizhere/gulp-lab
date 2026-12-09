@@ -132,3 +132,9 @@ Playlists are public; the playlist description is 1 sentence plus 3 hashtags.
 - **Description:** line 1 = the keyword question; 2 sentences; sources (2+ real links); **6–8 hashtags** (#shorts + 2 topic + 3–5 niche, from the research lists in `CALENDAR_30_DAYS.md`), never more than 15.
 - **Tags:** 8–12.
 - **Settings:** category 24 · English · altered content No (code-drawn) · not made for kids · pinned question comment.
+
+## 9 Dec 2026: altered-content review (owner request: decide Yes/No per video from its frames)
+Rule used (YouTube Help): disclose realistic AI content viewers could mistake for real footage; not needed for clearly animated/unrealistic content.
+- **Yes:** `73OkpM3HUfo` (photoreal lab mice/experiment), `i1Fr4-XM-Og` (photoreal popcorn kernels in a pot), `GRbyz_GU0RQ` (photoreal egg dissolving in a jar).
+- **No:** `BPCb3Zw9MpM`, `J1Dr8hPKiVE`, `IJK6iFOkOn0` (Pixar-style 3D characters), `jHs-0TClrZg` (cartoon character + stylised cell art), `SckyD6d9Y8U`, `6e2CrzrDnb4` (unchanged, already No), and the code-drawn `nn8fi_5P-1A`, `V8LbLF0wikY`, `FDC0hoxyLz4`, `KfDoAS9CFCI`, `F_Z9u8SOG5I`, `_zF3noLnSqY` (explicitly set false).
+Applied by API; reads don't return the field, so the PUT responses were checked.

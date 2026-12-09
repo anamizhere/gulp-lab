@@ -24,7 +24,7 @@ Read only the section you need.
 | # | Title | Published | Notes |
 |---|---|---|---|
 | ep001–005 | gum, watermelon, black hole, whale, snake egg | 14–25 Nov | old 2D kit (lost); gum 91.6% viewed with captions |
-| (AI) | mint, popcorn, 3 AM brain, vinegar egg, cardiac ×3 | 30 Nov–7 Dec | AI-image style: never again; altered content = Yes (set 8 Dec) |
+| (AI) | mint, popcorn, 3 AM brain, vinegar egg, cardiac ×3 | 30 Nov–7 Dec | AI-image style: never again. Altered content reviewed frame-by-frame 9 Dec: **Yes** = 3 AM brain (photoreal lab mice), popcorn (photoreal kernels), vinegar egg (photoreal jar); **No** = mint, cardiac ×3 (clearly animated/cartoon) |
 | (AI) | spicy/water, pineapple | scheduled 9 Dec 14:15 and 10 Dec 14:30 UTC (owner decision) | owner's original Gemini titles; altered content = No (owner decision); do not modify |
 | EP06 | This Bird's Chin Is a Fishing Net! 🐟 (pelican, slow-mo replay) | scheduled Sat 12 Dec 14:00 UTC, `_zF3noLnSqY` | v2 kit; QA pass; listen 8/10/9/10/9 |
 | EP07→ | see `audit/CALENDAR_30_DAYS.md` | from 15 Dec | v2 |
