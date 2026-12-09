@@ -30,6 +30,9 @@ Read only the section you need.
 | EP07→ | see `audit/CALENDAR_30_DAYS.md` | from 15 Dec | v2 |
 
 ### Owner decisions
+- 9 Dec 2026: **EP06 stays as is** (captions burned in, scheduled 12 Dec); do not re-render.
+- 9 Dec 2026: per-session Gemini keys (`GEMINI_API_KEY_2/_3/_4`) are **owner-instructed**.
+- 9 Dec 2026: the **production manager session** coordinates all episode sessions; the v2 production session archived itself.
 - 8 Dec 2026: voice = **Gemini `Laomedeia` (female)**, owner-approved. Kokoro `af_heart` only as fallback.
 - 8 Dec 2026: **no word-by-word narration on screen** (auto-dubbing ON, 21 languages). Only a few English words to point something out (§5). Applies to every upcoming episode.
 - 8 Dec 2026: owner authorises the production session to **schedule uploads itself** (private + `publishAt` at the calendar slot, then verify) without waiting for input, **only after** every item of §11 passes. Never publish below the bar; slip the date instead. Every episode must be unique (format, characters, structure): no repeated or mass-produced content.
