@@ -1242,4 +1242,146 @@ def ep11_rbc(c, x, y, r, T=0.0, rot=0.0, tilt=0.55, a=1.0, col=None):
     c.drawOval(skia.Rect.MakeXYWH(-rx * .55, -ry * .5 + ry * .08, rx * 1.1, ry * 1.0), P(alpha(shade(col, -.3), .7 * a), blur=max(2, r * .12)))
     c.drawOval(skia.Rect.MakeXYWH(-rx * .7, -ry * .82, rx * .7, ry * .3), P(alpha(skia.ColorWHITE, .35 * a), blur=max(1, r * .06)))
     c.drawOval(o, P(alpha(hexc("#4a0610"), a), stroke=max(2, r * .07)))
+
+# ------------------------------------------------------------------ EP12 giant anteater + worker ant
+EP12_FUR = hexc("#6b5a4a"); EP12_DARK = hexc("#1e1712"); EP12_CREAM = hexc("#efe4cc")
+
+def ep12_snout_tip(x, y, s, facing=1, droop=0.0, head_rot=0.0):
+    """World position of the anteater's snout tip (where the tongue comes out), matching ep12_anteater()."""
+    hx, hy = 250, -262
+    tx, ty = 640 - hx, -170 + 60 * droop - hy
+    a = math.radians(head_rot); rx, ry = tx * math.cos(a) - ty * math.sin(a), tx * math.sin(a) + ty * math.cos(a)
+    return x + facing * s * (hx + rx), y + s * (hy + ry)
+
+def ep12_anteater(c, x, y, s, T, facing=1, walk=0.0, walk_ph=None, droop=0.0, head_rot=0.0, look=(1, 0), squint=0.0,
+                  ouch=0.0, tail_sway=1.0, seed=0, xray=None, stomach_squeeze=0.0):
+    """Giant anteater, side view, facing right (facing=-1 mirrors). Anchor (x,y) = ground under the body. s=1 ~ 1250 px nose-to-tail.
+    walk 0..1 knuckle-walk cycle amplitude; droop 0..1 snout dips to the ground; head_rot degrees; ouch 0..1 = wince (eyes shut, ears back).
+    xray: callable(c) drawn inside the belly (GULP-CAM), stomach_squeeze passed by caller."""
+    c.save(); c.translate(x, y); c.scale(facing * s, s)
+    ph = (T * 2.4 + seed) * 2 * math.pi if walk_ph is None else walk_ph
+    bob = -10 * walk * abs(math.sin(ph))
+    c.translate(0, bob)
+    contact_shadow(c, -40, 2 - bob, 760, 44, .4)
+    fur_l = shade(EP12_FUR, .18); fur_d = shade(EP12_FUR, -.35)
+    # --- tail: huge bushy flag (behind everything)
+    sw_ = 10 * tail_sway * math.sin(T * 1.6 + seed)
+    tail = smooth_path([(-260, -300), (-420, -360 + sw_ * .3), (-600, -430 + sw_), (-700, -360 + sw_), (-660, -230 + sw_ * .6),
+                        (-560, -140), (-420, -120), (-280, -170)], tension=.55)
+    c.drawPath(tail, P(alpha(skia.ColorBLACK, .25), blur=14))
+    shaded(c, tail, shade(EP12_FUR, -.12), light=(-.3, -.8), rim=hexc("#ffcf7a"), rim_w=12, outline=OUT, ow=7)
+    for i in range(16):   # long hair strands
+        u = i / 15; bx, by = lerp(-300, -640, u), lerp(-260, -330, u) + sw_ * u
+        c.drawLine(bx, by + 60, bx - 40, by + 110 + 10 * math.sin(i), P(alpha(fur_d, .7), stroke=5))
+        c.drawLine(bx, by - 40, bx - 50, by - 80 - 12 * math.cos(i), P(alpha(fur_l, .6), stroke=4))
+    # --- far legs (darker)
+    def leg(px, py, ph_, front, far):
+        col = shade(EP12_CREAM if front else EP12_FUR, -.3 if far else 0)
+        lift = max(0, math.sin(ph_)) * 34 * walk; swing = math.cos(ph_) * 40 * walk
+        knee = (px + swing * .4, py + 110 - lift * .5); foot = (px + swing, -8 - lift)
+        c.drawPath(smooth_path([(px - 40, py), knee, (foot[0] - 34, foot[1]), (foot[0] + 34, foot[1]), (px + 44, py + 10)], tension=.4),
+                   P(col)); c.drawPath(smooth_path([(px - 40, py), knee, (foot[0] - 34, foot[1]), (foot[0] + 34, foot[1]), (px + 44, py + 10)], tension=.4), P(OUT, stroke=6))
+        if front:  # black wristband + big curled claws (knuckle-walker)
+            c.drawRect(skia.Rect.MakeXYWH(knee[0] - 30, knee[1] + 8, 62, 26), P(shade(EP12_DARK, .1 if not far else -.1)))
+            for k in range(3):
+                cx_ = foot[0] - 6 + k * 14
+                c.drawPath(smooth_path([(cx_, foot[1] - 6), (cx_ + 16, foot[1] - 4), (cx_ + 10, foot[1] + 12)], closed=False, tension=.5), P(hexc("#d9cfb8"), stroke=7))
+        else:
+            c.drawOval(skia.Rect.MakeXYWH(foot[0] - 38, foot[1] - 14, 80, 30), P(shade(col, -.2)))
+    leg(150, -170, ph + math.pi, True, True); leg(-230, -170, ph, False, True)
+    # --- body
+    body = smooth_path([(-330, -250), (-250, -380), (-40, -420), (160, -390), (260, -320), (250, -190), (140, -120), (-100, -110), (-300, -150)], tension=.55)
+    shaded(c, body, EP12_FUR, light=(-.2, -.8), rim=hexc("#ffcf7a"), rim_w=16, outline=OUT, ow=7)
+    if xray:
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        c.drawPath(body, P(alpha(hexc("#08223a"), .82)))
+        c.translate(-20, -260); xray(c); c.restore()
+        c.drawPath(body, P(alpha(hexc("#7ff0ff"), .9), stroke=6))
+    else:
+        r = rng(121 + seed)   # fur texture
+        for i in range(60):
+            fx, fy = -300 + 540 * r.random(), -390 + 260 * r.random()
+            c.drawLine(fx, fy, fx - 18, fy + 22, P(alpha(fur_d if i % 2 else fur_l, .35), stroke=3))
+        # signature diagonal stripe: black band with white edges, chest -> shoulder
+        band = smooth_path([(250, -230), (120, -300), (-60, -400), (-20, -420), (150, -350), (262, -290)], tension=.4)
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        c.drawPath(band, P(EP12_CREAM, stroke=40)); c.drawPath(band, P(EP12_DARK)); c.drawPath(band, P(EP12_DARK, stroke=14))
+        c.restore()
+    # --- near legs
+    leg(-200, -160, ph + math.pi, False, False); leg(180, -160, ph, True, False)
+    # --- head + long tube snout
+    c.save(); c.translate(250, -262); c.rotate(head_rot)
+    tip_y = -170 + 60 * droop + 262
+    snout = smooth_path([(-40, -70), (90, -58), (260, -20 + tip_y * .25), (390, tip_y - 18), (395, tip_y + 14), (250, tip_y * .5 + 30),
+                         (100, 52), (-20, 70), (-70, 10)], tension=.45)
+    shaded(c, snout, shade(EP12_FUR, .1), light=(-.2, -.9), rim=hexc("#ffcf7a"), rim_w=10, outline=OUT, ow=7)
+    c.drawOval(skia.Rect.MakeXYWH(372, tip_y - 16, 26, 30), P(EP12_DARK))          # tiny mouth/nose tip
+    # ear (folds back on ouch)
+    ear = blob(-20 - 10 * ouch, -70 + 6 * ouch, 26, 20 + 6 * (1 - ouch), n=8, rot=-.5 - ouch)
+    shaded(c, ear, shade(EP12_FUR, -.05), outline=OUT, ow=5)
+    # eye: small but expressive (saccades + blinks), wince on ouch
+    ex, ey = 60, -14
+    if ouch > .5:
+        for d in (-1, 1): c.drawLine(ex - 18, ey + d * 10, ex + 16, ey, P(OUT, stroke=7))
+    else:
+        eye(c, ex, ey, 21, T, look=look, blink_seed=seed + 3, lid=squint, iris=hexc("#3a2414"))
+    c.drawPath(smooth_path([(ex - 26, ey - 30), (ex + 4, ey - 38 - 8 * ouch), (ex + 30, ey - 30)], closed=False), P(OUT, stroke=6))  # brow
+    c.drawCircle(ex + 70, ey + 34, 14, P(alpha(hexc("#ff8a8a"), .35), blur=6))   # blush
+    c.restore()
+    c.restore()
+
+def ep12_tongue(c, pts, T, w=26, ants=0, seed=0, slime=1.0, ant_s=0.5):
+    """Long sticky tongue along pts (snout tip first). Tapered, glossy, saliva beads; `ants` stuck along it."""
+    if len(pts) < 2: return
+    path = smooth_path(pts, closed=False, tension=.5)
+    me = skia.PathMeasure(path, False); L = me.getLength()
+    if L < 2: return
+    n = max(8, int(L / 14))
+    prev = None
+    for i in range(n + 1):        # tapered stroke as overlapping round segments
+        u = i / n; pos, tan = me.getPosTan(L * u)
+        ww = w * (1 - .55 * u)
+        if prev is not None:
+            c.drawLine(prev[0], prev[1], pos.x(), pos.y(), P(hexc("#7a2a4a"), stroke=ww + 8))
+        prev = (pos.x(), pos.y())
+    prev = None
+    for i in range(n + 1):
+        u = i / n; pos, tan = me.getPosTan(L * u); ww = w * (1 - .55 * u)
+        if prev is not None:
+            c.drawLine(prev[0], prev[1], pos.x(), pos.y(), P(hexc("#e06a8e"), stroke=ww))
+            c.drawLine(prev[0], prev[1] - ww * .22, pos.x(), pos.y() - ww * .22, P(alpha(hexc("#ffc2d4"), .7), stroke=ww * .25))
+        prev = (pos.x(), pos.y())
+    r = rng(300 + seed)
+    for i in range(int(L / 60) * int(slime > 0)):   # saliva beads (gloss)
+        pos, tan = me.getPosTan(L * r.random()); dd = (r.random() - .5) * w * .7
+        c.drawCircle(pos.x(), pos.y() + dd, 4 + 4 * r.random(), P(alpha(hexc("#ffffff"), .55 * slime)))
+    for i in range(ants):
+        u = .25 + .73 * ((i * .618 + r.random() * .2) % 1); pos, tan = me.getPosTan(L * u)
+        side = 1 if i % 2 else -1
+        ep12_ant(c, pos.x(), pos.y() + side * w * .35, ant_s * (1 - .3 * u), T, rot=math.degrees(math.atan2(tan.y(), tan.x())) + side * 70 + 20 * math.sin(i),
+                 stuck=1.0, seed=i + seed)
+    return me.getPosTan(L)[0]
+
+def ep12_ant(c, x, y, s, T, rot=0.0, walk=0.0, angry=0.0, bite=0.0, stuck=0.0, look=(1, 0), seed=0, col=None):
+    """Worker ant, side view facing right, s=1 ~ 150 px long. walk 0..1 legs; angry 0..1 (brows + open jaws); bite 0..1 jaw snap; stuck = flailing."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    col = col or hexc("#c8361e"); line = hexc("#1a0d0a")
+    ph = T * 14 + seed * 1.7
+    for i in range(3):   # legs
+        hx = -6 + i * 18; a = math.sin(ph + i * 2.1) * (10 * walk + 18 * stuck)
+        c.drawPath(smooth_path([(hx, 4), (hx + 8 + a * .4, 26), (hx - 6 + a, 46)], closed=False, tension=.3), P(line, stroke=6))
+    c.drawPath(blob(-44, 0, 34, 26, n=10), P(line))                       # outline layers
+    gaster = blob(-44, 0, 30, 22, n=10); shaded(c, gaster, col, light=(-.3, -.7), rim=hexc("#ffb36a"), rim_w=5)
+    shaded(c, blob(0, -2, 18, 14, n=8), col, outline=line, ow=4)          # thorax
+    shaded(c, blob(34, -8, 24, 22, n=10), shade(col, .08), rim=hexc("#ffb36a"), rim_w=5, outline=line, ow=5)
+    for d in (0, 1):   # antennae
+        aw = 6 * math.sin(ph * .7 + d)
+        c.drawPath(smooth_path([(40, -26), (52 + d * 8, -52 + aw), (70 + d * 10, -46 + aw)], closed=False), P(line, stroke=4))
+    # jaws
+    jo = .3 + .7 * angry * (1 - bite) + .2 * math.sin(ph) * stuck
+    for d in (-1, 1):
+        c.drawPath(smooth_path([(52, -4 + d * 2), (66, -4 + d * 10 * jo), (72, -4 + d * 4 * jo)], closed=False), P(line, stroke=6))
+    eye(c, 40, -14, 8, T, look=look, blink_seed=seed, iris=hexc("#2a1a10"))
+    if angry > .2:
+        c.drawLine(30, -28 + 4 * angry, 50, -22 - 2 * angry, P(line, stroke=5))
     c.restore()

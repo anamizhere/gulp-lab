@@ -843,3 +843,242 @@ def ep11_curved_arrow(c, pts, t, t0, dur=.4, color=None, sw=16, head=1.0):
     pos, tan = me.getPosTan(L * k); ang = math.atan2(tan.y(), tan.x()); Lh = sw * 3 * head
     for sgn in (-1, 1):
         c.drawLine(pos.x(), pos.y(), pos.x() - Lh * math.cos(ang + sgn * .5), pos.y() - Lh * math.sin(ang + sgn * .5), P(color, stroke=sw))
+
+# ------------------------------------------------------------------ EP12 props (savanna night game show)
+def ep12_savanna_bg(c, T, pal, cam_x=0.0, blur=10, horizon=1150, spots=1.0, mounds=True):
+    """Savanna night stage: indigo sky + stars + moon, acacia silhouettes, distant termite mounds (blurred bg/mid), ochre grass ground,
+    sweeping magenta/gold stage spotlights (spots 0..1)."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .55, 1]))
+    r = rng(1201)
+    for i in range(70):   # stars (twinkle)
+        sx_, sy_ = (r.random() * 1400 - cam_x * .03) % W, r.random() * (horizon - 300)
+        c.drawCircle(sx_, sy_, 1.5 + 2 * r.random(), P(alpha(skia.ColorWHITE, .25 + .5 * abs(math.sin(T * (1 + r.random()) + i)))))
+    mx, my = pal.get("moon", (800, 470))
+    c.drawCircle(mx - cam_x * .04, my, 300, rad((mx - cam_x * .04, my), 300, [alpha(pal["glow"], .35), alpha(pal["glow"], 0)]))
+    c.drawCircle(mx - cam_x * .04, my, 70, P(alpha(hexc("#fff4d6"), .95), blur=3))
+    with blurred(c, blur):
+        r = rng(1203)
+        for i in range(5):   # acacias (flat-topped)
+            x = r.random() * 1500 - 250 - cam_x * .12; hh = 260 + 160 * r.random(); yb = horizon + 10
+            c.drawPath(smooth_path([(x, yb), (x + 10, yb - hh * .6), (x - 30, yb - hh)], closed=False), P(pal["far"], stroke=16))
+            c.drawPath(smooth_path([(x + 10, yb - hh * .6), (x + 60, yb - hh)], closed=False), P(pal["far"], stroke=12))
+            c.drawOval(skia.Rect.MakeXYWH(x - 190, yb - hh - 60, 380, 90), P(pal["far"]))
+        if mounds:
+            for i in range(4):   # distant mounds
+                x = 80 + i * 300 + 60 * r.random() - cam_x * .25; hh = 160 + 160 * r.random()
+                c.drawPath(smooth_path([(x - 90, horizon + 30), (x - 40, horizon - hh * .6), (x, horizon - hh), (x + 30, horizon - hh * .7), (x + 90, horizon + 30)]),
+                           P(shade(pal["mound"], -.45)))
+        c.drawRect(skia.Rect.MakeLTRB(-50, horizon, W + 50, H + 50), lin((0, horizon), (0, H), [pal["ground"], shade(pal["ground"], -.6)]))
+        for i in range(60):   # grass tufts
+            x = (r.random() * 1700 - 300 - cam_x * .4); yy = horizon + 20 + 700 * r.random(); hgt = 40 + 120 * r.random(); sway = 10 * math.sin(T * 1.3 + i)
+            c.drawPath(smooth_path([(x, yy), (x + sway * .5, yy - hgt * .5), (x + sway, yy - hgt)], closed=False), P(alpha(pal["grass"], .8), stroke=5 + 4 * r.random()))
+    if spots > 0:   # stage spotlights from the top corners
+        for k, (ox, col) in enumerate(((-60, pal["spot1"]), (W + 60, pal["spot2"]))):
+            ang = math.radians(90 + (1 - 2 * k) * (22 + 14 * math.sin(T * .9 + k * 2)))
+            ex_, ey_ = ox + math.cos(ang) * 2300, -80 + math.sin(ang) * 2300
+            beam = skia.Path(); beam.moveTo(ox, -80)
+            nx, ny = -math.sin(ang), math.cos(ang)
+            beam.lineTo(ex_ + nx * 360, ey_ + ny * 360); beam.lineTo(ex_ - nx * 360, ey_ - ny * 360); beam.close()
+            c.drawPath(beam, lin((ox, -80), (ex_, ey_), [alpha(col, .30 * spots), alpha(col, 0)]))
+    r = rng(1205)
+    for i in range(24):   # fireflies / dust (fg particles)
+        x = (r.random() * W + 26 * math.sin(T * .7 + i) - cam_x * .6) % W; y = (300 + r.random() * 1300 - T * 18 * (1 + r.random())) % 1500 + 200
+        a = .3 + .35 * math.sin(T * 2.7 + i * 1.1)
+        c.drawCircle(x, y, 9, P(alpha(pal["glow"], a * .4), blur=7)); c.drawCircle(x, y, 2.8, P(alpha(hexc("#fff3c4"), a)))
+
+def ep12_mound(c, x, y, s, T, col=None, hole=0.0, ants=0, seed=0, angry=0.0, crumbs=0.0):
+    """Termite/ant mound (cathedral spires), anchor = ground centre, s=1 ~ 520 px tall. hole 0..1 = the opening torn in its side
+    (at local (60,-170)); ants: workers milling around the hole; angry: soldiers rush out."""
+    col = col or hexc("#d9762a")
+    c.save(); c.translate(x, y); c.scale(s, s)
+    contact_shadow(c, 0, 4, 460, 50, .45)
+    body = smooth_path([(-230, 0), (-200, -120), (-150, -260), (-110, -330), (-70, -470), (-30, -520), (0, -440), (40, -400), (70, -480), (100, -420),
+                        (130, -280), (180, -170), (230, 0)], tension=.5)
+    shaded(c, body, col, light=(-.4, -.7), rim=hexc("#ffd08a"), rim_w=16, outline=hexc("#2a1208"), ow=8)
+    r = rng(1250 + seed)
+    for i in range(70):   # clay pellets texture
+        px_, py_ = -190 + 380 * r.random(), -480 * r.random()
+        if body.contains(px_, py_): c.drawCircle(px_, py_, 4 + 6 * r.random(), P(alpha(shade(col, -.3 if i % 3 else .25), .45)))
+    for i in range(6):    # vertical ridges
+        xx = -150 + i * 60; c.drawPath(smooth_path([(xx, -10), (xx + 10, -150), (xx * .5, -300 - 30 * (i % 2))], closed=False), P(alpha(shade(col, -.35), .5), stroke=7))
+    if hole > 0:
+        hx, hy = 60, -170
+        c.drawOval(skia.Rect.MakeXYWH(hx - 80 * hole, hy - 60 * hole, 160 * hole, 120 * hole), P(hexc("#2a1208")))
+        c.drawOval(skia.Rect.MakeXYWH(hx - 64 * hole, hy - 46 * hole, 128 * hole, 92 * hole), rad((hx, hy), 70 * hole, [hexc("#120604"), hexc("#3a1a0c")]))
+        for i in range(8):   # broken rim chunks
+            a = i / 8 * 2 * math.pi; c.drawCircle(hx + math.cos(a) * 82 * hole, hy + math.sin(a) * 62 * hole, 14 * hole, P(shade(col, .15)))
+    for i in range(ants):
+        a = (T * (.35 + .1 * (i % 3)) + i / max(ants, 1)) % 1 * 2 * math.pi
+        ax, ay = 60 + math.cos(a) * (120 + 20 * (i % 2)), -170 + math.sin(a) * 90
+        ep12_ant_ref(c, ax, ay, .32, T, rot=math.degrees(a) + 90, walk=1, angry=angry, seed=i)
+    for i in range(int(14 * crumbs)):  # crumbs flying from the hole
+        u = (T * 1.7 + i * .13) % 1; a = -1.2 + 2.4 * ((i * .37) % 1)
+        c.drawCircle(60 + math.cos(a) * 260 * u, -170 + math.sin(a) * 200 * u + 380 * u * u, 8 * (1 - u) + 3, P(shade(col, .1)))
+    c.restore()
+
+def ep12_ant_ref(c, *a, **k):
+    from engine import chars
+    chars.ep12_ant(c, *a, **k)
+
+def ep12_scoreboard(c, x, y, s, T, value, t_change=-9.0, a=1.0, label_ant=True, gold=False):
+    """Game-show split-flap marquee scoreboard (5 digits + comma), gold frame with chasing bulbs. Anchor = centre.
+    Digits that changed flip (upper flap falls) for 0.12 s after t_change."""
+    if a <= 0.01: return
+    c.save(); c.translate(x, y); c.scale(s, s)
+    with layer_alpha(c, a):
+        w, h = 760, 300
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 + 10, -h / 2 + 20, w, h), 40, 40, P(alpha(skia.ColorBLACK, .5), blur=18))
+        frame = skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h)
+        c.drawRoundRect(frame, 40, 40, lin((0, -h / 2), (0, h / 2), [hexc("#ffd86a"), hexc("#c8861e"), hexc("#7a4a10")]))
+        c.drawRoundRect(frame, 40, 40, P(hexc("#2a1606"), stroke=8))
+        inner = skia.Rect.MakeXYWH(-w / 2 + 34, -h / 2 + 34, w - 68, h - 68)
+        c.drawRoundRect(inner, 24, 24, P(hexc("#160c24")))
+        # chasing bulbs around the frame
+        nb = 26; per = 2 * (w + h) - 40
+        for i in range(nb):
+            d = i / nb * per; bx, by = _ep12_perim(d, w - 20, h - 20)
+            on = ((i + int(T * 10)) % 3 == 0) or gold
+            c.drawCircle(bx, by, 10, P(hexc("#fff3b0") if on else hexc("#8a6a2a")))
+            if on: c.drawCircle(bx, by, 20, P(alpha(hexc("#ffe27a"), .5), blur=9))
+        # digits
+        v = int(max(0, min(99999, value)))
+        s5 = f"{v:05d}"; cw, ch_ = 104, 170; gap = 10; x0 = -(5 * cw + 4 * gap + 26) / 2 + (40 if label_ant else 0)
+        k = seg(T, t_change, t_change + .12)
+        prev = f"{max(0, v - 1):05d}"
+        xx = x0
+        for i, dch in enumerate(s5):
+            r_ = skia.Rect.MakeXYWH(xx, -ch_ / 2, cw, ch_)
+            c.drawRoundRect(r_, 12, 12, lin((0, -ch_ / 2), (0, ch_ / 2), [hexc("#3a2c4a"), hexc("#241a30"), hexc("#1a1224")], [0, .5, 1]))
+            lead = i < 5 - len(str(v)) and v < 10000
+            col = alpha(hexc("#ffd83a") if gold else hexc("#ffffff"), .28 if lead else 1)
+            text(c, dch, xx + cw / 2, ch_ * .33, 150, fill=col, stroke=None, shadow=False)
+            c.drawLine(xx + 4, 0, xx + cw - 4, 0, P(hexc("#0a0612"), stroke=5))
+            if k < 1 and prev[i] != dch:   # falling upper flap
+                fh = (1 - 2 * k) * ch_ / 2
+                if fh > 0: c.drawRect(skia.Rect.MakeXYWH(xx, -fh, cw, fh), P(hexc("#3a2c4a")))
+                else: c.drawRect(skia.Rect.MakeXYWH(xx, 0, cw, -fh), P(hexc("#2a2036")))
+            xx += cw + gap
+            if i == 1:   # thousands comma
+                c.drawCircle(xx + 4, ch_ / 2 - 26, 8, P(alpha(hexc("#ffffff"), .9))); c.drawLine(xx + 8, ch_ / 2 - 24, xx, ch_ / 2 - 6, P(alpha(hexc("#ffffff"), .9), stroke=7))
+                xx += 26
+        if label_ant:
+            from engine import chars
+            chars.ep12_ant(c, x0 - 56, 4, .62, T, rot=-90, walk=.3, seed=7)
+    c.restore()
+
+def _ep12_perim(d, w, h):
+    """Point at distance d along a w x h rectangle perimeter (centred)."""
+    d %= 2 * (w + h)
+    if d < w: return -w / 2 + d, -h / 2
+    d -= w
+    if d < h: return w / 2, -h / 2 + d
+    d -= h
+    if d < w: return w / 2 - d, h / 2
+    return -w / 2, h / 2 - (d - w)
+
+def ep12_flick_meter(c, x, y, R, T, value, vmax=150, a=1.0, label="150"):
+    """Game-show 'applause meter' style arc of bulbs + needle showing flicks per minute; value 0..vmax."""
+    if a <= 0.01: return
+    with layer_alpha(c, a):
+        c.drawCircle(x, y, R + 26, P(alpha(skia.ColorBLACK, .45), blur=16))
+        c.drawArc(skia.Rect.MakeXYWH(x - R - 20, y - R - 20, 2 * R + 40, 2 * R + 40), 180, 180, True, lin((x, y - R), (x, y), [hexc("#3a2456"), hexc("#1c1030")]))
+        c.drawArc(skia.Rect.MakeXYWH(x - R - 20, y - R - 20, 2 * R + 40, 2 * R + 40), 180, 180, True, P(hexc("#ffd86a"), stroke=10))
+        n = 15; k = clamp(value / vmax)
+        for i in range(n):
+            u = i / (n - 1); ang = math.pi * (1 + u)
+            bx, by = x + math.cos(ang) * R * .82, y + math.sin(ang) * R * .82
+            on = u <= k + 1e-6
+            colr = mixc(hexc("#5aff7a"), hexc("#ff3b5a"), u)
+            c.drawCircle(bx, by, R * .07, P(colr if on else alpha(colr, .22)))
+            if on: c.drawCircle(bx, by, R * .13, P(alpha(colr, .45), blur=8))
+        ang = math.pi * (1 + k) + .03 * math.sin(T * 40) * (k > .9)
+        c.drawLine(x, y, x + math.cos(ang) * R * .66, y + math.sin(ang) * R * .66, P(hexc("#14121c"), stroke=16))
+        c.drawLine(x, y, x + math.cos(ang) * R * .66, y + math.sin(ang) * R * .66, P(hexc("#ffffff"), stroke=8))
+        c.drawCircle(x, y, 22, P(hexc("#ffd86a"))); c.drawCircle(x, y, 22, P(hexc("#14121c"), stroke=6))
+        text(c, f"{int(round(value))}", x, y + 110, 120, fill=hexc("#ffd83a"), name="Bangers-Regular.ttf")
+        text(c, "/ MIN", x, y + 175, 52, fill=skia.ColorWHITE)
+
+def ep12_clock(c, x, y, R, T, frac, a=1.0, label="1:00", hot=0.0):
+    """Game-show countdown clock: bulb ring draining clockwise as frac goes 0->1, label in the middle. hot: red pulse."""
+    if a <= 0.01: return
+    with layer_alpha(c, a):
+        c.drawCircle(x + 8, y + 14, R + 22, P(alpha(skia.ColorBLACK, .5), blur=14))
+        c.drawCircle(x, y, R + 18, lin((x, y - R), (x, y + R), [hexc("#ffd86a"), hexc("#a8661a")])); c.drawCircle(x, y, R + 18, P(hexc("#2a1606"), stroke=7))
+        c.drawCircle(x, y, R, P(mixc(hexc("#160c24"), hexc("#5a0a1a"), hot * (.5 + .5 * math.sin(T * 18)))))
+        n = 24
+        for i in range(n):
+            u = i / n; ang = math.radians(-90 + 360 * u); on = u >= frac
+            c.drawCircle(x + math.cos(ang) * R * .84, y + math.sin(ang) * R * .84, R * .065, P(hexc("#7affc8") if on else alpha(hexc("#7affc8"), .15)))
+        text(c, label, x, y + R * .2, R * .62, fill=hexc("#ffffff"))
+
+def ep12_tape(c, x0, y0, x1, y1, k, T, a=1.0, cm=60):
+    """Yellow measuring tape unrolled from (x0,y0) toward (x1,y1) by k (0..1); ticks every 5 cm, numbers every 10 cm (no letters)."""
+    if k <= 0 or a <= 0: return
+    L = math.hypot(x1 - x0, y1 - y0) * k; ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
+    full = math.hypot(x1 - x0, y1 - y0)
+    with layer_alpha(c, a):
+        c.save(); c.translate(x0, y0); c.rotate(ang)
+        c.drawRoundRect(skia.Rect.MakeXYWH(-6, -40 + 8, L + 12, 80), 8, 8, P(alpha(skia.ColorBLACK, .35), blur=8))
+        c.drawRect(skia.Rect.MakeXYWH(0, -40, L, 80), lin((0, -40), (0, 40), [hexc("#ffe25a"), hexc("#f2b81e")]))
+        c.drawRect(skia.Rect.MakeXYWH(0, -40, L, 80), P(hexc("#5a3a06"), stroke=5))
+        for cmk in range(0, cm + 1, 5):
+            px = full * cmk / cm
+            if px > L: break
+            c.drawLine(px, -40, px, -40 + (34 if cmk % 10 == 0 else 18), P(hexc("#2a1a06"), stroke=5))
+            if cmk % 10 == 0 and 0 < cmk < cm: text(c, str(cmk), px, 30, 36, fill=hexc("#2a1a06"), stroke=None, shadow=False)
+        # tape case at the far end
+        c.drawRoundRect(skia.Rect.MakeXYWH(L - 10, -70, 120, 140), 30, 30, lin((L, -70), (L, 70), [hexc("#ff5a4a"), hexc("#b81e2a")]))
+        c.drawRoundRect(skia.Rect.MakeXYWH(L - 10, -70, 120, 140), 30, 30, P(hexc("#2a0a0a"), stroke=6))
+        c.drawCircle(L + 50, 0, 26, P(hexc("#e0e0e8"))); c.drawCircle(L + 50, 0, 26, P(hexc("#2a0a0a"), stroke=5))
+        c.restore()
+
+def ep12_stomach(c, x, y, s, T, squeeze=0.0, fill=1.0, seed=0, grit=True):
+    """GULP-CAM: muscular stomach (thick pink wall, folds) churning ants + grit. squeeze 0..1 rhythmic crush; s=1 ~ 560 px wide."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    sq = squeeze * (.5 + .5 * math.sin(T * 9))
+    sx_, sy_ = 1 + .08 * sq, 1 - .14 * sq
+    c.scale(sx_, sy_)
+    outer = smooth_path([(-270, -40), (-200, -190), (-20, -230), (170, -170), (280, -20), (230, 150), (40, 210), (-170, 170), (-280, 60)], tension=.55)
+    inner = smooth_path([(-200, -30), (-150, -130), (-20, -160), (130, -120), (205, -15), (165, 105), (30, 145), (-130, 115), (-205, 40)], tension=.55)
+    c.drawPath(outer, P(alpha(hexc("#ff6aa0"), .25), blur=30))
+    shaded(c, outer, hexc("#d8466e"), light=(-.3, -.7), rim=hexc("#ffb0c8"), rim_w=14, outline=hexc("#3a0a1a"), ow=8)
+    for i in range(10):   # muscle fibre stripes in the wall
+        a = i / 10 * 2 * math.pi + T * .3
+        c.drawLine(math.cos(a) * 200, math.sin(a) * 140, math.cos(a) * 268, math.sin(a) * 196, P(alpha(hexc("#8a1a3a"), .6), stroke=10))
+    c.drawPath(inner, rad((0, 0), 240, [hexc("#5a1028"), hexc("#2a0612")]))
+    c.drawPath(inner, P(hexc("#ff8ab0"), stroke=6))
+    for i in range(5):   # rugae folds
+        yy = -90 + i * 45; c.drawPath(smooth_path([(-170, yy), (-60, yy - 14 + 8 * math.sin(T * 6 + i)), (60, yy + 10), (170, yy - 6)], closed=False), P(alpha(hexc("#ff8ab0"), .35), stroke=6))
+    c.save(); c.clipPath(inner, doAntiAlias=True)
+    r = rng(1270 + seed)
+    for i in range(int(22 * fill)):   # churning ants
+        a = T * (1.5 + r.random()) * (1 if i % 2 else -1) + r.random() * 6.3; rr = 40 + 110 * r.random()
+        from engine import chars
+        chars.ep12_ant(c, math.cos(a) * rr * 1.2, math.sin(a) * rr * .7, .28 + .1 * r.random(), T, rot=math.degrees(a) * 1.5, stuck=.6, seed=i)
+    if grit:
+        for i in range(18):
+            a = -T * 2.2 + r.random() * 6.3; rr = 30 + 130 * r.random()
+            c.drawCircle(math.cos(a) * rr * 1.2, math.sin(a) * rr * .7, 6 + 6 * r.random(), P(hexc("#c8b89a")))
+    c.restore()
+    c.restore()
+
+def ep12_confetti(c, T, t0, n=70, seed=0, a=1.0):
+    """Game-show confetti burst from the top after t0 (falls and flutters)."""
+    if T < t0: return
+    u = T - t0; r = rng(1290 + seed)
+    cols = [hexc("#ffd83a"), hexc("#ff4fa8"), hexc("#4fe3ff"), hexc("#7aff6a"), hexc("#ffffff")]
+    for i in range(n):
+        x = r.random() * W + 60 * math.sin(u * 3 + i); y = -60 - 400 * r.random() + u * (500 + 300 * r.random())
+        if y > H: continue
+        c.save(); c.translate(x, y); c.rotate(u * 400 * (r.random() - .5) + i * 30); c.scale(1, abs(math.sin(u * 8 + i)) + .2)
+        c.drawRect(skia.Rect.MakeXYWH(-10, -6, 20, 12), P(alpha(cols[i % 5], a)))
+        c.restore()
+
+def ep12_check(c, x, y, s, k, col=None):
+    """Drawn tick mark (Lilita has no ✔), k 0..1 draws it on."""
+    if k <= 0: return
+    p = smooth_path([(-60, 0), (-20, 44), (70, -60)], closed=False, tension=.1)
+    me = skia.PathMeasure(p, False); dst = skia.Path(); me.getSegment(0, me.getLength() * k, dst, True)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.drawPath(dst, P(hexc("#14121c"), stroke=40)); c.drawPath(dst, P(col or hexc("#5aff7a"), stroke=24))
+    c.restore()
