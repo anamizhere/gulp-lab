@@ -380,3 +380,40 @@ def ep12_cheer(d=1.6, seed=1204):
         w = chirp(.35, 1800 + 400 * i, 2600 + 300 * i) * env(int(.35 * SR), .02, .2) * .25; s = int((.2 + .4 * i) * SR); out[s:s + len(w)] += w
     return norm(reverb(out, .3, .8), .6)
 LIB.update(ep12_flap=ep12_flap, ep12_flick=ep12_flick, ep12_buzzer=ep12_buzzer, ep12_bite=ep12_bite, ep12_cheer=ep12_cheer)
+# ------------------------------------------------------------------ EP13 sounds (wrong pipe)
+def ep13_switch(seed=61):
+    """signature: brass railway switch - lever ratchet + heavy rail 'ka-CHUNK' + metallic ring tail."""
+    d = .7; t = t_(d); y = np.zeros(int(d * SR), np.float32)
+    for i, (o, g) in enumerate(((0.0, .35), (.05, .45))):            # ratchet clicks
+        c = hp(noise(.025, seed + i), 1800) * env(int(.025 * SR), .0005, .008); s = int(o * SR); y[s:s + len(c)] += c * g
+    s = int(.12 * SR); tt = t[:len(y) - s]
+    ring = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * k) for f, k in ((310, 7), (742, 10), (1187, 14), (2210, 22))) * .25
+    thud = np.resize(lp(noise(len(tt) / SR + .01, seed + 5), 260), len(tt)) * np.exp(-tt * 28) * 1.2
+    y[s:] += (ring + thud).astype(np.float32)
+    return norm(reverb(y, .18, .6), .9)
+def ep13_bell(d=1.4, rate=14, seed=62):
+    """signal-box alarm bell: fast clapper strikes on an inharmonic brass bell."""
+    t = t_(d); y = np.zeros(len(t), np.float32)
+    for k in range(int(d * rate)):
+        s = int(k / rate * SR); tt = t[:len(t) - s]
+        y[s:] += (sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * q) for f, q in ((1480, 9), (2310, 12), (3720, 18))) * .2).astype(np.float32)
+    y *= env(len(y), .002, d * .55, 1.5)
+    return norm(reverb(y, .15, .5), .7)
+def ep13_cough(seed=63):
+    """cartoon cough gust (never a real cough): short breathy 'kuh' burst + rushing upward wind whoosh."""
+    d = .8; y = np.zeros(int(d * SR), np.float32)
+    burst = bp(noise(.12, seed), 300, 2400) * env(int(.12 * SR), .004, .05, 3) * 1.2
+    y[:len(burst)] += burst
+    w = sweep_bp(noise(.7, seed + 1), 400, 3200, q=2.5) * env(int(.7 * SR), .02, .35, 2)
+    s = int(.06 * SR); n_ = min(len(w), len(y) - s); y[s:s + n_] += w[:n_] * .8
+    return norm(reverb(y, .2, .5), .9)
+def ep13_laugh(n=4, seed=64):
+    """playful 'ha-ha' made of pitched vowel-ish bursts (formant-filtered buzz), not a real voice."""
+    d = .18; y = []
+    for i in range(n):
+        t = t_(d); f0 = 240 - 18 * i
+        buzz = np.sign(np.sin(2 * np.pi * f0 * t)) * .5
+        v = (bp(buzz.astype(np.float32), 600, 1400) + .5 * bp(buzz.astype(np.float32), 1800, 2600)) * env(len(t), .01, .08, 2)
+        y += [v, np.zeros(int(.04 * SR), np.float32)]
+    return norm(reverb(np.concatenate(y).astype(np.float32), .2, .4), .5)
+LIB.update(ep13_switch=ep13_switch, ep13_bell=ep13_bell, ep13_cough=ep13_cough, ep13_laugh=ep13_laugh)

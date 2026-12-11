@@ -1216,9 +1216,11 @@ def ep13_head_map(c, x, y, s, T, pal, laugh=0.0, flow=1.0, a=1.0, fork_ring=None
                             (-200, 0), (-190, -60), (-170, -220)])
         shaded(c, head, skin, light=(-.4, -.6), rim=pal["rim"], rim_w=12, outline=line, ow=8)
         # cut-away throat
-        tube = P(pal["lum2"], stroke=58, cap=skia.Paint.kRound_Cap); out = P(pal["lum0"], stroke=74, cap=skia.Paint.kRound_Cap)
-        nose = smooth_path([(-170, 20), (-80, 10), (10, 60), (40, 150)], closed=False)
-        mouth = smooth_path([(-150, 150), (-60, 160), (20, 150), (40, 170)], closed=False)
+        c.drawCircle(95, -10, 46, P(shade(skin, -.12))); c.drawCircle(95, -10, 46, P(line, stroke=6))   # ear
+        c.save(); c.clipPath(head, doAntiAlias=True)
+        tube = P(pal["lum2"], stroke=44, cap=skia.Paint.kRound_Cap); out = P(pal["lum0"], stroke=60, cap=skia.Paint.kRound_Cap)
+        nose = smooth_path([(-180, 30), (-80, 10), (10, 60), (40, 150)], closed=False)
+        mouth = smooth_path([(-120, 150), (-60, 160), (20, 150), (40, 170)], closed=False)
         hall = smooth_path([(40, 150), (44, 250)], closed=False)
         airp = smooth_path([(44, 250), (10, 330), (0, 430)], closed=False)
         foodp = smooth_path([(44, 250), (80, 330), (86, 430)], closed=False)
@@ -1232,6 +1234,7 @@ def ep13_head_map(c, x, y, s, T, pal, laugh=0.0, flow=1.0, a=1.0, fork_ring=None
                 seg_i = min(2, int(u * 3)); uu = u * 3 - seg_i
                 me = skia.PathMeasure(full[seg_i], False); pos, _ = me.getPosTan(me.getLength() * uu)
                 if True: c.drawCircle(pos.x(), pos.y(), 14, P(col)); c.drawCircle(pos.x(), pos.y(), 22, P(alpha(col, .4), blur=8))
+        c.restore()
         # eye + brow + smile
         if laugh > .3:
             c.drawPath(smooth_path([(-120, -95), (-100, -112), (-80, -95)], closed=False), P(line, stroke=9))

@@ -88,25 +88,25 @@ def flap_A(T):
 def crumb_d_A(T):
     """Crumb rolls down the hallway (fast at frame 0), brakes at the fork for the dramatic 'Which way?'."""
     t0 = TM["loop"] - TM["END"]              # negative start of the run-up
-    u = seg(T, t0, 1.6)
-    return lerp(-120, 820, 1 - (1 - u) ** 2.2) + 6 * math.sin(T * 9) * seg(T, 1.6, 2.0)
+    u = seg(T, t0, 1.06)
+    return lerp(-310, 940, 1 - (1 - u) ** 2) + 6 * math.sin(T * 9) * seg(T, 1.6, 2.0)
 
 def shot_A(c, T):
     props.ep13_throat_bg(c, T, PAL_A, blur=12, drift=T * 40)
-    z = 1.32 + .1 * seg(T, TM["which"] - .2, TM["L2"]) if T > 0 else 1.32
+    z = 1.5 + .12 * seg(T, TM["which"] - .2, TM["L2"]) if T > 0 else 1.5
     sh = shake(T, TM["trapdoor"] + .3, .3, 12) if T > 0 else (0, 0)
     k = flap_A(T)
-    with camera(c, z, 520, 760, 0, *sh):
+    with camera(c, z, 500, 790, 0, *sh):
         props.ep13_junction(c, T, PAL_A, flap_k=k, alarm=.25 * (1 - k))
         d = crumb_d_A(T)
         flap(c, T, k, look=(.6, -.4), mood=.6 * (1 - k), jiggle=1)
-        crumb_at(c, "food", d, T, 1.0, look=((-1 if (T * 1.3) % 2 < 1 else 1) * .8 if T > TM["which"] else 0, .7), fear=.7 if T < 1.6 else .3)
+        crumb_at(c, "food", d, T, 1.25, look=((-1 if (T * 1.3) % 2 < 1 else 1) * .8 if T > TM["which"] else 0, .7), fear=.7 if T < 1.6 else .3)
         if T > TM["trapdoor"]: red_ring(c, G["hinge"][0] + 120, G["hinge"][1] - 10, 170, T, TM["trapdoor"], sw=12)
     # foreground signals (parallax)
     ta = TM["tunnels"] if T > 0 else -9
     lamp_air = "stop" if k > .6 else "go"
-    props.ep13_signal(c, 150, 760, .78, T, "AIR", lamp_air, a=1.0, sway=2 * math.sin(T * 2))
-    props.ep13_signal(c, 900, 760, .78, T, "FOOD", "go", a=1.0, sway=-2 * math.sin(T * 2 + 1))
+    props.ep13_signal(c, 105, 640, .7, T, "AIR", lamp_air, a=1.0, sway=2 * math.sin(T * 2))
+    props.ep13_signal(c, 975, 640, .7, T, "FOOD", "go", a=1.0, sway=-2 * math.sin(T * 2 + 1))
     if T > 0 and T < TM["L2"]:
         for i, (x, t) in enumerate(((150, ta), (900, ta + .25))):
             red_ring(c, x, 650, 95, T, t, sw=9) if False else None
@@ -126,8 +126,8 @@ def shot_B(c, T):
         if T > TM["hallway"]:
             red_ring(c, 560 + 44 * 1.45, 1000 + 200 * 1.45, 110, T, TM["hallway"], sw=10)
     if T > TM["air"]:
-        text(c, "AIR", 250, 840, 110, fill=CYAN, scale=pop(T, TM["air"], .25), rot=-4)
-        red_arrow(c, 250, 870, 330, 1000, T, TM["air"] + .05, sw=11, color=CYAN)
+        text(c, "AIR", 150, 760, 110, fill=CYAN, scale=pop(T, TM["air"], .25), rot=-4)
+        red_arrow(c, 170, 800, 225, 950, T, TM["air"] + .05, sw=11, color=CYAN)
     if T > TM["food2"]:
         text(c, "FOOD", 250, 1340, 110, fill=YEL, scale=pop(T, TM["food2"], .25), rot=4)
         red_arrow(c, 300, 1270, 360, 1215, T, TM["food2"] + .05, sw=11, color=YEL)
@@ -178,8 +178,8 @@ def shot_D(c, T):
         crumb_at(c, "food", d, T, 1.0, look=(0, .8), happy=seg(T, TM["safe"], TM["safe"] + .1))
     props.gulpcam_frame(c, T, a=1.0)
     if paused > 0:
-        props.pause_icon(c, 230, 700, 1.0, a=paused)
-        text(c, "AIR", 230, 830, 80, fill=CYAN, a=paused)
+        props.pause_icon(c, 300, 1250, 1.0, a=paused)
+        text(c, "AIR", 300, 1380, 80, fill=CYAN, a=paused)
     if T > TM["safe"]:
         props.ep12_check(c, 760, 760, 1.5, seg(T, TM["safe"], TM["safe"] + .3), col=GREEN)
     fg(c, T, seed=17, a=.35)
@@ -206,10 +206,10 @@ def shot_F(c, T):
     late = smooth(seg(T, TM["late"] - .05, TM["late"] + .35))                  # she swings, but too late
     k = .55 * late
     u = seg(T, t0, TM["tunnel8"] + .2)
-    d = lerp(-40, 1180, ease_in(u) * .6 + u * .4)
+    d = lerp(-40, 1500, ease_in(u) * .6 + u * .4)
     alarm = seg(T, TM["L8"] - .1, TM["L8"] + .3)
     _, cy = on_path("air", d)
-    cam_y = clamp(cy, 780, 1150)
+    cam_y = clamp(cy, 780, 1100)
     with camera(c, 1.15, 520, cam_y, 0, 0, 0):
         props.ep13_junction(c, T, PAL_F, flap_k=k, alarm=alarm)
         flap(c, T, k, laugh=1 - late, mood=late, look=(.3, .8), lantern=1 - .5 * (1 - late))
@@ -229,20 +229,20 @@ def shot_G(c, T):
     tc = TM["cough"]
     props.ep13_throat_bg(c, T, PAL_F, blur=12, drift=-T * 120 * (T > tc))
     v = ease_out(seg(T, tc, tc + .5))
-    d = lerp(1180, 520, v) if T < tc + .5 else 520 + 70 * math.sin(min(1, (T - tc - .5) * 3) * math.pi) * 0
+    d = lerp(1500, 600, v)
     sh = shake(T, tc, .5, 30)
     alarm = 1 - seg(T, tc + .6, t1)
-    with camera(c, 1.1 - .08 * pulse(T, tc, .4), 520, 900, 0, *sh):
+    with camera(c, 1.0 - .06 * pulse(T, tc, .4), 520, 1000, 0, *sh):
         props.ep13_junction(c, T, PAL_F, flap_k=.4 + .3 * seg(T, tc + .5, t1), alarm=alarm)
         props.ep13_gust(c, T, tc - .05, 340, 1700, 300, dur=.7, w=200)
         flap(c, T, .4 + .3 * seg(T, tc + .5, t1), mood=1, look=(.2, .7), wave=1 - seg(T, tc, tc + .4))
         if T < tc + .5: crumb_at(c, "air", d, T, 1.0, fear=1, look=(0, -.9))
         else:
-            hx, hy = on_path("air", 520)
+            hx, hy = on_path("air", 600)
             chars.ep13_crumb(c, hx, hy - 40, 1.0, T, rot=200 + 400 * seg(T, tc + .5, tc + .8), fear=.5, look=(.3, .2))
     props.ep13_bell(c, 820, 380, .9, T, ring=alarm)
     flash(c, T, tc, .18, peak=.6)
-    props.sound_word(c, T, tc, "COUGH!", W / 2, 640, 230, color=hexc("#bff6ff"), rot=-6, t_out=t1 - .2)
+    props.sound_word(c, T, tc, "COUGH!", 360, 1400, 200, color=hexc("#bff6ff"), rot=-6, t_out=t1 - .2)
     c.drawRect(skia.Rect.MakeWH(W, H), P(alpha(RED, .14 * alarm * (.5 + .5 * math.sin(T * 14)))))
     fg(c, T, seed=29, a=.35)
 
@@ -270,11 +270,11 @@ def shot_I(c, T):
     props.ep13_throat_bg(c, T, PAL_G, blur=14, drift=T * 20)
     hx, hy = G["hinge"]
     z = lerp(1.7, 1.55, seg(T, t0, t1))
-    with camera(c, z, hx + 60, hy - 60, 0, 0, 120):
+    with camera(c, z, hx + 60, hy - 60, 0, 0, 230):
         props.ep13_junction(c, T, PAL_G, flap_k=0.0)
         c.drawCircle(hx, hy - 140, 280, P(alpha(hexc("#ffe2a0"), .3), blur=60))
         chars.ep13_epiglottis(c, hx, hy, .92, T, ang=G["flap_up"] + 4 * math.sin(T * 2), look=(-.3, -.2), wave=.6, jiggle=.4)
-    props.ep13_tally(c, W / 2, 560, 1.0, T, TM["hundreds"])
+    props.ep13_tally(c, W / 2, 470, 1.0, T, TM["hundreds"])
     soap_glow(c, .8, hexc("#ffd8a0"))
     fg(c, T, seed=37, a=.25)
 
