@@ -98,7 +98,7 @@ def hook(c, T, t0=-0.3):
     text(c, "HOW?!", W / 2, 470, 220, fill=YEL, name="Bangers-Regular.ttf", scale=s * (1 + .03 * math.sin(T * 6)), a=a, rot=-5)
 
 # ---------------------------------------------------------------- A: cold open (also the loop shot for T<0)
-FA = (500, 860, 1.32, -5)
+FA = (565, 840, 1.4, -5)
 def shot_A(c, T):
     """The impossible moment: tiny fish, giant glowing balloon belly with a long fish coiled inside, swimming.
     T<0: dark abyss, a searchlight sweeps and finds it (mystery reveal)."""
@@ -178,7 +178,7 @@ def shot_D(c, T):
     t0 = TM["L4"]
     props.ep14_abyss_bg(c, T, PAL_C, blur=14)
     s = 2.5; x, y = 180, 980
-    slide = ease_io(seg(T, TM["fold"] - .2, TM["L5"]))
+    slide = ease_io(seg(T, TM["L4"] + .1, TM["L5"]))
     fold = ease_out(seg(T, TM["fold"] - .1, TM["fold"] + .35))
     with camera(c, 1.0 + .04 * smooth(seg(T, t0, TM["L5"])), W / 2, H / 2):
         # prey tail slides into the mouth from the right (drawn behind the head)
@@ -212,7 +212,7 @@ def shot_E(c, T):
         if 0 < u < 1: jaw = .35 + .55 * math.sin(math.pi * u)
     if T > TM["gulp"]: jaw = .35 * (1 - ease_out(seg(T, TM["gulp"], TM["gulp"] + .3)))
     belly = clamp(.15 + .85 * (k - .12) / .88)
-    x, y, s = 330, 640, 1.05
+    x, y, s = 480, 820, 1.4
     xray_bg(c, T, cam_x=k * 900)
     sx, sy = shake(T, TM["gulp"], .4, 26)
     z = lerp(1.0, .92, smooth(seg(T, TM["belly"], TM["gulp"])))

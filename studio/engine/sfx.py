@@ -417,3 +417,41 @@ def ep13_laugh(n=4, seed=64):
         y += [v, np.zeros(int(.04 * SR), np.float32)]
     return norm(reverb(np.concatenate(y).astype(np.float32), .2, .4), .5)
 LIB.update(ep13_switch=ep13_switch, ep13_bell=ep13_bell, ep13_cough=ep13_cough, ep13_laugh=ep13_laugh)
+
+
+# ------------------------------------------------------------------ EP14 deep sea (black swallower)
+def ep14_creak(d=.75, seed=1401):
+    """signature: creaky jaw hinge: stick-slip friction pulses (rate wobbling 30->70 Hz) through a woody resonant body + damp tail."""
+    t = t_(d); rng_ = np.random.default_rng(seed)
+    rate = 34 + 30 * np.sin(np.pi * t / d) ** 2 + 6 * np.sin(2 * np.pi * 3.1 * t)
+    ph = np.cumsum(rate / SR); clicks = (np.diff(np.floor(ph), prepend=0) > 0).astype(np.float32)
+    clicks *= (0.6 + 0.4 * rng_.random(len(t))).astype(np.float32)
+    body = bp(clicks, 380, 1300) * 2.2 + bp(clicks, 1800, 3400) * .8 + lp(clicks, 220) * 1.5
+    y = body * env(len(t), .02, d * .9, 1.2)
+    return norm(reverb(y.astype(np.float32), .22, .7, 3.5, 3500), .8)
+def ep14_stretch(d=.9, seed=1402):
+    """signature: rubbery balloon-belly stretch: rising squeaky rubber (pitch-swept sawish tone with jitter) + low elastic groan."""
+    t = t_(d); rng_ = np.random.default_rng(seed)
+    f = 260 * (2.2 ** (t / d)) * (1 + .03 * np.sin(2 * np.pi * 23 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    squeak = (np.sin(ph) + .4 * np.sin(2 * ph) + .2 * np.sin(3 * ph)) * (0.7 + 0.3 * rng_.random(len(t)))
+    groan = np.sin(2 * np.pi * np.cumsum(70 + 30 * t / d) / SR)
+    y = bp(squeak.astype(np.float32), 300, 2600) * .7 + groan.astype(np.float32) * .5
+    y *= env(len(t), .06, d * .8, 1.5)
+    return norm(reverb(y.astype(np.float32), .18, .5), .75)
+def ep14_burble(n=9, d=1.6, seed=1403):
+    """gas burble: rising underwater bubbles (resonant pitch-up blips) over a low wobbly gurgle."""
+    y = np.zeros(int(d * SR), np.float32); rng_ = np.random.default_rng(seed)
+    for i in range(n):
+        s = int((i / n * .8 + .05 * rng_.random()) * d * SR); dd = .07 + .05 * rng_.random()
+        f0 = 300 + 500 * rng_.random()
+        b = chirp(dd, f0, f0 * 2.4) * env(int(dd * SR), .004, dd * .8, 2)
+        y[s:s + len(b)] += b[:len(y) - s] * (.5 + .5 * rng_.random())
+    g = lp(noise(d, seed + 1), 260) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t_(d))) * 1.6
+    y += (g * env(len(g), .1, d * .7, 1.5)).astype(np.float32)
+    return norm(reverb(y, .3, .8), .7)
+def ep14_beam(d=1.4, seed=1404):
+    """searchlight sweep: airy filtered-noise swell with a faint glassy shimmer (two detuned high sines)."""
+    t = t_(d); n_ = sweep_bp(noise(d, seed), 600, 2600, q=3) * env(len(t), d * .45, d * .5, 1.2)
+    sh = (np.sin(2 * np.pi * 2093 * t) + np.sin(2 * np.pi * 2101 * t)) * .08 * env(len(t), d * .4, d * .5, 1.2)
+    return norm(reverb((n_ + sh).astype(np.float32), .35, 1.0), .6)
+LIB.update(ep14_creak=ep14_creak, ep14_stretch=ep14_stretch, ep14_burble=ep14_burble, ep14_beam=ep14_beam)

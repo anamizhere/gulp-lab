@@ -36,8 +36,8 @@ MUST_SAY = {"L1": ["tiny", "twice", "length"], "L2": ["swallower", "ruler"], "L3
 WHOLE_VO = True
 UNIQUE = dict(format="Mystery object (reverse reveal): a glowing shape in the abyss, revealed piece by piece",
               persona="late-night radio mystery host, hushed and wry, reading tonight's case file",
-              palette="abyss navy-black + bioluminescent cyan/violet glow, red-light sonar accents",
+              palette="abyss navy-black + bioluminescent cyan/violet glow, red marker accents",
               music="F# minor 70 bpm deep pads + low piano + sparse glass harmonics",
-              signature_sfx="sonar ping sweep + creaky jaw-hinge creak + rubbery balloon-belly stretch",
-              structure="cold-open glowing balloon belly -> sonar sweep reveals the fish -> ruler size slam -> jaw creak open -> teeth fold -> jaw-walk GULP-CAM -> balloon belly x10 -> twist: gas floats it up -> 2007 x4 file reveal -> sink back to the dark (loop)",
-              new_chars="black swallower (hinged jaws, folding teeth, stretchy see-through belly), snake mackerel prey, sonar scope, ruler prop, gas bubbles, case-file stamp card")
+              signature_sfx="creaky jaw-hinge creak + rubbery balloon-belly stretch + rising gas-bubble burble + searchlight swell",
+              structure="cold-open glowing balloon belly -> searchlight reveals the fish -> ruler size slam -> jaw creak open -> teeth fold -> jaw-walk GULP-CAM -> balloon belly x10 -> twist: gas floats it up -> 2007 x4 file reveal -> sink back to the dark (loop)",
+              new_chars="black swallower (hinged jaws, folding teeth, stretchy see-through belly), snake mackerel prey, searchlight beam + darkness mask, ruler, depth gauge, gas bubbles, case-file photo card with stamp, plankton bursts")
