@@ -1572,3 +1572,181 @@ def ep15_beak_cutaway(c, cx, cy, s, T, pump=0.0, open_=0.6, ring_t=None):
     c.restore()
     c.restore()
     return dict(gape=(cx - 440 * s, cy, cx + 240 * s, cy + (g + 10) * s), tongue_tip=(cx + (tx + 50) * s, cy + (g - 10) * s), g=g * s)
+
+# ------------------------------------------------------------------ EP16 props (arcade jungle, pixel font, meter, TRUE/FALSE, stamp, calendar)
+EP16_NEON = hexc("#39ff8a"); EP16_GOLD = hexc("#ffd23a"); EP16_RED = hexc("#ff2a3c"); EP16_INK = hexc("#0a0f0c")
+_EP16_FONT = {
+ "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"], "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+ "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"], "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+ "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"], "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+ "G": ["01111", "10000", "10000", "10011", "10001", "10001", "01111"], "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+ "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"], "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+ "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"], "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+ "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"], "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+ "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"], "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+ "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"], "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+ "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"], "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+ "W": ["10001", "10001", "10001", "10101", "10101", "11011", "10001"], "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+ "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"], "x": ["00000", "00000", "10001", "01010", "00100", "01010", "10001"],
+ "0": ["01110", "10011", "10101", "10101", "10101", "11001", "01110"], "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+ "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"], "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+ "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"], "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+ "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"], "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+ "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"], "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+ "%": ["11001", "11010", "00010", "00100", "01000", "01011", "10011"], "+": ["00000", "00100", "00100", "11111", "00100", "00100", "00000"],
+ "!": ["00100", "00100", "00100", "00100", "00100", "00000", "00100"], "?": ["01110", "10001", "00001", "00110", "00100", "00000", "00100"],
+ ":": ["00000", "00100", "00100", "00000", "00100", "00100", "00000"], "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+ "/": ["00001", "00010", "00010", "00100", "01000", "01000", "10000"], " ": ["00000"] * 7,
+}
+
+def ep16_pixel_text(c, s, x, y, px, col=None, T=0.0, scale=1.0, a=1.0, align="c", glow=True, shadow=True, rot=0.0):
+    """Arcade pixel font (5x7 cells drawn as squares; no font file). (x,y) = centre of the text line; px = cell size."""
+    if scale <= .01 or a <= .01: return 0
+    col = col or EP16_NEON; adv = 6 * px; wtot = len(s) * adv - px
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(scale, scale)
+    ox = -wtot / 2 if align == "c" else (-wtot if align == "r" else 0); oy = -3.5 * px
+    def cells(dx, dy, paint, grow=0):
+        for k, ch in enumerate(s):
+            g = _EP16_FONT.get(ch, _EP16_FONT[" "])
+            for r_, row in enumerate(g):
+                for q, b in enumerate(row):
+                    if b == "1":
+                        c.drawRect(skia.Rect.MakeXYWH(ox + k * adv + q * px + dx - grow, oy + r_ * px + dy - grow, px + 2 * grow, px + 2 * grow), paint)
+    if shadow: cells(px * .45, px * .55, P(alpha(skia.ColorBLACK, .7 * a)))
+    cells(0, 0, P(alpha(EP16_INK, a)), grow=px * .28)
+    if glow: cells(0, 0, P(alpha(col, .3 * a), blur=px * 1.4))
+    cells(0, 0, P(alpha(col, a)))
+    cells(0, 0, P(alpha(skia.ColorWHITE, .35 * a)), grow=-px * .3)
+    c.restore(); return wtot * scale
+
+def ep16_arcade_bg(c, T, pal, blur=10, cam_x=0.0, horizon=1180, grid=True, leaves=True):
+    """Jungle-black arcade stage: gradient sky, blurred jungle silhouettes (bg), neon perspective grid floor (mid), pixel stars."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .55, 1]))
+    r = rng(16)
+    for i in range(40):
+        sx = (r.uniform(0, W) - cam_x * .1) % W; sy = r.uniform(160, horizon - 200); tw = .4 + .6 * abs(math.sin(T * 2 + i))
+        c.drawRect(skia.Rect.MakeXYWH(int(sx / 8) * 8, int(sy / 8) * 8, 8, 8), P(alpha(pal["star"], .5 * tw)))
+    if leaves:
+        with blurred(c, blur):
+            for layer, (yy, sc, col) in enumerate(((horizon - 120, 1.0, pal["far"]), (horizon - 20, 1.35, pal["near"]))):
+                for i in range(9):
+                    lx = (i * 260 + layer * 130 - cam_x * (.25 + .2 * layer)) % (W + 400) - 200
+                    sway = 6 * math.sin(T * .8 + i)
+                    for k in range(5):
+                        a_ = math.radians(-150 + k * 30 + sway)
+                        L = 260 * sc * (.7 + .3 * ((i + k) % 3) / 2)
+                        lf = smooth_path([(lx, yy), (lx + math.cos(a_ - .25) * L * .5, yy + math.sin(a_ - .25) * L * .5),
+                                          (lx + math.cos(a_) * L, yy + math.sin(a_) * L), (lx + math.cos(a_ + .25) * L * .5, yy + math.sin(a_ + .25) * L * .5)], tension=.5)
+                        c.drawPath(lf, P(col))
+                    c.drawRect(skia.Rect.MakeXYWH(lx - 14 * sc, yy, 28 * sc, H - yy), P(col))
+    c.drawRect(skia.Rect.MakeLTRB(0, horizon, W, H), lin((0, horizon), (0, H), [pal["floor"], pal["low"]]))
+    if grid:
+        g = pal["grid"]; off = (T * .9) % 1
+        for k in range(14):
+            z = (k + off) / 14; yy = horizon + (H - horizon) * z ** 2.2
+            c.drawLine(0, yy, W, yy, P(alpha(g, .15 + .5 * z), stroke=2 + 3 * z))
+        for k in range(-12, 13):
+            x0 = W / 2 - cam_x * .5 + k * 40; x1 = W / 2 - cam_x * 1.6 + k * 300
+            c.drawLine(x0, horizon, x1, H, P(alpha(g, .35), stroke=3))
+        c.drawLine(0, horizon, W, horizon, P(alpha(g, .9), stroke=4, blur=3))
+
+def ep16_meter(c, x, y, h, k, T, label_on=True, a=1.0, segs=12):
+    """Vertical pixel metabolism meter: k 0..1 fill (green -> gold -> red), with a little flame icon on top."""
+    if a <= .01: return
+    w = 150; sh = h / segs
+    with layer_alpha(c, a):
+        c.drawRoundRect(skia.Rect.MakeXYWH(x - w / 2 - 18, y - h - 18, w + 36, h + 36), 18, 18, P(EP16_INK))
+        c.drawRoundRect(skia.Rect.MakeXYWH(x - w / 2 - 18, y - h - 18, w + 36, h + 36), 18, 18, P(alpha(EP16_NEON, .9), stroke=6))
+        lit = k * segs
+        for i in range(segs):
+            u = i / (segs - 1); col = mixc(EP16_NEON, EP16_GOLD, clamp(u * 2)) if u < .5 else mixc(EP16_GOLD, EP16_RED, clamp(u * 2 - 1))
+            on = clamp(lit - i)
+            rr = skia.Rect.MakeXYWH(x - w / 2, y - (i + 1) * sh + 4, w, sh - 8)
+            c.drawRect(rr, P(alpha(col, .12)))
+            if on > 0:
+                c.drawRect(rr, P(alpha(col, on))); c.drawRect(rr, P(alpha(col, .5 * on), blur=12))
+                c.drawRect(skia.Rect.MakeXYWH(rr.left() + 6, rr.top() + 4, w - 12, 6), P(alpha(skia.ColorWHITE, .4 * on)))
+        # flame icon (pixel style) on top, flickers with k
+        fx, fy = x, y - h - 70; fl = .8 + .2 * math.sin(T * 25)
+        fp = smooth_path([(fx, fy - 60 * fl * (.5 + k)), (fx + 34, fy - 10), (fx + 26, fy + 26), (fx - 26, fy + 26), (fx - 34, fy - 10)], tension=.5)
+        c.drawPath(fp, P(alpha(hexc("#ff7a2a"), .6), blur=14)); c.drawPath(fp, P(hexc("#ff9a2a"))); c.drawPath(fp, P(EP16_INK, stroke=6))
+        c.drawCircle(fx, fy + 8, 13, P(EP16_GOLD))
+
+def ep16_tf_buttons(c, y, T, a=1.0, press=None, t_press=-9.0, glow=1.0, x0=300, x1=700, labels=True):
+    """Two arcade push-buttons: TRUE (green, left) and FALSE (red, right). press='T'/'F' presses one in at t_press."""
+    if a <= .01: return
+    with layer_alpha(c, a):
+        for x, col, lab, key in ((x0, EP16_NEON, "TRUE", "T"), (x1, EP16_RED, "FALSE", "F")):
+            dn = 0.0
+            if press == key and T >= t_press: dn = 1 - .6 * ease_out(seg(T, t_press + .12, t_press + .4))
+            blink = .5 + .5 * math.sin(T * 6 + (0 if key == "T" else math.pi))
+            c.drawOval(skia.Rect.MakeXYWH(x - 130, y - 20, 260, 110), P(alpha(skia.ColorBLACK, .5), blur=10))
+            c.drawOval(skia.Rect.MakeXYWH(x - 125, y - 40, 250, 120), P(hexc("#20262a"))); c.drawOval(skia.Rect.MakeXYWH(x - 125, y - 40, 250, 120), P(EP16_INK, stroke=6))
+            top = y - 60 + 22 * dn
+            c.drawRect(skia.Rect.MakeLTRB(x - 100, top, x + 100, y + 10), P(shade(col, -.4)))
+            c.drawOval(skia.Rect.MakeXYWH(x - 100, y - 30, 200, 80), P(shade(col, -.45)))
+            c.drawOval(skia.Rect.MakeXYWH(x - 100, top - 40, 200, 80), rad((x - 30, top - 20), 120, [shade(col, .35), col, shade(col, -.2)]))
+            c.drawOval(skia.Rect.MakeXYWH(x - 100, top - 40, 200, 80), P(EP16_INK, stroke=6))
+            c.drawOval(skia.Rect.MakeXYWH(x - 60, top - 30, 70, 22), P(alpha(skia.ColorWHITE, .5), blur=4))
+            if glow > 0: c.drawOval(skia.Rect.MakeXYWH(x - 130, top - 60, 260, 120), P(alpha(col, .25 * glow * blink + .4 * (dn > 0)), blur=26))
+            if labels: ep16_pixel_text(c, lab, x, y + 110, 11, col=col, glow=True)
+
+def ep16_stamp(c, x, y, T, t0, word="TRUE!", col=None, size=1.0, rot=-12):
+    """Verdict stamp: slams down from big to 1 with a shake ring, double border, ink texture."""
+    if T < t0: return
+    col = col or EP16_NEON; u = seg(T, t0, t0 + .18)
+    s = size * (lerp(2.6, 1.0, ease_in(u)) if u < 1 else 1 + .06 * math.exp(-(T - t0 - .18) * 12) * math.sin((T - t0 - .18) * 40))
+    a = clamp(u * 2)
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    w, h = 640, 260
+    with layer_alpha(c, a):
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 + 10, -h / 2 + 14, w, h), 30, 30, P(alpha(skia.ColorBLACK, .5), blur=14))
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), 30, 30, P(alpha(EP16_INK, .85)))
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), 30, 30, P(col, stroke=18))
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 + 24, -h / 2 + 24, w - 48, h - 48), 18, 18, P(col, stroke=6))
+        ep16_pixel_text(c, word, 0, 0, 26, col=col, glow=True)
+        r = rng(161)
+        for i in range(40):   # ink speckle gaps
+            c.drawCircle(r.uniform(-w / 2, w / 2), r.uniform(-h / 2, h / 2), r.uniform(2, 7), P(alpha(EP16_INK, .6)))
+    c.restore()
+
+def ep16_calendar(c, x, y, s, T, flip=0.0, n0=1, a=1.0, col=None):
+    """Tear-off month calendar (no month names): big pixel number = months waited; flip 0..1 tears the page off upwards."""
+    if a <= .01: return
+    col = col or EP16_GOLD
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s, s)
+        w, h = 420, 440
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 + 12, -h / 2 + 18, w, h), 26, 26, P(alpha(skia.ColorBLACK, .5), blur=16))
+        def page(n, rot=0.0, dy=0.0, al=1.0):
+            c.save(); c.translate(0, -h / 2 + dy); c.rotate(rot); c.translate(0, h / 2)
+            with layer_alpha(c, al):
+                c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), 26, 26, lin((0, -h / 2), (0, h / 2), [hexc("#f4f0e6"), hexc("#d8d2c4")]))
+                c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, 110), 26, 26, P(EP16_RED))
+                c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2 + 80, w, 30), P(EP16_RED))
+                for k in range(-2, 3): c.drawCircle(k * 70, -h / 2 + 20, 12, P(hexc("#2a2a30")))
+                c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), 26, 26, P(EP16_INK, stroke=10))
+                ep16_pixel_text(c, str(n), 0, 50, 30, col=hexc("#1a1a22"), glow=False, shadow=False)
+            c.restore()
+        page(n0 + 1)
+        if flip < 1: page(n0, rot=-70 * ease_in(flip), dy=-260 * ease_in(flip), al=1 - ease_in(seg(flip, .6, 1)))
+        c.restore()
+
+def ep16_coin(c, x, y, r, T, spin=0.0, a=1.0):
+    """Spinning gold arcade coin (pixel edge)."""
+    if a <= .01: return
+    sx = abs(math.cos(spin)) * .9 + .1
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(sx, 1)
+        c.drawCircle(0, 0, r * 1.3, P(alpha(EP16_GOLD, .3), blur=r * .4))
+        c.drawCircle(0, 0, r, rad((-r * .3, -r * .3), r * 1.4, [hexc("#fff3a0"), EP16_GOLD, hexc("#c08a10")]))
+        c.drawCircle(0, 0, r, P(EP16_INK, stroke=r * .12)); c.drawCircle(0, 0, r * .7, P(alpha(hexc("#a87010"), .8), stroke=r * .08))
+        c.restore()
+
+def ep16_glitch(c, T, k, seed=0):
+    """Power-down glitch bars (k 0..1 intensity)."""
+    if k <= .01: return
+    r = rng(int(T * 24) + seed)
+    for i in range(int(6 + 10 * k)):
+        yy = r.uniform(0, H); hh = r.uniform(6, 40) * k
+        c.drawRect(skia.Rect.MakeXYWH(0, yy, W, hh), P(alpha([EP16_NEON, EP16_RED, skia.ColorWHITE][i % 3], .25 * k)))

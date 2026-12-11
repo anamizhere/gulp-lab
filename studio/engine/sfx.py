@@ -485,3 +485,52 @@ def ep15_pump(d=.22, seed=1503, f=140):
     wet = bp(noise(d, seed), 300, 1400) * env(len(t), .005, d * .4, 3) * (1 + .6 * np.sin(2 * np.pi * 38 * t))
     return norm(lp((tone + wet * .8).astype(np.float32), 2600), .7)
 LIB.update(ep15_shutter=ep15_shutter, ep15_shimmer=ep15_shimmer, ep15_pump=ep15_pump)
+
+# ------------------------------------------------------------------ EP16 (arcade): 8-bit power-up arpeggio, coin chime, heart pump-up, power-down
+def _ep16_square(f, d, duty=.5):
+    t = t_(d); ph = (np.cumsum(np.full(len(t), f) if np.isscalar(f) else f) / SR) % 1
+    return np.where(ph < duty, 1.0, -1.0).astype(np.float32)
+def ep16_powerup(n=8, step=.045, seed=1601, root=440.0):
+    """signature: 8-bit power-up: fast rising square-wave arpeggio (A minor -> major lift) with a pitch-swept tail; band-limited, soft reverb."""
+    semis = [0, 3, 7, 12, 15, 19, 24, 28, 31, 36][:n]; d = n * step + .35
+    y = np.zeros(int(d * SR), np.float32)
+    for i, s in enumerate(semis):
+        f = root * 2 ** (s / 12); L = step + .03; x = _ep16_square(f, L, .25) * env(int(L * SR), .002, L * .6, 2) * (.5 + .5 * i / n)
+        a = int(i * step * SR); y[a:a + len(x)] += x[:len(y) - a]
+    tail = _ep16_square(root * 2 ** (semis[-1] / 12) * (1 + .03 * np.sin(2 * np.pi * 9 * t_(.35))), .35, .5) * env(int(.35 * SR), .005, .18, 2) * .5
+    a = int(n * step * SR); y[a:a + len(tail)] += tail[:len(y) - a]
+    return norm(reverb(lp(y, 7000), .18, .5, 5, 7000), .6)
+def ep16_coin(seed=1602):
+    """coin-insert chime: metallic clink (inharmonic partials) + two-note square 'ba-ding' (B5 -> E6)."""
+    d = .55; y = np.zeros(int(d * SR), np.float32); t = t_(d)
+    for f, g in ((2490, .5), (3920, .35), (5610, .25)): y += (np.sin(2 * np.pi * f * t) * np.exp(-t * 18) * g).astype(np.float32)
+    for k, (f, s) in enumerate(((987.77, .05), (1318.5, .12))):
+        L = .4 if k else .07; x = _ep16_square(f, L, .5) * env(int(L * SR), .002, L * .5, 3) * .35; a = int(s * SR); y[a:a + len(x)] += x[:len(y) - a]
+    return norm(reverb(lp(y, 9000), .2, .5, 5, 8000), .55)
+def ep16_heartpump(n=2, gap=.28, seed=1603, big=1.0):
+    """signature: heart 'pump-up' thump: lub-dub low sine thumps (pitch drop) with a rubbery inflating squeak rising per beat."""
+    d = n * (gap + .25) + .4; y = np.zeros(int(d * SR), np.float32)
+    for i in range(n):
+        for k, (dt, f0, g) in enumerate(((0, 95, 1.0), (.14, 120, .7))):
+            L = .22; tt = t_(L); fr = f0 * (1.8 - .8 * np.minimum(1, tt / .05))
+            x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(len(tt), .002, .09, 3) * g * big
+            a = int((i * (gap + .14) + dt) * SR); y[a:a + len(x)] += x.astype(np.float32)[:len(y) - a]
+        sq = chirp(.16, 300 + 120 * i, 620 + 200 * i, wave="tri") * env(int(.16 * SR), .02, .08, 2) * .18
+        a = int((i * (gap + .14) + .05) * SR); y[a:a + len(sq)] += sq[:len(y) - a]
+    return norm(reverb(lp(y, 3000), .12, .4, 6, 3000), .85)
+def ep16_powerdown(d=.9, seed=1604):
+    """power-down: falling square-wave glide with a slow wobble and a bit-crushed fizz."""
+    t = t_(d); f = 880 * (110 / 880) ** (t / d) * (1 + .04 * np.sin(2 * np.pi * 7 * t))
+    x = _ep16_square(f, d, .5) * env(len(t), .005, d * .6, 1.5) * .5
+    fz = bp(noise(d, seed), 1500, 6000) * env(len(t), .01, d * .3, 3) * .15
+    y = np.round((x + fz) * 8) / 8
+    return norm(reverb(lp(y.astype(np.float32), 5000), .15, .5, 5, 5000), .6)
+def ep16_glitch(d=.35, seed=1605):
+    """digital glitch stutter (8 chopped noise/square grains)."""
+    y = np.zeros(int(d * SR), np.float32); r = np.random.default_rng(seed); g = int(d * SR / 8)
+    for i in range(8):
+        if r.random() < .7:
+            x = (_ep16_square(r.uniform(200, 1600), g / SR, .5) * .4 + bp(noise(g / SR, seed + i), 800, 5000) * .4) * env(g, .001, g / SR * .5, 2)
+            y[i * g:i * g + g] += x[:g]
+    return norm(y, .55)
+LIB.update(ep16_powerup=ep16_powerup, ep16_coin=ep16_coin, ep16_heartpump=ep16_heartpump, ep16_powerdown=ep16_powerdown, ep16_glitch=ep16_glitch)

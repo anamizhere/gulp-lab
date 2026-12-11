@@ -1916,3 +1916,195 @@ def ep15_shrimp2(c, x, y, L, T, rot=0.0, seed=0, glow=0.0, col=None):
         c.drawLine(hx - 6, hy - 6, ex, ey, P(EP15_OUT, stroke=5)); c.drawCircle(ex, ey, 9, P(hexc("#1a1418"))); c.drawCircle(ex - 2, ey - 3, 3, P(skia.ColorWHITE))
     c.drawLine(hx - 10, hy + 6, hx - 40, hy + 26, P(alpha(EP15_OUT, .8), stroke=3))
     c.restore()
+
+# ------------------------------------------------------------------ EP16 python (side body + X-ray), heart hero, rat meal
+EP16_OUT = hexc("#1a1208")
+EP16_SKIN = hexc("#d8a64a")
+EP16_BLOTCH = hexc("#6a3c18")
+EP16_HEART = hexc("#ff2a3c")
+
+def ep16_heart_path(cx, cy, r):
+    """Cartoon heart (rounded lobes) centred at (cx,cy), half-width r."""
+    p = skia.Path(); p.moveTo(cx, cy + r * 1.0)
+    p.cubicTo(cx - r * 1.35, cy + r * .1, cx - r * 1.1, cy - r * 1.05, cx - r * .45, cy - r * .9)
+    p.cubicTo(cx - r * .15, cy - r * .85, cx, cy - r * .6, cx, cy - r * .45)
+    p.cubicTo(cx, cy - r * .6, cx + r * .15, cy - r * .85, cx + r * .45, cy - r * .9)
+    p.cubicTo(cx + r * 1.1, cy - r * 1.05, cx + r * 1.35, cy + r * .1, cx, cy + r * 1.0)
+    p.close(); return p
+
+def ep16_heart(c, x, y, r, T, beat=0.0, glow=0.0, face=True, look=(0, 0), mood=0.5, flex=0.0, seed=0, a=1.0, blink_seed=3):
+    """Heart hero: glossy red heart with rim light, optional face and little flexing arms. beat 0..1 = squeeze pulse."""
+    if a <= 0.01: return
+    sq = 1 + .10 * beat
+    with layer_alpha(c, a):
+        if glow > 0:
+            c.drawCircle(x, y, r * (1.7 + .3 * beat), P(alpha(hexc("#ff3050"), .45 * glow), blur=r * .5))
+            c.drawCircle(x, y, r * 1.25, P(alpha(hexc("#ffd0d8"), .25 * glow), blur=r * .3))
+        if flex > 0:   # little arms flexing (power-up pose)
+            for sgn in (-1, 1):
+                ax, ay = x + sgn * r * 1.0, y - r * .05
+                ex, ey = ax + sgn * r * .45, ay - r * (.1 + .35 * flex)
+                hx, hy = ex - sgn * r * .05, ey - r * .45 * flex
+                c.drawPath(smooth_path([(ax, ay), (ex, ey), (hx, hy)], closed=False), P(EP16_OUT, stroke=r * .2))
+                c.drawPath(smooth_path([(ax, ay), (ex, ey), (hx, hy)], closed=False), P(hexc("#e01c30"), stroke=r * .12))
+                c.drawCircle(ex + sgn * r * .02, ey - r * .12, r * .13 * flex, P(hexc("#ff5466")))   # bicep
+                c.drawCircle(hx, hy, r * .1, P(hexc("#e01c30"))); c.drawCircle(hx, hy, r * .1, P(EP16_OUT, stroke=r * .04))
+        c.save(); c.translate(x, y); c.scale(sq * (1 - .03 * beat), sq * (1 + .02 * beat)); c.translate(-x, -y)
+        h = ep16_heart_path(x, y, r)
+        contact = skia.Path(h); c.drawPath(contact, P(alpha(skia.ColorBLACK, .35), blur=r * .12))
+        shaded(c, h, EP16_HEART, light=(-.45, -.55), rim=hexc("#ffb0bc"), rim_w=r * .07, gloss=False, outline=EP16_OUT, ow=r * .07)
+        # vessels on top (aorta stubs)
+        for dx, hh in ((-.18, .5), (.12, .62)):
+            vx = x + dx * r; c.drawRoundRect(skia.Rect.MakeLTRB(vx - r * .1, y - r * (.6 + hh), vx + r * .1, y - r * .5), r * .1, r * .1, P(hexc("#c41a2e")))
+            c.drawRoundRect(skia.Rect.MakeLTRB(vx - r * .1, y - r * (.6 + hh), vx + r * .1, y - r * .5), r * .1, r * .1, P(EP16_OUT, stroke=r * .05))
+        c.drawPath(ep16_heart_path(x, y, r), P(EP16_OUT, stroke=r * .07))
+        c.drawOval(skia.Rect.MakeXYWH(x - r * .78, y - r * .72, r * .42, r * .22), P(alpha(skia.ColorWHITE, .55), blur=r * .04))
+        if face:
+            er = r * .2
+            eye(c, x - r * .34, y - r * .05, er, T, look=look, blink_seed=blink_seed)
+            eye(c, x + r * .34, y - r * .05, er, T, look=look, blink_seed=blink_seed)
+            c.drawCircle(x - r * .62, y + r * .22, r * .12, P(alpha(hexc("#ff8aa0"), .7), blur=r * .05))
+            c.drawCircle(x + r * .62, y + r * .22, r * .12, P(alpha(hexc("#ff8aa0"), .7), blur=r * .05))
+            m = skia.Path(); mw = r * (.18 + .12 * mood)
+            m.moveTo(x - mw, y + r * .28); m.quadTo(x, y + r * (.28 + .35 * mood), x + mw, y + r * .28)
+            c.drawPath(m, P(EP16_OUT, stroke=r * .07))
+        c.restore()
+
+def ep16_rat(c, x, y, s, T, rot=0.0, look=(1, 0), seed=0, tail=1.0, a=1.0, xray=False):
+    """Plain grey cartoon rat (the meal), side view facing +x. xray=True draws a pale skeleton silhouette."""
+    if a <= 0.01: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+        body = blob(0, 0, 120, 70, n=14, wob=.03, t=T, seed=seed)
+        head = smooth_path([(60, -50), (150, -30), (190, 6), (150, 36), (70, 40)], tension=.5)
+        tl = smooth_path([(-110, 10), (-190, 40 + 10 * math.sin(T * 5 + seed)), (-260, 10 + 20 * math.sin(T * 4 + seed)), (-330, 30)], closed=False)
+        if xray:
+            gl = hexc("#c9f7ff")
+            c.drawPath(body, P(alpha(gl, .18))); c.drawPath(head, P(alpha(gl, .18)))
+            c.drawPath(body, P(alpha(gl, .7), stroke=5)); c.drawPath(head, P(alpha(gl, .7), stroke=5))
+            c.drawPath(smooth_path([(-100, -10), (-30, -30), (60, -25), (150, 0)], closed=False), P(alpha(skia.ColorWHITE, .8), stroke=6))
+            for i in range(6):
+                rx = -70 + i * 22; c.drawLine(rx, -26, rx + 6, 30, P(alpha(skia.ColorWHITE, .5), stroke=4))
+            c.drawCircle(150, 2, 22, P(alpha(skia.ColorWHITE, .5), stroke=4))
+        else:
+            if tail > 0: c.drawPath(tl, P(EP16_OUT, stroke=16)); c.drawPath(tl, P(hexc("#f0a0a8"), stroke=10))
+            for fx in (-60, 50):
+                c.drawOval(skia.Rect.MakeXYWH(fx - 20, 50, 46, 26), P(hexc("#f0a0a8"))); c.drawOval(skia.Rect.MakeXYWH(fx - 20, 50, 46, 26), P(EP16_OUT, stroke=5))
+            shaded(c, body, hexc("#9a96a6"), rim=hexc("#e8e4f4"), rim_w=8, outline=EP16_OUT, ow=7)
+            shaded(c, head, hexc("#a8a4b4"), rim=hexc("#e8e4f4"), rim_w=6, gloss=False, outline=EP16_OUT, ow=7)
+            c.drawOval(skia.Rect.MakeXYWH(70, -98, 62, 70), P(hexc("#a8a4b4"))); c.drawOval(skia.Rect.MakeXYWH(84, -84, 36, 44), P(hexc("#f0a0a8")))
+            c.drawOval(skia.Rect.MakeXYWH(70, -98, 62, 70), P(EP16_OUT, stroke=6))
+            c.drawCircle(190, 6, 12, P(hexc("#ff8a9a"))); c.drawCircle(190, 6, 12, P(EP16_OUT, stroke=4))
+            eye(c, 138, -8, 16, T, look=look, blink_seed=seed + 2)
+            for k in (-1, 1): c.drawLine(176, 14, 230, 14 + 16 * k, P(alpha(EP16_OUT, .7), stroke=3))
+        c.restore()
+
+def _ep16_frames(sp):
+    out = []
+    for i in range(len(sp)):
+        a = sp[max(0, i - 1)]; b = sp[min(len(sp) - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]; m = math.hypot(dx, dy) or 1.0
+        out.append((dx / m, dy / m, -dy / m, dx / m))
+    return out
+
+def ep16_python(c, pts, w, T, bulge_u=0.45, bulge=0.0, xray=0.0, xwin=(0.12, 0.80), heart=1.0, beat=0.0, heart_glow=0.0,
+                gut=1.0, gut_glow=0.0, meal=0.0, look=(1, 0), jaw=0.0, tongue=0.0, squint=0.0, seed=0, a=1.0, face=True, belly_side=1):
+    """Python side body along a spine polyline pts[0]=HEAD .. pts[-1]=TAIL, max half-width w.
+    bulge: meal lump (0..1) centred at bulge_u. xray 0..1 fades an X-ray window (xwin = spine range) showing spine/ribs, heart (u≈.22,
+    scaled by `heart`, pulsing with `beat`), gut tube (thickness `gut`) and the meal skeleton (alpha `meal`). jaw 0..1 opens the mouth."""
+    if a <= 0.01: return
+    sp, tot = _ep14_resample(pts, 72); n = len(sp); fr = _ep16_frames(sp)
+    ws = []
+    for i in range(n):
+        u = i / (n - 1)
+        base = w * (.7 if u < .03 else (.7 + .3 * smooth(seg(u, .03, .2)))) * (1 - .92 * smooth(seg(u, .62, 1.0)) ** 1.2)
+        ws.append(base + w * .95 * bulge * math.exp(-((u - bulge_u) / .075) ** 2))
+    body = _ep14_ribbon(sp, ws)
+    hx, hy = sp[0]; tx_, ty_, nx_, ny_ = fr[0]
+    ang = math.degrees(math.atan2(-ty_, -tx_))  # head points backwards along the spine direction
+    with layer_alpha(c, a):
+        # contact shadow under the lowest stretch
+        lo = max(sp, key=lambda p: p[1]); contact_shadow(c, lo[0], lo[1] + w * 1.1, w * 7, w * .7, a=.3)
+        shaded(c, body, EP16_SKIN, light=(-.3, -.7), rim=hexc("#ffe9a8"), rim_w=w * .12, gloss=False)
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        # belly stripe (pale) on one side
+        bel = [(sp[i][0] - fr[i][2] * ws[i] * .78 * belly_side, sp[i][1] - fr[i][3] * ws[i] * .78 * belly_side) for i in range(n)]
+        c.drawPath(smooth_path(bel, closed=False), P(alpha(hexc("#f6e2b0"), .9), stroke=w * .42, blur=w * .05))
+        # Burmese-style blotches: dark patches with a lighter rim along the back
+        for k, i in enumerate(range(5, n - 4, 4)):
+            u = i / (n - 1); r = ws[i] * (.55 + .12 * math.sin(k * 2.1 + seed))
+            off = ws[i] * .18 * belly_side
+            bx, by = sp[i][0] + fr[i][2] * off, sp[i][1] + fr[i][3] * off
+            rot = math.atan2(fr[i][1], fr[i][0])
+            c.drawPath(blob(bx, by, r * 1.15, r * .8, n=9, wob=.12, seed=k + seed, rot=rot), P(hexc("#2e1a0a")))
+            c.drawPath(blob(bx, by, r * .95, r * .62, n=9, wob=.12, seed=k + seed, rot=rot), P(EP16_BLOTCH))
+            c.drawPath(blob(bx, by, r * .38, r * .22, n=7, wob=.1, seed=k + seed + 9, rot=rot), P(alpha(hexc("#c08a3a"), .8)))
+        # top-light gloss band
+        top = [(sp[i][0] + fr[i][2] * ws[i] * .55, sp[i][1] + fr[i][3] * ws[i] * .55) for i in range(3, n - 8)]
+        c.drawPath(smooth_path(top, closed=False), P(alpha(skia.ColorWHITE, .22), stroke=w * .14, blur=w * .06))
+        c.restore()
+        # ---- X-ray window
+        if xray > 0.01:
+            i0, i1 = int(xwin[0] * (n - 1)), int(xwin[1] * (n - 1))
+            win = _ep14_ribbon(sp[i0:i1 + 1], [x_ * 1.02 for x_ in ws[i0:i1 + 1]])
+            c.save(); c.clipPath(win, doAntiAlias=True)
+            with layer_alpha(c, xray):
+                c.drawPath(body, P(hexc("#06221c")))
+                c.drawPath(body, P(alpha(hexc("#39ff8a"), .10)))
+                gl = hexc("#b8ffd8")
+                # gut tube from u .30 to .78, thickness grows with gut
+                gi = [i for i in range(n) if .30 <= i / (n - 1) <= .78]
+                gpts = [(sp[i][0] - fr[i][2] * ws[i] * .18 * belly_side, sp[i][1] - fr[i][3] * ws[i] * .18 * belly_side) for i in gi]
+                gw = [ws[i] * .2 * gut * (1 + .06 * math.sin(T * 5 + i * .5)) for i in gi]
+                gp = _ep14_ribbon(gpts, gw)
+                if gut_glow > 0: c.drawPath(gp, P(alpha(hexc("#ffb060"), .6 * gut_glow), blur=w * .3))
+                c.drawPath(gp, lin(gpts[0], gpts[-1], [hexc("#ff9a6a"), hexc("#ff7aa0")]))
+                c.drawPath(gp, P(alpha(hexc("#ffe0c0"), .8), stroke=4))
+                for k in range(0, len(gpts) - 2, 3):  # folds
+                    (x0, y0) = gpts[k]; ii = gi[k]
+                    c.drawLine(x0 - fr[ii][2] * gw[k] * .8, y0 - fr[ii][3] * gw[k] * .8, x0 + fr[ii][2] * gw[k] * .8, y0 + fr[ii][3] * gw[k] * .8, P(alpha(hexc("#b0405a"), .5), stroke=3))
+                # spine + ribs
+                spn = [(sp[i][0] + fr[i][2] * ws[i] * .55, sp[i][1] + fr[i][3] * ws[i] * .55) for i in range(n)]
+                c.drawPath(smooth_path(spn[2:-6], closed=False), P(alpha(gl, .85), stroke=w * .07))
+                for i in range(3, n - 8, 2):
+                    rr = ws[i] * 1.4
+                    c.drawPath(smooth_path([spn[i], (sp[i][0] - fr[i][2] * rr * .2 + fr[i][0] * w * .1, sp[i][1] - fr[i][3] * rr * .2 + fr[i][1] * w * .1),
+                                            (sp[i][0] - fr[i][2] * rr * .62 + fr[i][0] * w * .2, sp[i][1] - fr[i][3] * rr * .62 + fr[i][1] * w * .2)], closed=False),
+                               P(alpha(gl, .45), stroke=w * .035))
+                # meal skeleton inside the bulge
+                if meal > 0.01 and bulge > .05:
+                    bi = int(bulge_u * (n - 1)); mx, my = sp[bi]; rot = math.degrees(math.atan2(fr[bi][1], fr[bi][0]))
+                    ep16_rat(c, mx, my, ws[bi] / 95, T, rot=rot + 180, a=meal, xray=True)
+                # heart (u ≈ .22)
+                hi = int(.22 * (n - 1)); hxp, hyp = sp[hi]
+                ep16_heart(c, hxp - fr[hi][2] * ws[hi] * .1, hyp - fr[hi][3] * ws[hi] * .1, ws[hi] * .58 * heart, T, beat=beat,
+                           glow=heart_glow, face=False)
+            c.restore()
+            c.drawPath(win, P(alpha(hexc("#39ff8a"), .8 * xray), stroke=w * .05))
+        c.drawPath(body, P(EP16_OUT, stroke=w * .07))
+        # ---- head
+        c.save(); c.translate(hx, hy); c.rotate(ang)
+        hl, hw = w * 1.6, w * .9
+        jw = jaw
+        upper = smooth_path([(-w * .4, -hw * .9), (hl * .45, -hw * 1.0), (hl * .95, -hw * .55), (hl * 1.05, -hw * .05 - jw * hw * .9), (hl * .5, -hw * .1 - jw * hw * .5), (-w * .3, hw * .1)], tension=.45)
+        lower = smooth_path([(-w * .3, -hw * .1), (hl * .5, hw * .05 + jw * hw * .6), (hl * .95, hw * .15 + jw * hw * 1.2), (hl * .85, hw * .55 + jw * hw * 1.1), (hl * .3, hw * .85), (-w * .4, hw * .9)], tension=.45)
+        if jw > .05:
+            mouth = smooth_path([(hl * .1, 0), (hl * 1.0, -jw * hw * .95), (hl * .9, hw * .2 + jw * hw * 1.15)], tension=.3)
+            c.drawPath(mouth, P(hexc("#7a1830"))); c.drawPath(mouth, P(hexc("#c84060"), blur=6))
+        if tongue > 0:
+            tl_ = hl * (1.0 + .55 * tongue); fy = 6 * math.sin(T * 30)
+            c.drawLine(hl * .8, hw * .1, tl_, hw * .1 + fy, P(hexc("#e0284a"), stroke=w * .07))
+            for s_ in (-1, 1): c.drawLine(tl_, hw * .1 + fy, tl_ + w * .25 * tongue, hw * .1 + fy + s_ * w * .14 * tongue, P(hexc("#e0284a"), stroke=w * .05))
+        shaded(c, lower, mixc(EP16_SKIN, hexc("#f6e2b0"), .5), light=(-.3, -.7), rim=hexc("#ffe9a8"), rim_w=w * .08, gloss=False, outline=EP16_OUT, ow=w * .07)
+        shaded(c, upper, EP16_SKIN, light=(-.3, -.7), rim=hexc("#ffe9a8"), rim_w=w * .08, gloss=True, outline=EP16_OUT, ow=w * .07)
+        # head marking (arrowhead shape)
+        mk = smooth_path([(hl * .05, -hw * .55), (hl * .55, -hw * .7), (hl * .85, -hw * .4), (hl * .45, -hw * .35)], tension=.4)
+        c.drawPath(mk, P(alpha(EP16_BLOTCH, .9)))
+        c.drawCircle(hl * .96, -hw * .3 - jw * hw * .55, w * .045, P(EP16_OUT))   # nostril
+        if face:
+            er = w * .28
+            ex, ey = hl * .62, -hw * .42 - jw * hw * .25
+            eye(c, ex, ey, er, T, look=look, blink_seed=seed + 5, lid=squint, iris=hexc("#c88a10"))
+            c.drawPath(smooth_path([(ex - er * 1.3, ey - er * 1.1), (ex, ey - er * 1.5), (ex + er * 1.3, ey - er * 1.0)], closed=False), P(EP16_OUT, stroke=w * .07))
+            c.drawCircle(ex - er * .3, ey + er * 1.6, er * .55, P(alpha(hexc("#ff8a7a"), .45), blur=er * .3))   # blush
+        c.restore()
