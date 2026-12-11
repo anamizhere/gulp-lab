@@ -455,3 +455,33 @@ def ep14_beam(d=1.4, seed=1404):
     sh = (np.sin(2 * np.pi * 2093 * t) + np.sin(2 * np.pi * 2101 * t)) * .08 * env(len(t), d * .4, d * .5, 1.2)
     return norm(reverb((n_ + sh).astype(np.float32), .35, 1.0), .6)
 LIB.update(ep14_creak=ep14_creak, ep14_stretch=ep14_stretch, ep14_burble=ep14_burble, ep14_beam=ep14_beam)
+
+# ================================================================ EP15 (flamingo makeover) signature sounds
+def ep15_shutter(seed=1501):
+    """signature: instant-camera shutter 'snap': two sharp mechanical clicks (leaf shutter open/close) + a short motor whirr + flash whine."""
+    d = .55; y = np.zeros(int(d * SR), np.float32)
+    for k, (s, g) in enumerate(((0.0, 1.0), (.045, .7))):
+        cl = bp(noise(.02, seed + k), 1800, 7000) * env(int(.02 * SR), .0003, .005) * g
+        thunk = np.sin(2 * np.pi * 180 * t_(.04)) * env(int(.04 * SR), .0005, .012) * .6 * g
+        i = int(s * SR); y[i:i + len(cl)] += cl; y[i:i + len(thunk)] += thunk
+    t = t_(.22); whirr = bp(noise(.22, seed + 5), 500, 1600) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 60 * t))) * env(len(t), .01, .12, 2) * .35
+    i = int(.09 * SR); y[i:i + len(whirr)] += whirr
+    whine = chirp(.3, 3000, 7500) * env(int(.3 * SR), .02, .2, 2) * .08; y[:len(whine)] += whine
+    return norm(reverb(y, .15, .35, 5, 6000), .85)
+def ep15_shimmer(d=1.0, seed=1502, up=True):
+    """signature: glitter-shimmer sweep: a rising cascade of tiny glassy pings (Bb major pentatonic) over an airy filtered-noise swish."""
+    y = np.zeros(int(d * SR), np.float32); r = np.random.default_rng(seed)
+    base = [466.16, 523.25, 587.33, 698.46, 783.99]
+    for i in range(22):
+        u = i / 22; s = int(u * .75 * d * SR); f = base[i % 5] * 2 ** (2 + (u * 1.6 if up else 1.6 - u * 1.6) // 1 + (i % 5) / 50)
+        L = int(.25 * SR); tt = t_(.25)
+        y[s:s + L] += (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 22) * (.35 + .3 * r.random()))[:len(y) - s].astype(np.float32)
+    sw = sweep_bp(noise(d, seed + 1), 2500 if up else 9000, 9000 if up else 2500, q=2) * np.sin(np.pi * np.linspace(0, 1, len(y))) * .25
+    return norm(reverb(y + sw, .35, .9, 3, 9000), .6)
+def ep15_pump(d=.22, seed=1503, f=140):
+    """signature: rubbery piston-tongue pump: a wet low 'shlup' (pitch dipping 1.6f -> f) through a bandpassed bubbly squelch."""
+    t = t_(d); fr = f * (1.6 - .6 * t / d)
+    tone = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(len(t), .01, d * .5, 2) * .7
+    wet = bp(noise(d, seed), 300, 1400) * env(len(t), .005, d * .4, 3) * (1 + .6 * np.sin(2 * np.pi * 38 * t))
+    return norm(lp((tone + wet * .8).astype(np.float32), 2600), .7)
+LIB.update(ep15_shutter=ep15_shutter, ep15_shimmer=ep15_shimmer, ep15_pump=ep15_pump)
