@@ -55,8 +55,9 @@ def music_fx(mus, TL):
         g[b:b + r] = np.minimum(g[b:b + r], np.linspace(lvl, 1, len(g[b:b + r])))
     dip(wf("L1", "how") - .05, L["L2"] - .02, .3)
     dip(wf("L6", "wait") - .1, wf("L6", "bite") + .15, .2)
-    gp = wf("L10", "gulp"); dip(gp - .05, gp + 1.2, .25)
-    dip(L["L11"], wf("L11", "zero") + .3, .55, ramp=.25)
+    import os, vo_onsets
+    gp, tm = vo_onsets.gulp_tomorrow(os.path.dirname(os.path.abspath(__file__)), wf("L10", "thousand")); dip(gp - .05, gp + 1.2, .25)
+    dip(tm, wf("L11", "zero") + .3, .55, ramp=.25)
     return mus * g[:, None]
 
 def cues(TL):
@@ -104,6 +105,7 @@ def cues(TL):
         t = wf("L10", "grind", k); add(t, "squelch", -8, -.2 + .4 * k, d=.45); add(t + .05, "clunk", -14)
     th = wf("L10", "thousand"); add(th - .05, "ep12_flap", -9, -.2, n=10, rate=34)
     add(th, "ep12_buzzer", -9, 0, kind="win"); add(th + .05, "ep12_cheer", -12, 0, d=1.8)
-    gp = wf("L10", "gulp"); add(gp - .03, "gulp", -1); add(gp - .03, sting(), -5)
+    import os, vo_onsets                                   # Whisper glues 'Gulp!' to 'Tomorrow?': measure from the VO
+    gp, _ = vo_onsets.gulp_tomorrow(os.path.dirname(os.path.abspath(__file__)), th); add(gp - .03, "gulp", -1); add(gp - .03, sting(), -5)
     add(wf("L11", "zero") - .05, "ep12_flap", -10, -.2, n=6)               # overnight reset to 0
     return C

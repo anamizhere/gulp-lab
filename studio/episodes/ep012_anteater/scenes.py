@@ -41,8 +41,10 @@ def setup(ctx):
     TM["noteeth"] = wfind("L9", "teeth"); TM["stomach"] = wfind("L9", "stomach"); TM["chewing"] = wfind("L9", "chewing")
     TM["grind1"] = wfind("L10", "grind", 0); TM["grind2"] = wfind("L10", "grind", 1); TM["thousand"] = wfind("L10", "thousand"); TM["gulp"] = wfind("L10", "gulp")
     TM["tomorrow"] = wfind("L11", "tomorrow"); TM["zero"] = wfind("L11", "zero")
+    import vo_onsets                                         # Whisper glues 'Gulp!' to 'Tomorrow?': measure both from the VO
+    TM["gulp"], TM["tomorrow"] = vo_onsets.gulp_tomorrow(ctx["d"], TM["thousand"])
     # shot boundaries (named, so the shots read the story, not line numbers)
-    TM["sB"] = TM["L2"]; TM["sC"] = TM["sticky"] - .1; TM["sD"] = TM["L4"]; TM["sE"] = TM["L6"]; TM["sF"] = TM["L8"]; TM["sG"] = TM["L9"]; TM["sH"] = TM["L11"]
+    TM["sB"] = TM["L2"]; TM["sC"] = TM["sticky"] - .1; TM["sD"] = TM["L4"]; TM["sE"] = TM["L6"]; TM["sF"] = TM["L8"]; TM["sG"] = TM["L9"]; TM["sH"] = TM["tomorrow"] - .1
     TM["loop"] = min(TM["zero"] + .45, END - .35)        # the closing shot IS shot A at negative time -> seamless loop
     MBLUR[:] = [(TM["sD"] + .1, TM["sE"] - .1, 3), (TM["sF"] - .05, TM["sF"] + .25, 4), (TM["sG"] - .12, TM["sG"] + .1, 4)]
 
@@ -244,7 +246,7 @@ def shot_G(c, T):
             chars.ep12_ant(c, lerp(180, 360, u), lerp(560, 820, u), .38, T, rot=40 + 20 * math.sin(T * 8 + i), stuck=1, seed=30 + i)
         c.drawPath(smooth_path([(120, 470), (250, 640), (380, 850)], closed=False), P(alpha(hexc("#ff8ab0"), .5), stroke=90))
     props.gulpcam_frame(c, T, a=xr)
-    props.tooth_no(c, 870, 1330, .7, T, TM["noteeth"] - .05) if T < TM["stomach"] + .2 else None
+    props.tooth_no(c, 800, 1330, .7, T, TM["noteeth"] - .05) if T < TM["stomach"] + .2 else None
     for i, tg in enumerate((TM["grind1"], TM["grind2"])):
         props.sound_word(c, T, tg, "GRIND", 300 + 480 * i, 1500 - 40 * i, 130, color=hexc("#ff8ab0"), t_out=tg + .55, rot=-8 + 14 * i)
     if T >= TM["stomach"] - .1 and T < TM["grind1"]:
