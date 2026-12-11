@@ -1409,3 +1409,166 @@ def ep14_plankton_burst(c, T, t0, x, y, n=40, seed=0, a=1.0, cols=None):
         px, py = x + d * math.cos(ang), y + d * math.sin(ang) + 60 * u * u
         col = cols[i % len(cols)]
         c.drawCircle(px, py, 5 + 6 * r[2], P(alpha(col, .9 * fade * a), blur=2)); c.drawCircle(px, py, 18, P(alpha(col, .25 * fade * a), blur=10))
+
+# ------------------------------------------------------------------ EP15 flamingo makeover (salt lagoon, beak cut-away, meter, photo)
+def ep15_lagoon_bg(c, T, pal, horizon=980, blur=10, cam_x=0.0, flock=1.0, seed=0):
+    """Pastel salt lagoon: peach/pink sky, salt-flat white banks, turquoise water, a blurred far flock (parallax by cam_x).
+    pal: dict(top, mid, low, sun, salt, water, water2, flock)."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, horizon), [pal["top"], pal["mid"], pal["low"]], [0, .55, 1]))
+    with blurred(c, blur):
+        sx = 760 - cam_x * .05
+        c.drawCircle(sx, horizon - 260, 380, rad((sx, horizon - 260), 380, [alpha(pal["sun"], .6), alpha(pal["sun"], 0)]))
+        c.drawCircle(sx, horizon - 260, 95, P(alpha(pal["sun"], .95)))
+        # salt-flat banks (far, then mid)
+        for k, (yy, col, amp) in enumerate(((horizon - 30, shade(pal["salt"], -.06), 18), (horizon + 40, pal["salt"], 26))):
+            p = skia.Path(); p.moveTo(-50, yy)
+            for i in range(13): p.lineTo(-50 + i * 100, yy + amp * math.sin(i * 1.3 + k * 2 + seed) - cam_x * (.08 + .05 * k) * 0)
+            p.lineTo(W + 50, yy + 90); p.lineTo(-50, yy + 90); p.close()
+            c.save(); c.translate(-cam_x * (.1 + .08 * k) % 100, 0); c.drawPath(p, P(col)); c.restore()
+        # water
+        c.drawRect(skia.Rect.MakeLTRB(0, horizon + 70, W, H), lin((0, horizon + 70), (0, H), [pal["water"], pal["water2"]]))
+        # far flock: pink dots with necks
+        if flock > 0:
+            r = rng(seed + 77)
+            for i in range(22):
+                fx = (r.random() * 1600 - 260 - cam_x * .25) % 1500 - 200; fy = horizon + 10 + r.random() * 50; sc = .5 + .5 * r.random()
+                col = alpha(pal["flock"], flock * (.6 + .4 * r.random()))
+                c.drawOval(skia.Rect.MakeXYWH(fx - 22 * sc, fy - 12 * sc, 44 * sc, 22 * sc), P(col))
+                c.drawLine(fx + 14 * sc, fy - 6 * sc, fx + 18 * sc + 6 * math.sin(T + i), fy - 52 * sc, P(col, stroke=5 * sc))
+                c.drawLine(fx - 4 * sc, fy + 8 * sc, fx - 4 * sc, fy + 40 * sc, P(col, stroke=3 * sc))
+    # water shimmer lines (sharp, mid layer)
+    r = rng(seed + 5)
+    for i in range(26):
+        yy = horizon + 110 + (i / 26) ** 1.4 * (H - horizon - 110); ww = 40 + 140 * (i / 26)
+        xx = (r.random() * W + T * (20 + 30 * r.random()) - cam_x * (.3 + i / 40)) % (W + 200) - 100
+        c.drawLine(xx, yy, xx + ww, yy, P(alpha(skia.ColorWHITE, .18 + .12 * math.sin(T * 2 + i)), stroke=4 + 3 * i / 26))
+
+def ep15_water_fg(c, T, y, a=0.75, col=None, ripple_x=None, ripple_t=0.0):
+    """Front water surface at height y (covers feet / dipped head), with a wavy edge, sparkles and optional ripple rings at ripple_x."""
+    col = col or hexc("#3fd6cf")
+    p = skia.Path(); p.moveTo(-20, y)
+    for i in range(25): p.lineTo(-20 + i * 46, y + 8 * math.sin(T * 2.4 + i * .8))
+    p.lineTo(W + 20, H + 20); p.lineTo(-20, H + 20); p.close()
+    c.drawPath(p, lin((0, y), (0, y + 500), [alpha(col, a), alpha(shade(col, -.35), min(1, a + .15))]))
+    c.drawPath(smooth_path([(-20 + i * 46, y + 8 * math.sin(T * 2.4 + i * .8)) for i in range(25)], closed=False), P(alpha(skia.ColorWHITE, .7), stroke=5))
+    if ripple_x is not None:
+        for k in range(3):
+            ph = (T * .9 + k / 3 + ripple_t) % 1
+            c.drawOval(skia.Rect.MakeXYWH(ripple_x - 60 - 200 * ph, y - 10 - 26 * ph, 120 + 400 * ph, 20 + 52 * ph), P(alpha(skia.ColorWHITE, .55 * (1 - ph)), stroke=5))
+
+def ep15_nest(c, x, y, s, T):
+    """Mud nest mound (flamingos raise their chick on a mud cone)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    contact_shadow(c, 0, 150, 520, 50, .3)
+    p = skia.Path(); p.moveTo(-250, 150); p.cubicTo(-180, 40, -150, -10, -120, -10); p.lineTo(120, -10); p.cubicTo(150, -10, 180, 40, 250, 150); p.close()
+    shaded(c, p, hexc("#b88a6a"), rim=alpha(hexc("#ffe2c8"), .8), rim_w=10, gloss=False, outline=hexc("#5a3a2a"), ow=6)
+    c.drawOval(skia.Rect.MakeXYWH(-125, -28, 250, 40), P(hexc("#8a6248"))); c.drawOval(skia.Rect.MakeXYWH(-125, -28, 250, 40), P(hexc("#5a3a2a"), stroke=5))
+    for i in range(7): c.drawLine(-180 + i * 55, 40 + 12 * (i % 2), -150 + i * 55, 60 + 12 * (i % 2), P(alpha(hexc("#7a5238"), .5), stroke=5))
+    c.restore()
+
+def ep15_sparkle(c, x, y, r, T, t0=None, col=None, rot=0.0):
+    """4-point glitter star; with t0 it pops in and twinkles out over 0.7 s."""
+    k = 1.0
+    if t0 is not None:
+        u = (T - t0) / .7
+        if u < 0 or u > 1: return
+        k = math.sin(math.pi * u)
+    col = col or hexc("#fff6b0"); rr = r * k
+    p = skia.Path(); p.moveTo(0, -rr); p.quadTo(rr * .12, -rr * .12, rr, 0); p.quadTo(rr * .12, rr * .12, 0, rr); p.quadTo(-rr * .12, rr * .12, -rr, 0)
+    p.quadTo(-rr * .12, -rr * .12, 0, -rr); p.close()
+    c.save(); c.translate(x, y); c.rotate(rot + 30 * (T if t0 is None else T - t0))
+    c.drawCircle(0, 0, rr * .7, P(alpha(col, .5 * k), blur=rr * .3)); c.drawPath(p, P(col)); c.restore()
+
+def ep15_meter(c, x, y, w, val, T, a=1.0, h=70, drain=False):
+    """Makeover meter: rounded bar from grey to flamingo pink, glitter at the fill edge, a feather icon at the end (drawn as a path)."""
+    if a <= 0: return
+    c.saveLayer(None, P(alpha(skia.ColorWHITE, a))) if a < 1 else c.save()
+    rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2, y - h / 2, w, h), h / 2, h / 2)
+    c.drawRRect(rr, P(alpha(hexc("#1d1424"), .75))); c.drawRRect(rr, P(skia.ColorWHITE, stroke=8))
+    v = clamp(val); iw = (w - 24) * v
+    if iw > 4:
+        inner = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2 + 12, y - h / 2 + 12, iw, h - 24), (h - 24) / 2, (h - 24) / 2)
+        c.drawRRect(inner, lin((x - w / 2, 0), (x + w / 2, 0), [hexc("#b9b2ba"), hexc("#ffb3cd"), hexc("#ff4f86")]))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2 + 18, y - h / 2 + 15, max(0, iw - 12), 9), 5, 5), P(alpha(skia.ColorWHITE, .5)))
+        ex = x - w / 2 + 12 + iw
+        for k in range(3): ep15_sparkle(c, ex + 10 * math.sin(T * 7 + k * 2), y - 20 + 20 * k, 16 + 6 * math.sin(T * 9 + k), T, rot=k * 20)
+    # feather icon at the right end
+    fx, fy = x + w / 2 + 50, y
+    fp = skia.Path(); fp.moveTo(fx - 30, fy + 34); fp.cubicTo(fx - 30, fy - 10, fx + 10, fy - 40, fx + 34, fy - 40); fp.cubicTo(fx + 30, fy - 4, fx + 6, fy + 26, fx - 30, fy + 34); fp.close()
+    fc = mixc(hexc("#b9b2ba"), hexc("#ff4f86"), v)
+    c.drawPath(fp, P(fc)); c.drawPath(fp, P(hexc("#1d1424"), stroke=6)); c.drawLine(fx - 30, fy + 34, fx + 20, fy - 26, P(hexc("#1d1424"), stroke=4))
+    c.restore()
+
+def ep15_photo(c, x, y, w, rot, T, draw_fn=None, label=None, label_col=None, a=1.0, flash_k=0.0):
+    """Instant-photo frame (white border, deep bottom strip with a label). draw_fn(c, rect) paints the picture inside (clipped)."""
+    if a <= 0: return
+    h = w * 1.18; ph = w * .86
+    c.saveLayer(None, P(alpha(skia.ColorWHITE, a))) if a < 1 else c.save()
+    c.translate(x, y); c.rotate(rot)
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2 + 10, -h / 2 + 16, w, h), P(alpha(skia.ColorBLACK, .3), blur=14))
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), P(hexc("#fbf7f2")))
+    pic = skia.Rect.MakeXYWH(-w / 2 + w * .07, -h / 2 + w * .07, w * .86, ph)
+    c.save(); c.clipRect(pic, doAntiAlias=True)
+    c.drawRect(pic, P(hexc("#2b2030")))
+    if draw_fn: draw_fn(c, pic)
+    if flash_k > 0: c.drawRect(pic, P(alpha(skia.ColorWHITE, flash_k)))
+    c.restore()
+    c.drawRect(pic, P(alpha(hexc("#1d1424"), .5), stroke=3))
+    if label: text(c, label, 0, h / 2 - (h - ph - w * .07) / 2 + w * .05, w * .2, fill=label_col or hexc("#ff4f86"), sw=w * .02)
+    c.restore()
+
+def ep15_carrot(c, x, y, s, T, rot=0.0):
+    """Carrot (for 'like carrots'): tapered orange root with ridges + leafy top."""
+    c.save(); c.translate(x, y); c.rotate(rot + 4 * math.sin(T * 3)); c.scale(s, s)
+    for i, ang in enumerate((-25, 0, 25)):
+        lp = skia.Path(); lp.moveTo(0, -150); lp.quadTo(ang * 2.4 - 30, -260, ang * 3, -320 + abs(ang) * 1.5); lp.quadTo(ang * 2.4 + 30, -250, 0, -150)
+        c.drawPath(lp, P(hexc("#3fbf5a"))); c.drawPath(lp, P(hexc("#1d4a26"), stroke=5))
+    p = skia.Path(); p.moveTo(-70, -150); p.quadTo(-60, 60, 0, 190); p.quadTo(60, 60, 70, -150); p.quadTo(0, -180, -70, -150); p.close()
+    shaded(c, p, hexc("#ff8a2a"), rim=alpha(hexc("#ffe0b0"), .9), rim_w=10, outline=hexc("#6a2a10"), ow=6)
+    for i in range(5):
+        yy = -110 + i * 55; ww = 50 - i * 8
+        c.drawLine(-ww * .6, yy, -ww * .1, yy + 6, P(alpha(hexc("#a8450f"), .7), stroke=5))
+        c.drawLine(ww * .2, yy + 26, ww * .65, yy + 30, P(alpha(hexc("#a8450f"), .7), stroke=5))
+    c.restore()
+
+def ep15_algae(c, x, y, r, T, seed=0):
+    """Algae / diatom speck: a green glassy pill with a chloroplast stripe."""
+    c.save(); c.translate(x, y); c.rotate(40 * math.sin(T * 1.3 + seed) + seed * 37)
+    rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-r, -r * .45, 2 * r, r * .9), r * .45, r * .45)
+    c.drawRRect(rr, P(alpha(hexc("#7ee08a"), .85))); c.drawRRect(rr, P(hexc("#1f5a2c"), stroke=max(2, r * .12)))
+    c.drawLine(-r * .6, 0, r * .6, 0, P(hexc("#d8a63a"), stroke=r * .22)); c.restore()
+
+def ep15_beak_cutaway(c, cx, cy, s, T, pump=0.0, open_=0.6, ring_t=None):
+    """GULP-CAM cut-away of an upside-down flamingo bill (the bent bill seen from the side, inside drawn). Local: bill tip right,
+    throat left. Lamellae combs fringe the gape; the piston tongue slides in/out with pump (0 back .. 1 forward).
+    Returns dict(gape=(x0,y0,x1,y1) in world coords, tongue_tip)."""
+    c.save(); c.translate(cx, cy); c.scale(s, s)
+    shell = hexc("#ffd3dc"); dark = hexc("#231c26"); OUTC = hexc("#5a2a40")
+    # upper mandible (in the water it is the lower one: the bill is upside down) - big keel shape
+    up = skia.Path(); up.moveTo(-460, -60); up.cubicTo(-200, -150, 160, -170, 360, -70); up.cubicTo(450, -20, 470, 80, 420, 170)
+    up.lineTo(380, 150); up.cubicTo(380, 70, 330, 10, 240, -10); up.lineTo(-460, 0); up.close()
+    lo = skia.Path(); g = 60 + 50 * open_
+    lo.moveTo(-460, g); lo.lineTo(220, g + 10); lo.cubicTo(300, g + 20, 350, g + 60, 360, g + 130); lo.lineTo(330, g + 150)
+    lo.cubicTo(300, g + 260, -100, g + 230, -460, g + 170); lo.close()
+    for pth in (up, lo):
+        c.drawPath(pth, lin((0, -150), (0, 300), [shell, shade(shell, -.15)]))
+        c.save(); c.clipPath(pth, doAntiAlias=True); c.drawRect(skia.Rect.MakeLTRB(250, -300, 600, 600), P(dark)); c.restore()
+        c.drawPath(pth, P(OUTC, stroke=8))
+    # inside cavity (cut-away window)
+    cav = skia.Rect.MakeLTRB(-440, 0, 240, g + 10)
+    c.drawRect(cav, lin((0, 0), (0, g), [alpha(hexc("#ffb1c4"), .6), alpha(hexc("#ff7a9a"), .6)]))
+    # lamellae: comb teeth along both edges of the gape
+    for row, yy, d in ((0, 0, 1), (1, g + 10, -1)):
+        for i in range(30):
+            xx = -430 + i * 22
+            ln = 34 + 4 * math.sin(i * 1.7)
+            c.drawLine(xx, yy, xx + 6, yy + d * ln, P(hexc("#fff2f5"), stroke=7)); c.drawLine(xx, yy, xx + 6, yy + d * ln, P(alpha(OUTC, .6), stroke=2))
+    # piston tongue: a fat cylinder sliding along the floor of the cavity
+    tx = lerp(-380, -120, pump)
+    tg = skia.Path(); tg.moveTo(-520, g - 30); tg.lineTo(tx, g - 30); tg.cubicTo(tx + 70, g - 30, tx + 70, g + 8, tx, g + 8); tg.lineTo(-520, g + 8); tg.close()
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(-470, -200, 600, 600))
+    shaded(c, tg, hexc("#ff6d8f"), rim=alpha(hexc("#ffe0ea"), .9), rim_w=6, outline=OUTC, ow=5)
+    for i in range(6): c.drawCircle(tx - 30 - i * 40, g - 34, 6, P(hexc("#fff0f4")))   # tongue spines
+    c.restore()
+    c.restore()
+    return dict(gape=(cx - 440 * s, cy, cx + 240 * s, cy + (g + 10) * s), tongue_tip=(cx + (tx + 50) * s, cy + (g - 10) * s), g=g * s)

@@ -1700,3 +1700,219 @@ def ep14_coil_meal(k, R, cx, cy, turns=1.8, w=None, entry=None):
     sp, tot = _ep14_resample(pts, 120)
     m = max(2, int(len(sp) * clamp(k)))
     return sp[:m]
+
+# ------------------------------------------------------------------ EP15 flamingo (adult + chick + brine shrimp)
+EP15_PINK = hexc("#ff86b0"); EP15_DEEP = hexc("#ff4f86"); EP15_GREY = hexc("#b9b2ba"); EP15_WHITE = hexc("#f7f1ef")
+EP15_OUT = hexc("#5a2a40")
+
+def _ep15_bez(p0, p1, p2, p3, n=24):
+    pts = []
+    for i in range(n + 1):
+        u = i / n; a, b, cc, d = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3
+        pts.append((a * p0[0] + b * p1[0] + cc * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + cc * p2[1] + d * p3[1]))
+    return pts
+
+def ep15_flamingo_head_pose(head_down, sweep=0.0, T=0.0):
+    """Local head (x, y, rot deg) for a head_down 0 (S-neck up) .. 1 (upside down in the water, bill tip pointing back at the feet)."""
+    k = ease_io(head_down)
+    hx = lerp(70, 300, k); hy = lerp(-470, 455, k) - 60 * math.sin(math.pi * k)
+    rot = lerp(0, 180, k) + sweep * 9 * math.sin(T * 2 * math.pi * 1.25)
+    return hx, hy, rot
+
+def ep15_flamingo(c, x, y, s, T, pink=1.0, base=None, head_down=0.0, head=None, look=(1, 0), lid=0.0, tuck=0.0, sweep=0.0,
+                  seed=0, facing=1, beak_open=0.0, wide=0.0, bob=1.0, legs=True, leg_spread=0.0):
+    """EP15 flamingo, side view facing right (facing=-1 mirrors). x,y = body centre, s = scale (1.0 ~ 1000 px tall standing).
+    pink 0..1 fills colour feather by feather over base (grey juvenile or white faded parent). head_down 0..1 dips the head upside
+    down into the water (feeding); head=(hx, hy, rot) overrides. Returns world coords of the bill tip and the head centre."""
+    base = base if base is not None else EP15_GREY
+    col = mixc(base, EP15_PINK, clamp(pink)); deep = mixc(shade(base, -.06), EP15_DEEP, clamp(pink))
+    legc = mixc(hexc("#8d8790"), hexc("#ff7aa4"), clamp(pink * 1.2))
+    hx, hy, hr = head if head is not None else ep15_flamingo_head_pose(head_down, sweep, T)
+    by = bob * 6 * math.sin(T * 2 * math.pi * .6 + seed)
+    c.save(); c.translate(x, y); c.scale(s * facing, s)
+    # ---- legs (behind body): long, backward 'knee' (the ankle) half way down
+    if legs:
+        contact_shadow(c, 10, 540, 260, 34, .25)
+        for k, (dx, tk) in enumerate(((-30 - 40 * leg_spread, 0.0), (25 + 40 * leg_spread, tuck))):
+            lc = shade(legc, -.12) if k == 0 else legc
+            if tk < .5:
+                pts = [(dx, 60 + by), (dx + 6, 300), (dx - 4, 525)]
+            else:
+                pts = [(dx, 60 + by), (dx + 70, 230), (dx - 10, 250)]
+            if 0 < tk < 1:
+                a = [(dx, 60 + by), (dx + 6, 300), (dx - 4, 525)]; b = [(dx, 60 + by), (dx + 70, 230), (dx - 10, 250)]
+                pts = [(lerp(p[0], q[0], ease_io(tk)), lerp(p[1], q[1], ease_io(tk))) for p, q in zip(a, b)]
+            c.drawPath(smooth_path(pts, closed=False, tension=.1), P(EP15_OUT, stroke=24))
+            c.drawPath(smooth_path(pts, closed=False, tension=.1), P(lc, stroke=15))
+            c.drawCircle(pts[1][0], pts[1][1], 13, P(lc)); c.drawCircle(pts[1][0], pts[1][1], 13, P(EP15_OUT, stroke=4))
+            if tk < .5:
+                fx, fy = pts[2]; ft = skia.Path(); ft.moveTo(fx - 14, fy - 6); ft.lineTo(fx + 58, fy + 4); ft.lineTo(fx + 40, fy + 14); ft.lineTo(fx - 18, fy + 10); ft.close()
+                c.drawPath(ft, P(lc)); c.drawPath(ft, P(EP15_OUT, stroke=5))
+    # ---- tail + dark flight feathers (barely visible at rest)
+    tail = skia.Path(); tail.moveTo(-120, -30 + by); tail.lineTo(-235, 5 + by); tail.lineTo(-215, 28 + by); tail.lineTo(-120, 40 + by); tail.close()
+    c.drawPath(tail, P(hexc("#211a22"))); c.drawPath(tail, P(EP15_OUT, stroke=6))
+    # ---- body
+    body = blob(0, by, 165, 95, n=14, wob=.02, t=T, seed=seed + 3, rot=-.12)
+    contact = None
+    shaded(c, body, col, rim=alpha(hexc("#fff3e8"), .9), rim_w=12, outline=EP15_OUT, ow=7)
+    # feather scallops, each turns pink at its own threshold (feather by feather)
+    r = rng(seed + 151)
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    for row in range(5):
+        for j in range(9):
+            fx = -150 + j * 38 + (row % 2) * 19; fy = -70 + row * 34 + by
+            th = r.random() * .85
+            fk = clamp((pink - th) / .12)
+            fc = mixc(base, EP15_PINK if row < 3 else deep, fk)
+            p = skia.Path(); p.addArc(skia.Rect.MakeXYWH(fx - 22, fy - 22, 44, 44), 0, 180)
+            c.drawPath(p, P(shade(fc, -.05))); c.drawPath(p, P(alpha(shade(fc, -.35), .55), stroke=3))
+    c.restore()
+    # wing coverts: a deeper pink oval with a row of feathers
+    wing = blob(10, -10 + by, 115, 58, n=12, wob=.0, rot=-.2)
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    shaded(c, wing, deep, gloss=False, outline=None)
+    for j in range(6):
+        fx = -75 + j * 34; fy = 22 - j * 6 + by
+        th = r.random() * .85; fk = clamp((pink - th) / .12)
+        fc = mixc(shade(base, -.08), EP15_DEEP, fk)
+        p = skia.Path(); p.moveTo(fx - 18, fy - 20); p.quadTo(fx + 4, fy + 34, fx + 22, fy - 12); p.close()
+        c.drawPath(p, P(fc)); c.drawPath(p, P(alpha(EP15_OUT, .45), stroke=3))
+    c.restore()
+    c.drawPath(body, P(EP15_OUT, stroke=7))
+    # ---- neck (cubic S from shoulder to head)
+    k = ease_io(clamp(head_down)) if head is None else clamp((hy + 470) / 925)
+    B0 = (120, -45 + by)
+    C1 = (lerp(30, 330, k), lerp(-210, -150, k)); C2 = (hx + lerp(150, 90, k), hy + lerp(170, -260, k))
+    nk = _ep15_bez(B0, C1, C2, (hx, hy))
+    npath = smooth_path(nk, closed=False, tension=.3)
+    c.drawPath(npath, P(EP15_OUT, stroke=50)); c.drawPath(npath, P(col, stroke=38))
+    c.drawPath(npath, P(alpha(hexc("#fff3e8"), .45), stroke=8, blur=3))
+    c.drawPath(npath, P(alpha(shade(col, -.3), .35), stroke=10, blur=4)) if False else None
+    # ---- head
+    c.save(); c.translate(hx, hy); c.rotate(hr)
+    jaw = beak_open * 10
+    lower = skia.Path(); lower.moveTo(18, 6); lower.lineTo(70, 20); lower.quadTo(98, 30, 108, 56); lower.lineTo(96, 66); lower.quadTo(80, 40, 30, 30); lower.close()
+    c.save(); c.translate(20, 8); c.rotate(jaw); c.translate(-20, -8)
+    c.drawPath(lower, P(hexc("#efd2d6"))); c.save(); c.clipPath(lower, doAntiAlias=True)
+    c.drawRect(skia.Rect.MakeLTRB(84, -40, 140, 90), P(hexc("#1e1a20"))); c.restore(); c.drawPath(lower, P(EP15_OUT, stroke=5))
+    c.restore()
+    upper = skia.Path(); upper.moveTo(14, -26); upper.lineTo(70, -24); upper.quadTo(108, -14, 118, 22); upper.quadTo(122, 48, 110, 62)
+    upper.quadTo(100, 34, 74, 14); upper.lineTo(18, 10); upper.close()
+    c.drawPath(upper, lin((0, -26), (0, 14), [hexc("#fff0ef"), hexc("#f2c9d0")])); c.save(); c.clipPath(upper, doAntiAlias=True)
+    c.drawRect(skia.Rect.MakeLTRB(88, -40, 140, 90), P(hexc("#211c24"))); c.drawRect(skia.Rect.MakeLTRB(80, -40, 88, 90), P(hexc("#7a5a66")))
+    c.restore(); c.drawPath(upper, P(EP15_OUT, stroke=5))
+    hp = skia.Path.Circle(0, 0, 44)
+    shaded(c, hp, col, rim=alpha(hexc("#fff3e8"), .9), rim_w=8, outline=EP15_OUT, ow=6)
+    c.drawOval(skia.Rect.MakeXYWH(-30, 8, 26, 14), P(alpha(hexc("#ff5d8f"), .35 + .3 * pink), blur=5))   # blush
+    er = 15 * (1 + .45 * wide)
+    lk = (look[0] * facing * (1 if abs(hr) < 90 else -1), look[1])
+    eye(c, 4, -12, er, T, look=lk, blink_seed=seed + 2, lid=lid, iris=hexc("#f0c020"))
+    c.restore()
+    c.restore()
+    # world coords of the bill tip and head centre
+    def wpt(px, py):
+        a = math.radians(hr); qx = hx + px * math.cos(a) - py * math.sin(a); qy = hy + px * math.sin(a) + py * math.cos(a)
+        return x + qx * s * facing, y + qy * s
+    return dict(tip=wpt(112, 60), head=wpt(0, 0))
+
+def ep15_chick(c, x, y, s, T, look=(1, 0), lid=0.0, seed=0, facing=1, beak_open=0.0, wide=0.0, hop=0.0, crop=0.0, milk=0.0):
+    """EP15 fluffy grey flamingo chick (straight dark bill, stubby legs). x,y = body centre; s=1 ~ 420 px tall.
+    crop 0..1 swells the throat pouch (filling with red crop milk); milk 0..1 shows red milk splashes on the fluff."""
+    hy = -abs(math.sin(T * 2 * math.pi * 1.6)) * 18 * hop
+    c.save(); c.translate(x, y + hy); c.scale(s * facing, s)
+    contact_shadow(c, 0, 205 - hy / s, 230, 30, .3)
+    for dx in (-30, 32):
+        c.drawPath(smooth_path([(dx, 80), (dx + 2, 150), (dx, 196)], closed=False), P(EP15_OUT, stroke=30))
+        c.drawPath(smooth_path([(dx, 80), (dx + 2, 150), (dx, 196)], closed=False), P(hexc("#6a6470"), stroke=20))
+        ft = skia.Path(); ft.moveTo(dx - 16, 192); ft.lineTo(dx + 40, 198); ft.lineTo(dx + 30, 210); ft.lineTo(dx - 18, 208); ft.close()
+        c.drawPath(ft, P(hexc("#6a6470"))); c.drawPath(ft, P(EP15_OUT, stroke=4))
+    grey = hexc("#a9a3ab")
+    body = blob(0, 10, 125, 108, n=16, wob=.03, t=T, seed=seed + 7)
+    # fluff fringe
+    r = rng(seed + 9)
+    for i in range(34):
+        a = 2 * math.pi * i / 34; rr = 1 + .05 * math.sin(T * 3 + i)
+        c.drawCircle(math.cos(a) * 122 * rr, 10 + math.sin(a) * 104 * rr, 20 + 6 * r.random(), P(shade(grey, -.1 + .2 * r.random())))
+    shaded(c, body, grey, rim=alpha(hexc("#f4ecf6"), .9), rim_w=12, outline=None)
+    for i in range(26):
+        a = 2 * math.pi * i / 26
+        c.drawPath(smooth_path([(math.cos(a) * 112, 10 + math.sin(a) * 96), (math.cos(a + .08) * 138, 10 + math.sin(a + .08) * 120)], closed=False),
+                   P(alpha(hexc("#e8e2ea"), .55), stroke=4))
+    # head
+    hx, hyy = 52, -118
+    if crop > 0:
+        cp = skia.Path.Oval(skia.Rect.MakeXYWH(hx + 6, hyy + 40, 70 * (.6 + .4 * crop), 64 * (.5 + .5 * crop)))
+        c.drawPath(cp, P(mixc(grey, hexc("#e8506a"), .55 * crop))); c.drawPath(cp, P(alpha(EP15_OUT, .6), stroke=4))
+    jaw = beak_open * 14
+    c.save(); c.translate(hx + 55, hyy + 10); c.rotate(jaw)
+    lo = skia.Path(); lo.moveTo(0, 0); lo.lineTo(62, 4); lo.lineTo(58, 14); lo.lineTo(0, 14); lo.close()
+    c.drawPath(lo, P(hexc("#3a3440"))); c.drawPath(lo, P(EP15_OUT, stroke=4)); c.restore()
+    up = skia.Path(); up.moveTo(hx + 52, hyy - 6); up.lineTo(hx + 122, hyy + 4); up.lineTo(hx + 118, hyy + 13); up.lineTo(hx + 52, hyy + 12); up.close()
+    c.drawPath(up, P(hexc("#4a4450"))); c.drawPath(up, P(EP15_OUT, stroke=4))
+    for i in range(18):
+        a = 2 * math.pi * i / 18
+        c.drawCircle(hx + math.cos(a) * 70, hyy + math.sin(a) * 66, 15 + 4 * math.sin(i * 1.7), P(shade(grey, .05 - .12 * (i % 2))))
+    hp = skia.Path.Oval(skia.Rect.MakeXYWH(hx - 74, hyy - 70, 148, 138))
+    shaded(c, hp, shade(grey, .06), rim=alpha(hexc("#f4ecf6"), .9), rim_w=9, outline=None)
+    c.drawOval(skia.Rect.MakeXYWH(hx - 6, hyy + 12, 34, 18), P(alpha(hexc("#ff8fb0"), .45), blur=6))
+    eye(c, hx + 6, hyy - 14, 24 * (1 + .4 * wide), T, look=(look[0] * facing, look[1]), blink_seed=seed + 5, lid=lid, iris=hexc("#3a2a2a"))
+    if milk > 0:
+        for i in range(7):
+            mx, my = hx + 20 + 60 * r.random() - 30, hyy + 40 + 140 * r.random()
+            c.drawCircle(mx, my, (6 + 10 * r.random()) * milk, P(alpha(hexc("#e0283c"), .9)))
+    c.restore()
+
+def ep15_shrimp(c, x, y, L, T, rot=0.0, seed=0, glow=0.0, col=None):
+    """EP15 brine shrimp: curved segmented body, feathery legs that beat, tail fork. L = length in px. glow 0..1 = pigment glow."""
+    col = col or hexc("#ff8a5a")
+    c.save(); c.translate(x, y); c.rotate(rot + 6 * math.sin(T * 5 + seed)); sc = L / 200; c.scale(sc, sc)
+    if glow > 0: c.drawCircle(0, 0, 150, P(alpha(hexc("#ffb36a"), .35 * glow), blur=40))
+    segs = 10; pts = []
+    for i in range(segs + 1):
+        u = i / segs; a = -.6 + u * 1.2 + .15 * math.sin(T * 6 + seed + u * 3)
+        pts.append((-100 + 200 * u, 30 * math.sin(a * 2)))
+    for i in range(segs):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]; w = 34 - 2.2 * abs(i - 3)
+        c.drawCircle(x0, y0, w / 2 + 4, P(EP15_OUT)); c.drawCircle(x0, y0, w / 2, P(shade(col, .1 - .03 * i)))
+        if 1 <= i <= 7:
+            lb = 26 * math.sin(T * 14 + i * .9 + seed)
+            c.drawLine(x0, y0 + w / 2, x0 - 10 + lb * .3, y0 + w / 2 + 34, P(alpha(shade(col, -.15), .9), stroke=4))
+    tx, ty = pts[-1]
+    for d in (-1, 1): c.drawLine(tx, ty, tx + 30, ty + d * 18, P(shade(col, -.2), stroke=6))
+    hx, hy = pts[0]
+    c.drawCircle(hx - 6, hy, 16, P(shade(col, .15))); c.drawCircle(hx - 6, hy, 16, P(EP15_OUT, stroke=4))
+    for d in (-1, 1):
+        c.drawLine(hx - 10, hy + d * 6, hx - 26, hy + d * 26, P(EP15_OUT, stroke=4)); c.drawCircle(hx - 26, hy + d * 26, 7, P(hexc("#1a1418")))
+    c.drawCircle(hx - 2, hy - 10, 3, P(alpha(skia.ColorWHITE, .8)))
+    c.restore()
+
+def ep15_shrimp2(c, x, y, L, T, rot=0.0, seed=0, glow=0.0, col=None):
+    """EP15 brine shrimp v2 (cartoon): plump C-curved body tapering to a forked tail, stalked eyes, leafy legs that ripple."""
+    col = col or hexc("#ff8a5a")
+    c.save(); c.translate(x, y); c.rotate(rot + 5 * math.sin(T * 4 + seed)); sc = L / 200; c.scale(sc, sc)
+    if glow > 0: c.drawCircle(0, 0, 140, P(alpha(hexc("#ffb36a"), .45 * glow), blur=40))
+    n = 9; pts = []
+    for i in range(n + 1):
+        u = i / n; a = math.pi * (.15 + .7 * u) + .08 * math.sin(T * 6 + seed + u * 4)
+        pts.append((-math.cos(a) * 95, -math.sin(a) * 55 + 30))
+    for i in range(1, 7):   # leafy legs under the body
+        (x0, y0) = pts[i]; lb = 14 * math.sin(T * 12 + i * .8 + seed)
+        lp = skia.Path(); lp.moveTo(x0 - 8, y0 + 8); lp.quadTo(x0 - 4 + lb, y0 + 40, x0 + 10 + lb, y0 + 34); lp.quadTo(x0 + 8, y0 + 18, x0 + 8, y0 + 8); lp.close()
+        c.drawPath(lp, P(alpha(shade(col, .25), .85))); c.drawPath(lp, P(alpha(EP15_OUT, .6), stroke=2.5))
+    for i in range(n, -1, -1):
+        x0, y0 = pts[i]; w = lerp(46, 14, i / n)
+        c.drawCircle(x0, y0, w / 2 + 4, P(EP15_OUT))
+    for i in range(n, -1, -1):
+        x0, y0 = pts[i]; w = lerp(46, 14, i / n)
+        c.drawCircle(x0, y0, w / 2, rad((x0 - w * .2, y0 - w * .3), w, [shade(col, .3), col, shade(col, -.2)]))
+        if i % 2 == 0: c.drawCircle(x0 - w * .15, y0 - w * .2, w * .12, P(alpha(skia.ColorWHITE, .5)))
+    tx, ty = pts[-1]
+    for d in (-1, 1):
+        fp = skia.Path(); fp.moveTo(tx, ty); fp.quadTo(tx + 20, ty + d * 6, tx + 34, ty + d * 22); fp.quadTo(tx + 14, ty + d * 18, tx, ty); fp.close()
+        c.drawPath(fp, P(shade(col, -.1))); c.drawPath(fp, P(EP15_OUT, stroke=3))
+    hx, hy = pts[0]
+    for d in (-1, 1):
+        ex, ey = hx - 22, hy - 16 + d * 14
+        c.drawLine(hx - 6, hy - 6, ex, ey, P(EP15_OUT, stroke=5)); c.drawCircle(ex, ey, 9, P(hexc("#1a1418"))); c.drawCircle(ex - 2, ey - 3, 3, P(skia.ColorWHITE))
+    c.drawLine(hx - 10, hy + 6, hx - 40, hy + 26, P(alpha(EP15_OUT, .8), stroke=3))
+    c.restore()
