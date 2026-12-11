@@ -1,0 +1,96 @@
+[
+ {
+  "take": 0,
+  "model": "reused",
+  "dur": 29.83,
+  "coverage": 0.989,
+  "extra_words": 1,
+  "missing": [
+   [
+    "L10",
+    [
+     "gulp"
+    ]
+   ]
+  ],
+  "rejected": "words/length"
+ },
+ {
+  "take": 1,
+  "model": "gemini-3.1-flash-tts-preview",
+  "dur": 32.37,
+  "coverage": 1.0,
+  "extra_words": 0,
+  "scores": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 10,
+   "pacing": 10,
+   "clipping_harshness": 9
+  },
+  "judge": "gemini-3-flash-preview",
+  "problems": [
+   {
+    "t": 14.0,
+    "issue": "Slightly sharp sibilance on the 's' sounds in 'muscle gets'."
+   },
+   {
+    "t": 28.0,
+    "issue": "The 'Gulp!' vocalization is a bit more theatrical/cartoonish than the dry, cool persona established in the rest of the take."
+   }
+  ],
+  "score": 18.6
+ },
+ {
+  "take": 2,
+  "model": "gemini-3.1-flash-tts-preview",
+  "dur": 32.36,
+  "coverage": 1.0,
+  "extra_words": 0,
+  "scores": {
+   "voice_naturalness": 9.5,
+   "intelligibility": 10.0,
+   "expressiveness": 9.8,
+   "pacing": 9.5,
+   "clipping_harshness": 10.0
+  },
+  "judge": "gemini-3-flash-preview",
+  "problems": [
+   {
+    "t": 16.0,
+    "issue": "The conspiratorial whisper is very effective but drops significantly in volume; ensure mobile compression doesn't lose the clarity of 'One millimeter'."
+   },
+   {
+    "t": 29.5,
+    "issue": "The 'Gulp' is a bit dry; a slight wet mouth sound or more exaggerated swallow could enhance the heist-boss 'disgusting detail' vibe."
+   }
+  ],
+  "score": 19.26
+ },
+ {
+  "take": 3,
+  "model": "gemini-3.1-flash-tts-preview",
+  "dur": 33.55,
+  "coverage": 1.0,
+  "extra_words": 0,
+  "scores": {
+   "voice_naturalness": 8.5,
+   "intelligibility": 9.5,
+   "expressiveness": 8.8,
+   "pacing": 8.5,
+   "clipping_harshness": 9.0
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 1.5,
+    "issue": "The line 'With its stomach?' is delivered with a flat statement cadence rather than a questioning tone."
+   },
+   {
+    "t": 14.2,
+    "issue": "Slightly synthetic prosody drop on 'gets tired'."
+   }
+  ],
+  "score": 17.36
+ }
+]

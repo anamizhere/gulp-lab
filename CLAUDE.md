@@ -31,7 +31,8 @@ Read only the section you need.
 | EP08 | This Plant Can Count to Five! 🪰 (Venus flytrap, countdown/counter) | scheduled Thu 17 Dec 14:00 UTC, `In-X0W7H3aM` | v2, no captions; QA pass; listen 9/10/10/10/10; playlist Animals That Gulp 🐾 |
 | EP10 | This Water Makes You Even Thirstier! 🌊 (seawater, versus race) | scheduled Tue 22 Dec 14:00 UTC, `MMgH1kxG658` | v2, no captions; QA pass; listen 8/9/9/9/9 (take 2 of 9, judge 8/10/9/9/10); playlist Inside Your Body 🫁 |
 | EP11 | Water Hits Your Blood Faster Than You Think! 💧 (water journey, GULP-CAM POV droplet-sub tour) | scheduled Thu 24 Dec 14:00 UTC, `1p1pxueeqqQ` | v2, no captions; QA pass; listen 8/9/9/9/9 (take 2 of 5, naturalness 8); playlist Inside Your Body 🫁 |
-| EP09→ | see `audit/CALENDAR_30_DAYS.md` | from 19 Dec | v2 |
+| EP09 | This Starfish Puts Its Stomach Inside Its Food! 😨 (starfish, heist) | scheduled Sat 19 Dec 14:00 UTC, `5e0JzanfWTg` | v2, no captions; QA pass; listen 8/10/9/10/10 (take 2 of 5, judge 9.5); playlist Animals That Gulp 🐾 |
+| EP10→ | see `audit/CALENDAR_30_DAYS.md` | from 22 Dec | v2 |
 
 ### Owner decisions
 - 9 Dec 2026: **EP06 stays as is** (captions burned in, scheduled 12 Dec); do not re-render.
