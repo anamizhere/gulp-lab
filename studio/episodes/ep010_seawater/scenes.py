@@ -323,11 +323,11 @@ def shot_H(c, T):
     tape_t = TM["line10"] - .05
     with camera(c, lerp(1.0, 1.08, smooth(seg(T, t0, TM["L11"]))), W / 2, 1100, 0, sh[0] - 700 * whip, sh[1]):
         props.finish_tape(c, 140, 940, 1080, T, broke=seg(T, tape_t, tape_t + .35))
-        run_u = ease_out(seg(T, t0 - .1, tape_t + .3))
-        chars.glass_racer(c, lerp(-250, 540, run_u), 1500, 1.05, T, kind="fresh", level=.85, run=lerp(1, .2, seg(T, tape_t, tape_t + .6)), lean=lerp(14, 0, seg(T, tape_t, gp)),
+        run_u = ease_out(seg(T, t0 - .1, tape_t + .15))
+        chars.glass_racer(c, lerp(110, 540, run_u), 1500, 1.05, T, kind="fresh", level=.85, run=lerp(1, .2, seg(T, tape_t, tape_t + .6)), lean=lerp(14, 0, seg(T, tape_t, gp)),
                           look=(.3, -.6), mood=1, seed=1)
         # plump cell rides on top, gulps the last drop
-        cx = lerp(-250, 540, run_u) + 10
+        cx = lerp(110, 540, run_u) + 10
         chars.water_cell(c, cx, 820, .62, T, plump=1.0, mood=lerp(.4, 1.0, seg(T, gp, gp + .2)), look=(0, -.6), seed=1,
                          squash=-.12 * pulse(T, gp, .35), glow=.8 * pulse(T, gp, .9))
         drop_flight(c, T, gp - .4, .38, (cx + 260, 520), (cx, 800), r=28, col=hexc("#4fd6ff"), arc=-80)

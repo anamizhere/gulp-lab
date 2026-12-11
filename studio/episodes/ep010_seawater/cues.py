@@ -2,7 +2,7 @@
 (L5-L9) thins to a minor-leaning guitar pulse), GULP sting, SFX cues synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, -1.0, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 5.8, 8.0
 
 def _t(TL):
     L = {k: v["s"] for k, v in TL["lines"].items()}; Wd = TL["words"]
@@ -81,7 +81,7 @@ def cues(TL):
     add(L["L5"], "sparkle", -9, .2, n=8)
     add(wf("L5", "pulls"), "whoosh", -11, .3, d=.6, up=True)
     add(wf("L5", "out"), "pop", -12, .4, f=1100); add(wf("L5", "out") + .08, "pop", -12, -.4, f=1000)
-    sq = wf("L5", "squeeze"); add(sq - .15, "deflate", -2, 0, d=.7); add(sq, "slam", -10)
+    sq = wf("L5", "squeeze"); add(sq - .15, "deflate", -6, 0, d=.7); add(sq, "slam", -10)
     add(L["L6"] - .05, "pop", -10, 0, f=360)                              # kidney pops in
     add(wf("L6", "kidneys") + .1, "sparkle", -12, -.5)
     add(wf("L6", "flush"), "pour", -9, -.2, d=.9)

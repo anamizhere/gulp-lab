@@ -73,6 +73,7 @@ def heard_tokens(ws):
         if out and out[-1][0] == "x" and t == "ray": out[-1] = ("xray", {**out[-1][1], "e": w["e"]}); continue
         if out and out[-1][0] == "sea" and t == "water": out[-1] = ("seawater", {**out[-1][1], "e": w["e"]}); continue
         if t == "freshwater": out += [("fresh", w), ("water", w)]; continue      # Whisper spelling of 'fresh water'
+        if out and out[-1][0] == "three" and w["w"].strip().startswith(".5"): out += [("and", w), ("a", w), ("half", w)]; continue   # '3' '.5' = three and a half
         out.append((t, w))
     return [t for t, _ in out], [w for _, w in out]
 

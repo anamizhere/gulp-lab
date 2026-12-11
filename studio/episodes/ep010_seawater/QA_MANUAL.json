@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 11 Dec on contact sheets (0-32.6 s) built on the final take (take 2, timeline END 33.1 s). Frame 0: split versus screen, both cells huge (two ~460 px cells span ~80% of the width), the seawater cell mid-shrink with drops leaving it; hook 'THIRSTIER?!' (1 word, y 430) fades 2.0-2.3 s. Re-hooks (max gap ~4 s): 0.8 red ring on the shrinking cell, 3.7 race start lights + FRESH/SEA/VS, 6.4 GO, 7.2 GULP-CAM X-ray cut, 9.1 plump + tick, 10.5 3.5% number slam, 13.4 salt pulls water out, 16.0 SQUEEZE!, 17.1 kidney checkpoint FLUSH!, 19.0 URINE vs SEA bars + red ring + X, 21.5 IN/OUT scoreboard, 24.6 OUT > IN slam (twist, ~65-74%), 25.7 DRIER, 27.7 whip to the finish, 28.9 GULP! + sting, 30.1 WINNER + trophy, 30.7 rewind loop run-up. CAPTIONS=False; on-screen English limited to THIRSTIER?!, FRESH, SEA, VS, GO!, GULP-CAM, 3.5%, SALT, SQUEEZE!, FLUSH!, URINE, IN, OUT, DRIER, GULP!, WINNER!; labels kept out of the top 150 px, below y 1500 and the right 140 px below y 900 (bar card and OUT>IN row moved up). Every claim has 2 sources in SOURCES.md; no advice, nobody shown drinking seawater. Format versus race vs EP09 heist. New: water_cell, glass_racer, kidney, salt_cube chars; beach_race_bg, versus_split, start_lights, salt_meter, salt_bars, water_scoreboard, body_xray, finish_tape, trophy props."
+}

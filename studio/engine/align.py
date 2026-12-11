@@ -31,5 +31,6 @@ def norm(t):
     t = re.sub(r"\bx\s*-?\s*rays?\b", "xray", t).replace("%", " percent")
     t = re.sub(r"\b74\b", "seventy four", t)
     t = re.sub(r"\b180\b", "a hundred and eighty", t)          # EP11: Whisper writes the spoken number as digits
+    t = re.sub(r"\b3\s*\.\s*5\b", "three and a half", t)         # EP10: 'three and a half percent' -> '3.5%' (also split '3' '.5')
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]
