@@ -213,8 +213,8 @@ def shot_E(c, T):
     zz = 1 + .05 * seg(T, t0, TM["L8"])
     with camera(c, zz, 540, 900, 0, dx, 0):
         gl = smooth(seg(T, TM["pigments"] - .2, TM["pigments"] + .3))
-        sx, sy = 330, 860
-        chars.ep15_shrimp2(c, sx, sy, 440, T, rot=0, seed=2, glow=gl)
+        sx, sy = 330, 820
+        chars.ep15_shrimp2(c, sx, sy, 380, T, rot=0, seed=2, glow=gl)
         # pigment dots stream out of the shrimp and swirl up
         r = rng(21)
         if gl > 0:
@@ -222,14 +222,14 @@ def shot_E(c, T):
                 ph = (T * .6 + r.random()) % 1; a = r.random() * 2 * math.pi
                 px = sx + math.cos(a) * (60 + 380 * ph) * .8; py = sy + math.sin(a) * (40 + 300 * ph) - 200 * ph
                 col = mixc(hexc("#ff9a3a"), hexc("#ff4f86"), r.random())
-                c.drawCircle(px, py, (8 + 8 * r.random()) * gl * (1 - ph * .5), P(alpha(col, .9 * (1 - ph))))
+                c.drawCircle(px, py, (12 + 10 * r.random()) * gl * (1 - ph * .5), P(alpha(col, .9 * (1 - ph))))
                 c.drawCircle(px, py, (16 + 8 * r.random()) * gl * (1 - ph * .5), P(alpha(col, .25 * (1 - ph)), blur=6))
         if T >= TM["carrots"] - .1:
             s_ = pop(T, TM["carrots"] - .1, .3)
-            props.ep15_carrot(c, 800, 900, .85 * s_, T, rot=18)
+            props.ep15_carrot(c, 820, 880, 1.0 * s_, T, rot=18)
             # '=' drawn as two bars (pigment in shrimp = pigment in carrots)
             for k in (-1, 1):
-                rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(560, 860 + k * 32 - 13, 90 * s_, 26), 13, 13)
+                rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(595, 870 + k * 32 - 13, 90 * s_, 26), 13, 13)
                 c.drawRRect(rr, P(WHITE)); c.drawRRect(rr, P(hexc("#1d1424"), stroke=6))
     sparkles_around(c, T, 540, 880, 420, 420, n=6, seed=7, size=24)
 
@@ -275,7 +275,7 @@ def shot_G(c, T):
         head = (lerp(80, 255, feed), lerp(-470, 250, feed), lerp(0, 95, feed))
         info = chars.ep15_flamingo(c, 740, 720, 1.0, T, pink=pk, base=chars.EP15_WHITE, head=head, facing=-1, seed=9,
                                    look=(1, .6), beak_open=.3 * feed, wide=.5 * pulse(T, TM["fade"], .6))
-        bx, by = info["tip"]
+        bx, by = info["tip"]; TM["_tip"] = (bx, by)
         # pink drains from the parent's body into the bill, then drips as red milk into the chick's open beak
         if feed > .5:
             r = rng(41)
@@ -287,12 +287,14 @@ def shot_G(c, T):
             if T >= TM["red"] - .15:
                 for i in range(4):
                     ph = (T * 1.6 + i / 4) % 1
-                    c.drawPath(skia.Path.Circle(bx, lerp(by, 1020, ph), 12), P(hexc("#e8394f")))
+                    c.drawPath(skia.Path.Circle(bx, lerp(by, 1020, ph), 16), P(hexc("#e8394f")))
                     c.drawCircle(bx - 3, lerp(by, 1020, ph) - 4, 3, P(alpha(WHITE, .7)))
     if TM["milk"] - .08 <= T < TM["sH"]:
-        red_ring(c, 410, 990, 120, T, TM["milk"] - .08)
+        z_ = 1.0 + .05 * seg(T, t0, TM["sH"]); bx, by = TM.get("_tip", (420, 960))
+        rx, ry = 520 + (bx - 520) * z_, 980 + (by + 25 - 980) * z_
+        red_ring(c, rx, ry, 95, T, TM["milk"] - .08)
         if T >= TM["milk"]:
-            text(c, "CROP MILK", 330, 760, 96, fill=WHITE, scale=pop(T, TM["milk"], .22), rot=-4)
+            text(c, "CROP MILK", 330, 560, 96, fill=WHITE, scale=pop(T, TM["milk"], .22), rot=-4)
     props.ep15_meter(c, T=T, x=500, y=1440, w=620, val=pk, a=smooth(seg(T, TM["fade"] - .2, TM["fade"])))
     if T >= TM["twist"] - .08:
         a = 1 - seg(T, TM["parents"] + .6, TM["parents"] + .8)
@@ -308,8 +310,8 @@ def shot_H(c, T):
     t0 = TM["sH"]; pk = parent_pink(T)
     props.ep15_lagoon_bg(c, T, PAL_E, horizon=1000, blur=12)
     with camera(c, 1.0 + .04 * seg(T, t0, TM["sI"]), 540, 1000, 0, 0, 0):
-        chars.ep15_flamingo(c, 540, 1000, .82, T, pink=pk, base=chars.EP15_WHITE, seed=9, look=(.2, .8), wide=smooth(seg(T, TM["white"] - .1, TM["white"] + .1)))
-        props.ep15_water_fg(c, T, 1420, a=.6)
+        chars.ep15_flamingo(c, 540, 1110, .8, T, pink=pk, base=chars.EP15_WHITE, seed=9, look=(.2, .8), wide=smooth(seg(T, TM["white"] - .1, TM["white"] + .1)))
+        props.ep15_water_fg(c, T, 1480, a=.6)
     props.ep15_photo(c, 270, 470, 300, -8, T, draw_fn=lambda cc, rr: chick_pic(cc, rr, T), label="BEFORE", label_col=hexc("#7a7280"),
                      a=smooth(seg(T, t0, t0 + .15)))
     tw = TM["white"]
