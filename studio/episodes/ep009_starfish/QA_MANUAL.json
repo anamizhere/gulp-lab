@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 11 Dec on contact sheets of the final take (END 32.57 s). Frame 0: starfish humped on the clam, pink stomach already oozing into the crack, clam straining (~85% of frame width); hook 'STOMACH OUT?!' (2 words, y 380-530) fades 2.0-2.35 s. Re-hooks (max gap <5 s): 4.3 whip to blueprint + TARGET stamp + safe dial, 7.0 tube-feet crew + PULL!, 9.2 tug + MUSCLE meter, ~15 CRACK!, 16.3 caliper + 1 mm slam + red ring, 18.4 X-ray 2 STOMACHS twist (56%), 21.0 GULP-CAM match cut, 27 SLURP!/GULP! + sting, 29.7 EMPTY stamp + getaway, loop run-up. CAPTIONS=False; on-screen English limited to hook, TARGET, TUBE FEET, PULL!, MUSCLE, CRACK!, 1 mm, 2 STOMACHS, SLURP!, GULP!, EMPTY, GULP-CAM; nothing important in top 150 px or bottom 420 px; meter clears before CRACK. Every claim has 2 sources in SOURCES.md (gap wording '1 mm' where sources disagree; 'no brain'/'no teeth' cut). Format heist vs EP08 countdown. New: starfish, starfish_hump, clam, clam_side, blueprint, stamp, fatigue meter, safe dial, caliper, laser grid."
+}
