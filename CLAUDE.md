@@ -35,6 +35,7 @@ Read only the section you need.
 | EP10→ | see `audit/CALENDAR_30_DAYS.md` | from 22 Dec | v2 |
 
 ### Owner decisions
+- 11 Dec 2026: owner pre-approves every episode that passes §11 QA: **schedule it directly; the owner does not need to listen** first. The production manager archives finished episode sessions after moving their follow-up tasks (comment, 48 h, 7-day stats) to the manager session.
 - 9 Dec 2026: **EP06 stays as is** (captions burned in, scheduled 12 Dec); do not re-render.
 - 9 Dec 2026: per-session Gemini keys (`GEMINI_API_KEY_2/_3/_4`) are **owner-instructed**.
 - 9 Dec 2026: the **production manager session** coordinates all episode sessions; the v2 production session archived itself.
