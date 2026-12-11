@@ -65,7 +65,7 @@ def cues(TL):
     add(END - .85, "deflate", -6, .4, d=1.6)                              # signature: the cell shrivels (across the seam)
     add(0.05, "glug", -12, -.4, n=2)
     add(wf("L1", "how") - .05, "marker", -12, .3, d=.35)                  # red ring on the shrinking cell
-    add(wf("L2", "race"), "beep", -6); add(wf("L2", "time") + .1, "beep", -6); add(wf("L2", "versus"), "beep", -6)   # signature: start lights
+    add(wf("L2", "race"), "beep", -6); add(wf("L2", "fresh") + .1, "beep", -6); add(wf("L2", "versus"), "beep", -6)   # signature: start lights
     add(wf("L2", "fresh"), "pop", -12, -.4, f=700); add(wf("L2", "seawater"), "pop", -12, .4, f=520)
     add(wf("L2", "versus") - .1, "whoosh", -12, 0, d=.4, up=True)
     add(wf("L2", "cell"), "boing", -14, -.3, f=420); add(wf("L2", "cell") + .12, "boing", -14, .3, f=380)
@@ -96,7 +96,7 @@ def cues(TL):
     add(L["L9"] - .15, "whoosh", -11, 0, d=.45)
     add(wf("L9", "drier"), "deflate", -9, 0, d=.6); add(wf("L9", "drier") + .1, "marker", -12, 0, d=.3)
     add(L["L10"] - .1, "whoosh", -6, 0, d=.45, up=True)                   # whip-pan to the finish
-    add(wf("L10", "line") - .05, "bell", -6, 0)                            # signature: finish bell
+    add(wf("L10", "finish") - .05, "bell", -6, 0)                            # signature: finish bell
     gp = wf("L10", "gulp"); add(gp - .03, "gulp", -1); add(gp - .03, sting(), -4)
     add(wf("L10", "winner"), "ding", -10, .3, f=1975); add(wf("L10", "winner"), "marker", -12, 0, d=.35)
     return C

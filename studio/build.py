@@ -71,6 +71,8 @@ def heard_tokens(ws):
     out = []
     for t, w in toks:
         if out and out[-1][0] == "x" and t == "ray": out[-1] = ("xray", {**out[-1][1], "e": w["e"]}); continue
+        if out and out[-1][0] == "sea" and t == "water": out[-1] = ("seawater", {**out[-1][1], "e": w["e"]}); continue
+        if t == "freshwater": out += [("fresh", w), ("water", w)]; continue      # Whisper spelling of 'fresh water'
         out.append((t, w))
     return [t for t, _ in out], [w for _, w in out]
 

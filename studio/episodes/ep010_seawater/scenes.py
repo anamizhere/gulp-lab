@@ -24,7 +24,7 @@ def setup(ctx):
     END = TL["end"]
     TM.update(END=END, **{k: v["s"] for k, v in L.items()}, **{k + "e": v["e"] for k, v in L.items()})
     TM["how"] = wfind("L1", "how")
-    TM["race"] = wfind("L2", "race"); TM["time"] = wfind("L2", "time"); TM["fresh2"] = wfind("L2", "fresh"); TM["versus"] = wfind("L2", "versus")
+    TM["race"] = wfind("L2", "race"); TM["time"] = wfind("L2", "fresh"); TM["fresh2"] = wfind("L2", "fresh"); TM["versus"] = wfind("L2", "versus")
     TM["sea2"] = wfind("L2", "seawater"); TM["cell2"] = wfind("L2", "cell"); TM["each"] = wfind("L2", "each")
     TM["slips"] = wfind("L3", "slips"); TM["cell3"] = wfind("L3", "cell"); TM["plumps"] = wfind("L3", "plumps")
     TM["three"] = wfind("L4", "three"); TM["percent"] = wfind("L4", "percent"); TM["salt4"] = wfind("L4", "salt")
@@ -33,7 +33,7 @@ def setup(ctx):
     TM["urine"] = wfind("L7", "urine"); TM["salty7"] = wfind("L7", "salty"); TM["sea7"] = wfind("L7", "seawater")
     TM["spend"] = wfind("L8", "spend"); TM["extra"] = wfind("L8", "extra"); TM["more"] = wfind("L8", "more"); TM["drank"] = wfind("L8", "drank")
     TM["racer"] = wfind("L9", "racer"); TM["drier"] = wfind("L9", "drier")
-    TM["line10"] = wfind("L10", "line"); TM["gulp"] = wfind("L10", "gulp"); TM["winner"] = wfind("L10", "winner")
+    TM["line10"] = wfind("L10", "finish"); TM["gulp"] = wfind("L10", "gulp"); TM["winner"] = wfind("L10", "winner")
     TM["salty11"] = wfind("L11", "salty"); TM["back"] = wfind("L11", "back"); TM["start"] = wfind("L11", "start")
     TM["loop"] = TM["L11"] - 0.1               # the closing shot IS shot A at negative time -> seamless loop
     TM["pre"] = TM["loop"] - END                # negative start of the loop shot (≈ -2.5 s)
