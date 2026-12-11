@@ -1082,3 +1082,194 @@ def ep12_check(c, x, y, s, k, col=None):
     c.save(); c.translate(x, y); c.scale(s, s)
     c.drawPath(dst, P(hexc("#14121c"), stroke=40)); c.drawPath(dst, P(col or hexc("#5aff7a"), stroke=24))
     c.restore()
+
+
+# ---------------------------------------------------------------- EP13 (wrong pipe): throat railway junction
+
+def _ep13_st(p, w):
+    """EP13: turn a gradient paint into a stroke paint."""
+    p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w); return p
+EP13_G = dict(hinge=(236, 930), flap_len=255, flap_up=-10.0, flap_down=92.0,
+              hall_x=540, hall_w=600, fork_y=900, air=[(350, 880), (340, 1350), (300, 2100)],
+              food=[(695, 880), (722, 1350), (770, 2100)], air_w=240, food_w=250)
+
+def _ep13_tube(c, pts, w, dark, mid, light, wall):
+    path = smooth_path(pts, closed=False)
+    c.drawPath(path, P(wall, stroke=w + 70, cap=skia.Paint.kButt_Cap, blur=8))
+    xs = [p[0] for p in pts]; cx = sum(xs) / len(xs)
+    p = lin((cx - w / 2 - 40, 0), (cx + w / 2 + 40, 0), [dark, mid, light, mid, dark], [0, .25, .5, .75, 1])
+    p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w); p.setStrokeCap(skia.Paint.kButt_Cap)
+    c.drawPath(path, p)
+    return path
+
+def ep13_throat_bg(c, T, pal, blur=10, drift=0.0):
+    """Far layer: dark fleshy cavity with blurred tissue lobes (parallax via drift)."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .5, 1]))
+    with blurred(c, blur):
+        r = rng(131)
+        for i in range(14):
+            x, y, rr = r.uniform(-100, W + 100), r.uniform(-100, H + 100), r.uniform(120, 300)
+            y = (y + drift * (0.4 + i % 3 * .2)) % (H + 400) - 200
+            c.drawCircle(x + 20 * math.sin(T * .5 + i), y, rr, P(alpha(pal["glow"] if i % 4 == 0 else pal["far"], .35)))
+
+def ep13_junction(c, T, pal, flap_k=0.0, air_glow=1.0, food_glow=1.0, alarm=0.0, rails=True, breathe=1.0):
+    """Mid layer: the throat as a railway junction (side cut-away, face to the left).
+    One hallway (pharynx) forks into AIR (windpipe, front/left, ringed) and FOOD (food pipe, back/right).
+    flap_k 0 = epiglottis up (airway open), 1 = down (covering AIR). The rail switch follows the flap."""
+    G = EP13_G; wall = pal["wall"]
+    c.drawRect(skia.Rect.MakeWH(W, H), P(alpha(wall, .55)))
+    dark, mid, light = pal["lum0"], pal["lum1"], pal["lum2"]
+    _ep13_tube(c, [(G["hall_x"], -100), (G["hall_x"] + 6, 400), (G["hall_x"], 980)], G["hall_w"], dark, mid, light, wall)
+    am = mixc(mid, hexc("#ff3046"), .55 * alarm)
+    _ep13_tube(c, G["air"], G["air_w"], dark, am, mixc(light, hexc("#ff8090"), .4 * alarm), wall)
+    _ep13_tube(c, G["food"], G["food_w"], dark, mid, light, wall)
+    # trachea rings (AIR) + food-pipe folds
+    for i in range(11):
+        y = 1040 + i * 82; t = (y - 880) / 1220; x = lerp(348, 300, t * t)
+        c.drawArc(skia.Rect.MakeXYWH(x - 112, y - 26, 224, 52), 10, 160, False, P(alpha(pal["ring"], .55), stroke=12))
+    for k in (-1, 0, 1):
+        pts = [(722 + k * 60 + 10 * math.sin(i * .9 + T * 1.5 + k), 980 + i * 120) for i in range(10)]
+        c.drawPath(smooth_path(pts, closed=False), P(alpha(pal["lum0"], .35), stroke=10))
+    # septum between the tunnels: rounded wall tip with rim light
+    sep = smooth_path([(470, 1400), (478, 1060), (500, 975), (528, 948), (556, 975), (575, 1060), (585, 1400)])
+    shaded(c, sep, wall, light=(-.2, -.8), rim=pal["rim"], rim_w=8, gloss=False)
+    # breathing glow from the AIR tunnel (pauses during a swallow)
+    if air_glow > 0:
+        c.drawCircle(340, 1150, 220 * (1 + .06 * math.sin(T * 2.2)) * breathe, P(alpha(hexc("#7fe8ff"), .10 * air_glow * breathe), blur=60))
+    if rails: ep13_rails(c, T, pal, flap_k)
+
+def ep13_rails(c, T, pal, flap_k):
+    G = EP13_G; brass, dim = pal["rail"], shade(pal["rail"], -.55)
+    def railpair(pts, col, w=9):
+        path = smooth_path(pts, closed=False); me = skia.PathMeasure(path, False); L = me.getLength(); d = 0
+        while d < L:  # sleepers
+            pos, tan = me.getPosTan(d)
+            if True:
+                nx, ny = -tan.y(), tan.x()
+                c.drawLine(pos.x() - nx * 46, pos.y() - ny * 46, pos.x() + nx * 46, pos.y() + ny * 46, P(alpha(hexc("#3a1a1a"), .75), stroke=12))
+            d += 44
+        for off in (-28, 28):
+            q = []
+            for i in range(0, 41):
+                pos, tan = me.getPosTan(L * i / 40)
+                if True: q.append((pos.x() - tan.y() * off, pos.y() + tan.x() * off))
+            c.drawPath(smooth_path(q, closed=False), P(alpha(skia.ColorBLACK, .4), stroke=w + 6, blur=2))
+            c.drawPath(smooth_path(q, closed=False), P(col, stroke=w))
+    hall = [(540, -80), (541, 400), (540, 780)]
+    air = [(540, 780), (470, 860), (380, 960)] + [p for p in G["air"][1:]]
+    food = [(540, 780), (610, 860), (690, 960)] + [p for p in G["food"][1:]]
+    on_f = mixc(dim, brass, flap_k); on_a = mixc(brass, dim, flap_k)
+    railpair(air, on_a); railpair(food, on_f); railpair(hall, brass)
+    # switch blades at the fork
+    for off in (-28, 28):
+        ang = lerp(-14, 14, flap_k)
+        x0, y0 = 540 + off, 770
+        L = 90; xe, ye = x0 + L * math.sin(math.radians(ang)), y0 + L * math.cos(math.radians(ang))
+        c.drawLine(x0, y0, xe, ye, P(hexc("#fff0b0"), stroke=10))
+    c.drawCircle(540, 770, 14, rad((536, 766), 16, [hexc("#fff2b0"), hexc("#b07a1a")]))
+
+def ep13_signal(c, x, y, s, T, label, lamp="go", a=1.0, blink=0.0, sway=0.0):
+    """Brass railway signal: post + round lamp (go = green, stop = red, off) + name plate (FOOD / AIR)."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(sway); c.scale(s, s)
+        brass = lambda: lin((-80, 0), (80, 0), [hexc("#7a4a0a"), hexc("#ffe08a"), hexc("#a8701a")])
+        c.drawRect(skia.Rect.MakeLTRB(-12, -40, 12, 260), brass())
+        contact_shadow(c, 0, 262, 120, 22, .3)
+        on = not (blink > 0 and (T * blink) % 1 > .5)
+        col = {"go": hexc("#5aff8a"), "stop": hexc("#ff3b4b"), "off": hexc("#4a3a40")}[lamp if on else "off"]
+        c.drawCircle(0, -100, 74, P(hexc("#2a1a10"))); p2 = brass(); p2.setStyle(skia.Paint.kStroke_Style); p2.setStrokeWidth(10); c.drawCircle(0, -100, 74, p2)
+        if lamp != "off" and on: c.drawCircle(0, -100, 120, P(alpha(col, .45), blur=34))
+        c.drawCircle(0, -100, 52, rad((-14, -116), 60, [mixc(col, skia.ColorWHITE, .6), col, shade(col, -.5)]))
+        c.drawOval(skia.Rect.MakeXYWH(-26, -136, 26, 16), P(alpha(skia.ColorWHITE, .6), blur=3))
+        wpl = measure(label, 64) + 46
+        c.drawRoundRect(skia.Rect.MakeXYWH(-wpl / 2, 30, wpl, 86), 14, 14, lin((0, 30), (0, 116), [hexc("#ffe38a"), hexc("#c08a22")]))
+        c.drawRoundRect(skia.Rect.MakeXYWH(-wpl / 2, 30, wpl, 86), 14, 14, P(hexc("#3a2408"), stroke=6))
+        text(c, label, 0, 96, 64, fill=hexc("#3a1a08"), stroke=None, shadow=False)
+        c.restore()
+
+def ep13_bell(c, x, y, s, T, ring=0.0):
+    """Brass alarm bell on a bracket, swinging + ring lines when ring > 0."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.drawRect(skia.Rect.MakeLTRB(-70, -20, 70, -6), P(hexc("#5a3a10")))
+    c.rotate(28 * ring * math.sin(T * 30))
+    bell = smooth_path([(-14, -6), (-40, 30), (-52, 100), (-78, 130), (78, 130), (52, 100), (40, 30), (14, -6)])
+    shaded(c, bell, hexc("#e8b440"), light=(-.5, -.5), rim=hexc("#fff4c0"), rim_w=8, outline=hexc("#4a2a06"), ow=6)
+    c.drawCircle(0, 142, 16, P(hexc("#6a4210")))
+    c.restore()
+    if ring > 0:
+        for k in (-1, 1):
+            for j in range(3):
+                r0 = 110 + 34 * j + 10 * math.sin(T * 20 + j)
+                c.drawArc(skia.Rect.MakeXYWH(x - r0 * s, y + (70 - r0) * s, 2 * r0 * s, 2 * r0 * s), (-30 if k > 0 else 150), 60, False,
+                          P(alpha(hexc("#ffe08a"), ring * (.9 - .25 * j)), stroke=9 * s))
+
+def ep13_head_map(c, x, y, s, T, pal, laugh=0.0, flow=1.0, a=1.0, fork_ring=None):
+    """A friendly generic head in profile (facing left) with the throat cut-away: nose air + mouth food share one hallway,
+    then fork into AIR (front) and FOOD (back). laugh shakes the head, closes the eyes and opens the mouth."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y + laugh * 10 * math.sin(T * 26)); c.rotate(-6 * laugh + laugh * 3 * math.sin(T * 26)); c.scale(s, s)
+        skin, line = pal["skin"], hexc("#2a0c24")
+        head = smooth_path([(-40, -330), (110, -300), (200, -170), (210, 0), (170, 120), (120, 170), (110, 420), (-90, 420), (-100, 240),
+                            (-150, 210), (-150, 170), (-185, 150) if laugh < .3 else (-205, 175), (-175, 110), (-200, 70), (-230, 30),
+                            (-200, 0), (-190, -60), (-170, -220)])
+        shaded(c, head, skin, light=(-.4, -.6), rim=pal["rim"], rim_w=12, outline=line, ow=8)
+        # cut-away throat
+        tube = P(pal["lum2"], stroke=58, cap=skia.Paint.kRound_Cap); out = P(pal["lum0"], stroke=74, cap=skia.Paint.kRound_Cap)
+        nose = smooth_path([(-170, 20), (-80, 10), (10, 60), (40, 150)], closed=False)
+        mouth = smooth_path([(-150, 150), (-60, 160), (20, 150), (40, 170)], closed=False)
+        hall = smooth_path([(40, 150), (44, 250)], closed=False)
+        airp = smooth_path([(44, 250), (10, 330), (0, 430)], closed=False)
+        foodp = smooth_path([(44, 250), (80, 330), (86, 430)], closed=False)
+        for pth in (nose, mouth, hall, airp, foodp): c.drawPath(pth, out)
+        for pth in (nose, mouth, hall, airp, foodp): c.drawPath(pth, tube)
+        # flow dots: air (cyan) via nose, food (gold) via mouth, both through the hallway
+        for pth, col, ph, nxt in ((nose, hexc("#7fe8ff"), 0, airp), (mouth, hexc("#ffc24a"), .5, foodp)):
+            for i in range(4):
+                u = (T * .7 * flow + i / 4 + ph) % 1
+                full = [pth, hall, nxt]
+                seg_i = min(2, int(u * 3)); uu = u * 3 - seg_i
+                me = skia.PathMeasure(full[seg_i], False); pos, _ = me.getPosTan(me.getLength() * uu)
+                if True: c.drawCircle(pos.x(), pos.y(), 14, P(col)); c.drawCircle(pos.x(), pos.y(), 22, P(alpha(col, .4), blur=8))
+        # eye + brow + smile
+        if laugh > .3:
+            c.drawPath(smooth_path([(-120, -95), (-100, -112), (-80, -95)], closed=False), P(line, stroke=9))
+            m = skia.Path(); m.moveTo(-200, 120); m.cubicTo(-190, 200, -130, 200, -120, 140); m.close()
+            c.drawPath(m, P(hexc("#5a0c24"))); c.drawPath(m, P(line, stroke=6))
+        else:
+            eye(c, -100, -100, 24, T, look=(-.6, 0), blink_seed=3, iris=hexc("#3a2010"))
+            c.drawPath(smooth_path([(-180, 140), (-160, 150), (-140, 142)], closed=False), P(line, stroke=7))
+        c.drawOval(skia.Rect.MakeXYWH(-150, -40, 50, 24), P(alpha(hexc("#ff4f7f"), .4), blur=6))
+        # hair swoop
+        hair = smooth_path([(-60, -340), (120, -320), (215, -180), (200, -60), (150, -150), (60, -250), (-120, -250), (-180, -230), (-150, -310)])
+        shaded(c, hair, pal["hair"], light=(-.3, -.7), rim=shade(pal["hair"], .5), rim_w=8, outline=line, ow=6)
+        c.restore()
+
+def ep13_tally(c, x, y, s, T, t0, txt="500+", sub="A DAY", a=1.0):
+    """Brass station board: a big number slam + small label."""
+    k = pop(T, t0, .3)
+    if k <= 0 or a <= 0: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.scale(s * k, s * k)
+        r = skia.Rect.MakeXYWH(-300, -150, 600, 300)
+        c.drawRoundRect(r, 40, 40, P(alpha(hexc("#ffd36a"), .35), blur=30))
+        c.drawRoundRect(r, 40, 40, lin((0, -150), (0, 150), [hexc("#4a1430"), hexc("#2a0a1c")]))
+        c.drawRoundRect(r, 40, 40, _ep13_st(lin((0, -150), (0, 150), [hexc("#ffe8a0"), hexc("#b07a1a")]), 16))
+        for bx in (-270, 270):
+            for by in (-120, 120): c.drawCircle(bx, by, 9, P(hexc("#ffe8a0")))
+        text(c, txt, 0, 40, 200, fill=hexc("#ffd83a"), name="Bangers-Regular.ttf")
+        text(c, sub, 0, 120, 64, fill=skia.ColorWHITE)
+        c.restore()
+
+def ep13_gust(c, T, t0, x, y0, y1, dur=.7, w=200, col=None):
+    """Cough gust: streaks rushing up a tunnel from y0 to y1."""
+    u = seg(T, t0, t0 + dur)
+    if u <= 0 or u >= 1: return
+    col = col or hexc("#bff6ff"); r = rng(77)
+    for i in range(16):
+        ox = r.uniform(-w / 2, w / 2); ph = r.uniform(0, .5); L = r.uniform(120, 260)
+        v = clamp((u - ph * .5) * 1.6)
+        if v <= 0: continue
+        yy = lerp(y0, y1, v)
+        c.drawLine(x + ox, yy, x + ox * .9, yy + L, P(alpha(col, (1 - v) * .85), stroke=r.uniform(6, 14)))

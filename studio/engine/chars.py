@@ -1385,3 +1385,97 @@ def ep12_ant(c, x, y, s, T, rot=0.0, walk=0.0, angry=0.0, bite=0.0, stuck=0.0, l
     if angry > .2:
         c.drawLine(30, -28 + 4 * angry, 50, -22 - 2 * angry, P(line, stroke=5))
     c.restore()
+
+
+# ---------------------------------------------------------------- EP13 (wrong pipe)
+
+def _ep13_st(p, w):
+    """EP13: turn a gradient paint into a stroke paint."""
+    p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w); return p
+def ep13_epiglottis(c, x, y, s, T, ang=0.0, look=(0, 0), mood=0.0, laugh=0.0, lantern=1.0, wave=0.0, jiggle=0.0, seed=0, a=1.0):
+    """EP13 heroine: the epiglottis as a railway switch operator. A leaf-shaped rose flap hinged at (x, y),
+    pointing up at ang=0 (degrees, +90 = lying to the right). Conductor cap on the tip, brass lantern arm.
+    mood 0 calm -> 1 alarmed (O mouth, raised brows); laugh 0..1 (closed happy eyes, big open grin, shaking)."""
+    if a <= 0: return
+    c.save(); c.translate(x, y); c.rotate(ang + laugh * 4 * math.sin(T * 38)); c.scale(s, s)
+    sq = 1 + .05 * jiggle * math.sin(T * 22) + .03 * laugh * math.sin(T * 38 + 1)
+    c.scale(1 / sq, sq)
+    base, rim, line = hexc("#ff8fb5"), hexc("#ffe0ec"), hexc("#5a1030")
+    body = smooth_path([(-26, 14), (-46, -70), (-66, -160), (-62, -228), (-36, -266), (0, -276), (36, -266), (62, -228),
+                        (66, -160), (46, -70), (26, 14)])
+    contact_shadow(c, 0, 10, 90, 26, .25)
+    shaded(c, body, base, light=(-.5, -.6), rim=rim, rim_w=10, outline=line, ow=7)
+    # cartilage texture: soft veins
+    for k in (-1, 1):
+        c.drawPath(smooth_path([(0, 0), (k * 14, -70), (k * 26, -130)], closed=False), P(alpha(hexc("#e0607e"), .35), stroke=5))
+    c.drawPath(smooth_path([(0, 6), (0, -120)], closed=False), P(alpha(hexc("#e0607e"), .4), stroke=6))
+    # blush
+    for k in (-1, 1): c.drawOval(skia.Rect.MakeXYWH(k * 42 - 16, -158, 32, 16), P(alpha(hexc("#ff4f7f"), .45), blur=5))
+    # eyes / brows
+    ey, ex, er = -196, 24, 21
+    if laugh > .5:
+        for k in (-1, 1):
+            c.drawPath(smooth_path([(k * ex - 16, ey + 6), (k * ex, ey - 10), (k * ex + 16, ey + 6)], closed=False), P(line, stroke=7))
+    else:
+        for k in (-1, 1): eye(c, k * ex, ey, er, T, look=look, blink_seed=seed + k, iris=hexc("#7a2a12"))
+    bl = 10 * mood
+    for k in (-1, 1):
+        c.drawLine(k * ex - 14, ey - 34 - bl + (k * 4 * mood), k * ex + 14, ey - 34 - bl - (k * 4 * mood), P(line, stroke=6))
+    # mouth
+    my = -150
+    if laugh > .3:
+        m = skia.Path(); m.moveTo(-28, my - 6); m.cubicTo(-24, my + 34 * laugh, 24, my + 34 * laugh, 28, my - 6); m.close()
+        c.drawPath(m, P(hexc("#5a0c24"))); c.drawPath(m, P(line, stroke=5))
+        c.drawOval(skia.Rect.MakeXYWH(-12, my + 8 * laugh, 24, 12 * laugh), P(hexc("#ff6f8f")))
+    elif mood > .4:
+        c.drawOval(skia.Rect.MakeXYWH(-11 - 4 * mood, my - 8, 22 + 8 * mood, 18 + 14 * mood), P(hexc("#5a0c24")))
+    else:
+        c.drawPath(smooth_path([(-18, my - 4), (0, my + 8), (18, my - 4)], closed=False), P(line, stroke=6))
+    # conductor cap on the tip
+    crown = smooth_path([(-46, -252), (-50, -292), (-30, -312), (30, -312), (50, -292), (46, -252)])
+    shaded(c, crown, hexc("#27306a"), light=(-.4, -.6), rim=hexc("#7a8cff"), rim_w=6, outline=hexc("#0e1030"), ow=5)
+    c.drawRoundRect(skia.Rect.MakeLTRB(-58, -262, 58, -246), 8, 8, lin((0, -262), (0, -246), [hexc("#ffe38a"), hexc("#b07a1a")]))
+    c.drawRoundRect(skia.Rect.MakeLTRB(-58, -262, 58, -246), 8, 8, P(hexc("#3a2408"), stroke=3))
+    c.drawCircle(0, -286, 11, rad((-3, -290), 13, [hexc("#fff2b0"), hexc("#d8a22a"), hexc("#8a5a10")]))
+    # stubby arm + brass lantern (right side)
+    if lantern > 0:
+        sw_ = 18 * math.sin(T * 3 + seed) + wave * 40 * math.sin(T * 14)
+        hx, hy = 64, -120
+        lx, ly = hx + 46 * math.cos(math.radians(-30 + sw_)), hy + 46 * math.sin(math.radians(-30 + sw_))
+        c.drawLine(hx - 6, hy, lx, ly, P(line, stroke=24)); c.drawLine(hx - 6, hy, lx, ly, P(base, stroke=14))
+        c.drawCircle(lx, ly + 34, 46 * lantern, P(alpha(hexc("#ffcf5a"), .35 * lantern), blur=18))
+        c.drawLine(lx, ly, lx, ly + 12, P(hexc("#3a2408"), stroke=4))
+        body_l = skia.Rect.MakeLTRB(lx - 15, ly + 12, lx + 15, ly + 52)
+        c.drawRoundRect(body_l, 6, 6, rad((lx, ly + 32), 26, [hexc("#fff6c0"), hexc("#ffc23a")]))
+        c.drawRoundRect(body_l, 6, 6, P(hexc("#7a4a0a"), stroke=4))
+        c.drawRect(skia.Rect.MakeLTRB(lx - 19, ly + 6, lx + 19, ly + 14), P(hexc("#c08a22")))
+    c.restore()
+
+
+def ep13_crumb(c, x, y, s, T, rot=0.0, look=(0, 0), fear=0.0, happy=0.0, seed=0, shadow=True):
+    """EP13 crumb passenger: a golden bread crumb with crust patches, pores and a face. rot in degrees (it rolls)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if shadow: contact_shadow(c, 0, 62, 110, 24, .3)
+    c.save(); c.rotate(rot)
+    body = blob(0, 0, 64, 56, n=9, wob=.16, t=0.0, seed=seed + 3)
+    shaded(c, body, hexc("#f2b25a"), light=(-.4, -.6), rim=hexc("#fff0c0"), rim_w=8, outline=hexc("#4a2408"), ow=6)
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    r = rng(seed + 7)
+    for i in range(5):  # crust patches
+        a0 = r.uniform(0, 2 * math.pi); c.drawOval(skia.Rect.MakeXYWH(58 * math.cos(a0) - 30, 52 * math.sin(a0) - 18, 60, 36),
+                                                  P(alpha(hexc("#a8561a"), .75), blur=4))
+    for i in range(9):  # pores
+        px, py = r.uniform(-40, 40), r.uniform(-34, 34)
+        c.drawOval(skia.Rect.MakeXYWH(px, py, r.uniform(5, 10), r.uniform(4, 7)), P(alpha(hexc("#c4761e"), .7)))
+    c.restore(); c.restore()
+    # face stays upright (reads better while rolling)
+    for k in (-1, 1): eye(c, k * 19, -8, 13 + 3 * fear, T, look=look, blink_seed=seed + 2 * k, iris=hexc("#4a2a10"))
+    if fear > .4:
+        c.drawOval(skia.Rect.MakeXYWH(-8, 14, 16, 12 + 8 * fear), P(hexc("#4a1408")))
+        for k in (-1, 1): c.drawLine(k * 19 - 9, -30 - 6 * fear, k * 19 + 9, -30 - 6 * fear + k * 5, P(hexc("#4a2408"), stroke=4))
+    elif happy > .3:
+        m = skia.Path(); m.moveTo(-14, 14); m.cubicTo(-10, 32, 10, 32, 14, 14); m.close(); c.drawPath(m, P(hexc("#4a1408")))
+    else:
+        c.drawPath(smooth_path([(-10, 16), (0, 22), (10, 16)], closed=False), P(hexc("#4a2408"), stroke=4))
+    for k in (-1, 1): c.drawOval(skia.Rect.MakeXYWH(k * 34 - 9, 8, 18, 9), P(alpha(hexc("#ff6a4a"), .4), blur=3))
+    c.restore()
