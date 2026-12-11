@@ -145,7 +145,7 @@ def shot_D(c, T):
     with camera(c, z, 540, 1090, 0, sh[0] + whip(T, t0), sh[1] + 40):
         heist(c, T, gap, 0.0, pull=.6 + .4 * tug, strain=.4 + .6 * (1 - lvl), fear=.6 + .4 * (T > tc), look=(.3 * math.sin(T * 3), -.6),
               slook=(0, .4), squint=.25 * (T < TM["tighter"] + .3), mouth="smirk" if T < tc else "o", clam_lid=.5 * (1 - lvl) * (T < tc), seed=4)
-    a = seg(T, TM["holds"] - .25, TM["holds"]) * (1 - seg(T, tc + .5, tc + .8))
+    a = seg(T, TM["holds"] - .25, TM["holds"]) * (1 - seg(T, tc - .1, tc + .08))
     props.fatigue_meter(c, 540, 420, 1.1, T, lvl, label="MUSCLE", a=a)
     if T >= TM["tighter"] - .05:   # tug arrows (drawn): the arms heave up
         k = pop(T, TM["tighter"] - .05, .25, out_t=TM["L5"] - .1)
