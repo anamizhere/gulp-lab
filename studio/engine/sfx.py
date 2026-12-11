@@ -332,3 +332,51 @@ def ep11_trickle(d=1.4, seed=53):
     return norm(reverb(out, wet=.25), .75)
 
 LIB.update(sonar=ep11_sonar, glide=ep11_glide, trickle=ep11_trickle)
+
+# ---------------- EP12 (anteater eating contest): split-flap flutter, tongue flick-slurp, contest buzzer, ant bite, crowd cheer
+def ep12_flap(n=6, seed=1201, rate=28):
+    """signature: split-flap scoreboard flutter: n plastic flap clicks (bright transient + hollow knock) with slight timing jitter."""
+    r = np.random.default_rng(seed); d = n / rate + .08; out = np.zeros(int(d * SR), np.float32)
+    for i in range(n):
+        s = int((i / rate + .004 * r.random()) * SR)
+        clk = hp(noise(.008, seed + i), 2500) * env(int(.008 * SR), .0002, .002) * (.7 + .3 * r.random())
+        knock = np.sin(2 * np.pi * (900 + 200 * r.random()) * t_(.03)) * env(int(.03 * SR), .0005, .008) * .35
+        out[s:s + len(clk)] += clk; out[s:s + len(knock)] += knock.astype(np.float32)
+    return norm(reverb(out, .12, .3), .6)
+def ep12_flick(seed=1202):
+    """signature: tongue flick-slurp: quick wet 'thwip' out (rising noise band) + sticky smack + slurp back (falling band)."""
+    d = .32; x = noise(d, seed)
+    out_ = sweep_bp(x[:int(.09 * SR)], 900, 4200, q=4, steps=12) * env(int(.09 * SR), .003, .04)
+    smack = lp(noise(.03, seed + 1), 2500) * env(int(.03 * SR), .0004, .008) * 1.2
+    back = sweep_bp(x[int(.1 * SR):], 3000, 500, q=5, steps=16) * env(len(x) - int(.1 * SR), .01, .08) * .8
+    y = np.zeros(int(d * SR), np.float32); y[:len(out_)] += out_; s = int(.085 * SR); y[s:s + len(smack)] += smack
+    y[int(.1 * SR):int(.1 * SR) + len(back)] += back
+    return norm(y, .7)
+def ep12_buzzer(kind="win"):
+    """contest stinger: 'win' = bright brassy triad stab (detuned saws, fast attack); 'oops' = low two-tone buzzer."""
+    d = .55 if kind == "win" else .5; t = t_(d)
+    if kind == "win":
+        fs = [466.16, 587.33, 698.46, 932.33]   # Bb major
+        y = sum(((2 * ((t * f * (1 + k * .003)) % 1) - 1) for f in fs for k in (-1, 1)))
+        y = lp(y.astype(np.float32), 3500) * env(len(t), .008, .25, 2)
+    else:
+        y = (np.sign(np.sin(2 * np.pi * 110 * t)) * .6 + np.sign(np.sin(2 * np.pi * 116.5 * t)) * .6) * env(len(t), .005, .35, 1.5)
+        y = lp(y.astype(np.float32), 1800)
+    return norm(reverb(y.astype(np.float32), .2, .6), .8)
+def ep12_bite(seed=1203):
+    """tiny ant bite: two quick pinchy clicks + a squeak."""
+    y = np.zeros(int(.2 * SR), np.float32)
+    for i, s in enumerate((0, .045)):
+        k = bp(noise(.01, seed + i), 3000, 9000) * env(int(.01 * SR), .0002, .003); y[int(s * SR):int(s * SR) + len(k)] += k
+    sq = chirp(.08, 1800, 2600) * env(int(.08 * SR), .003, .03) * .4; y[int(.07 * SR):int(.07 * SR) + len(sq)] += sq
+    return norm(y, .6)
+def ep12_cheer(d=1.6, seed=1204):
+    """synthesised studio-crowd cheer: many band-passed noise 'voices' swelling and fading + a few whistles."""
+    r = np.random.default_rng(seed); n = int(d * SR); out = np.zeros(n, np.float32); t = t_(d)
+    for i in range(14):
+        f = 350 + 900 * r.random(); v = bp(noise(d, seed + i), f * .7, f * 1.4) * (.5 + .5 * np.sin(2 * np.pi * (3 + 4 * r.random()) * t + i))
+        out += v * env(n, .25 + .2 * r.random(), d * .5, 2)
+    for i in range(2):
+        w = chirp(.35, 1800 + 400 * i, 2600 + 300 * i) * env(int(.35 * SR), .02, .2) * .25; s = int((.2 + .4 * i) * SR); out[s:s + len(w)] += w
+    return norm(reverb(out, .3, .8), .6)
+LIB.update(ep12_flap=ep12_flap, ep12_flick=ep12_flick, ep12_buzzer=ep12_buzzer, ep12_bite=ep12_bite, ep12_cheer=ep12_cheer)

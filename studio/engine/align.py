@@ -32,5 +32,8 @@ def norm(t):
     t = re.sub(r"\b74\b", "seventy four", t)
     t = re.sub(r"\b180\b", "a hundred and eighty", t)          # EP11: Whisper writes the spoken number as digits
     t = re.sub(r"\b3\s*\.\s*5\b", "three and a half", t)         # EP10: 'three and a half percent' -> '3.5%' (also split '3' '.5')
+    t = re.sub(r"\b150\b", "a hundred and fifty", t)           # EP12: '150 times a minute'
+    t = re.sub(r"^\s*,?\s*000\b", "thousand", t)                # EP12: Whisper splits '30,000' into '30' + ',000'
+    t = re.sub(r"\b30\s*,\s*000\b", "thirty thousand", t)
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]
