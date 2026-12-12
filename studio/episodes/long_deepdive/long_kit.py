@@ -140,10 +140,10 @@ def flashlight(c, T, x, y, R, a=0.85, soft=.45):
 def mini(cid):
     """A tiny living resident drawn inside a display case (for the hall shots)."""
     def f(c, T=1.0):
-        if cid == "ch1": chars.pelican(c, 30, 120, .22, T, neck=.6, pouch=.4, water=.3)
+        if cid == "ch1": chars.pelican(c, 40, 150, .3, T, neck=.6, pouch=.5, water=.4)
         elif cid == "ch2": chars.frog_side(c, 20, 40, .32, T, look=(1, 0), throat=.3)
         elif cid == "ch3": chars.starfish(c, -60, 60, .38, T); chars.clam(c, 80, 90, .34, T)
-        elif cid == "ch4": chars.ep12_anteater(c, 0, 110, .26, T, look=(1, .2))
+        elif cid == "ch4": chars.ep12_anteater(c, 0, 120, .32, T, look=(1, .2))
         elif cid == "ch5": chars.ep14_swallower(c, 0, 0, .4, T, belly=.8, swim=.2)
         elif cid == "ch6": chars.ep16_heart(c, 0, 0, 80, T, beat=.5 + .5 * math.sin(T * 6), glow=.6)
     return f
@@ -253,3 +253,50 @@ def goo(c, x0, y0, x1, y1, T, k, thick=1.0, col=None, seed=0):
         r = rng(seed + i); ox = (r.random() - .5) * 60; sag = 30 + 50 * r.random()
         p = skia.Path(); p.moveTo(x0 + ox, y0); p.quadTo((x0 + x1) / 2 + ox, (y0 + y1) / 2 + sag * (1 + .2 * math.sin(T * 4 + i)), x1 + ox * .5, y1)
         c.drawPath(p, P(alpha(col, .55 * k), stroke=(3 + 7 * thick) * (1 - .3 * i / 4)))
+
+def vial(c, x, y, s, T, fill=.8, fat=0.0, n_fat=12, glow=0.0, a=1.0, seed=0):
+    """New prop: a stoppered blood vial; fat 0..1 adds rising golden fat droplets."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-50, -300, 100, 340), 48, 48))
+    contact_shadow(c, 0, 50, 140, 26, .35 * a)
+    if glow > 0: c.drawCircle(0, -130, 190, P(alpha(GOLD, .25 * glow * a), blur=40))
+    c.drawPath(body, P(alpha(hexc("#dff3ff"), .14 * a)))
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    lvl = 40 - 340 * fill
+    c.drawRect(skia.Rect.MakeLTRB(-60, lvl, 60, 50), lin((0, lvl), (0, 40), [alpha(hexc("#e0314a"), a), alpha(hexc("#7a0a1e"), a)]))
+    c.drawOval(skia.Rect.MakeXYWH(-50, lvl - 8, 100, 16), P(alpha(hexc("#ff6a7e"), a)))
+    for i in range(n_fat):
+        r_ = rng(seed + i); u = (r_.random() + T * (.08 + .05 * r_.random())) % 1
+        fy = lerp(30, lvl + 20, u); fx = (r_.random() - .5) * 60 + 6 * math.sin(T * 2 + i)
+        rr = (5 + 9 * r_.random()) * fat
+        if rr > .5 and fy > lvl:
+            c.drawCircle(fx, fy, rr, P(alpha(hexc("#ffd86a"), .95 * a))); c.drawCircle(fx - rr * .3, fy - rr * .3, rr * .35, P(alpha(skia.ColorWHITE, .7 * a)))
+    c.restore()
+    c.drawPath(body, P(alpha(skia.ColorWHITE, .85 * a), stroke=7))
+    c.drawLine(-28, -250, -28, -20, P(alpha(skia.ColorWHITE, .35 * a), stroke=10))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-60, -340, 120, 60), 14, 14), lin((0, -340), (0, -280), [alpha(hexc("#6a8aff"), a), alpha(hexc("#2a3a9a"), a)]))
+    c.restore()
+
+def jungle_bg(c, T, cam_x=0.0, blur=10, pal=None):
+    """New background: moonlit rainforest floor. Far trunks (blurred), mid ferns, foreground leaves; fireflies."""
+    pal = pal or dict(top=hexc("#04140e"), mid=hexc("#0b3324"), low=hexc("#020806"), moon=hexc("#bfffe0"), leaf=hexc("#0f4a2c"), floor=hexc("#1a1a0e"))
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .6, 1]))
+    c.drawCircle(1500 - cam_x * .05, 220, 110, P(alpha(pal["moon"], .25), blur=40))
+    with blurred(c, blur):
+        for i in range(9):
+            x = (i * 260 - cam_x * .3) % (W + 300) - 150; w_ = 60 + 30 * (i % 3)
+            c.drawRect(skia.Rect.MakeXYWH(x, 0, w_, H), lin((x, 0), (x + w_, 0), [shade(pal["mid"], -.2), shade(pal["mid"], -.5)]))
+        for i in range(14):
+            x = (i * 170 - cam_x * .55) % (W + 300) - 150
+            leaf = blob(x, 760 + 30 * (i % 2), 160, 60, n=10, wob=.2, t=T * .3, seed=i, rot=-20 + 12 * (i % 3))
+            c.drawPath(leaf, P(shade(pal["leaf"], .05 * (i % 3))))
+    c.drawRect(skia.Rect.MakeXYWH(0, 840, W, H - 840), lin((0, 840), (0, H), [shade(pal["floor"], .1), shade(pal["floor"], -.5)]))
+    for i in range(18):
+        r_ = rng(40 + i); x = (r_.random() * W + T * 12 * (r_.random() - .5)) % W; y = 200 + r_.random() * 600 + 30 * math.sin(T + i)
+        c.drawCircle(x, y, 4, P(alpha(hexc("#e8ff9a"), .5 + .5 * math.sin(T * 3 + i)), blur=3))
+
+def jungle_fg(c, T, cam_x=0.0):
+    for i in range(3):
+        x = (i * 820 - cam_x * 1.3) % (W + 600) - 300
+        leaf = blob(x, 1130, 320, 120, n=10, wob=.15, t=T * .4, seed=70 + i, rot=-10 + 20 * i)
+        with blurred(c, 6): c.drawPath(leaf, P(hexc("#06200f")))

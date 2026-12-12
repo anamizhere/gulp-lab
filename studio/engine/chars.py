@@ -2108,3 +2108,35 @@ def ep16_python(c, pts, w, T, bulge_u=0.45, bulge=0.0, xray=0.0, xwin=(0.12, 0.8
             c.drawPath(smooth_path([(ex - er * 1.3, ey - er * 1.1), (ex, ey - er * 1.5), (ex + er * 1.3, ey - er * 1.0)], closed=False), P(EP16_OUT, stroke=w * .07))
             c.drawCircle(ex - er * .3, ey + er * 1.6, er * .55, P(alpha(hexc("#ff8a7a"), .45), blur=er * .3))   # blush
         c.restore()
+
+# ---------------------------------------------------------------- LONG (Deep Dive): lab mouse
+def long_mouse(c, x, y, s, T, look=(1, 0), facing=1, sniff=1.0, heart=0.0, heart_k=0.0, seed=0):
+    """Small white lab mouse, side view facing +x (facing=-1 mirrors). Anchor (x, y) = ground under the body; s=1 ~ 300 px nose-to-rump.
+    heart>0 shows a see-through chest with a beating heart scaled by (1 + heart_k)."""
+    c.save(); c.translate(x, y); c.scale(s * facing, s)
+    contact_shadow(c, 0, 4, 260, 30, .35)
+    tail = smooth_path([(-120, -40), (-190, -20 + 10 * math.sin(T * 3 + seed)), (-260, -60 + 16 * math.sin(T * 2.4 + seed)), (-320, -30)], closed=False)
+    c.drawPath(tail, P(hexc("#c97a86"), stroke=12)); c.drawPath(tail, P(hexc("#f3b5bd"), stroke=7))
+    body = blob(-10, -80, 140, 82, n=14, wob=.04, t=T, seed=seed + 3)
+    shaded(c, body, hexc("#f4f1ee"), light=(-.3, -.7), rim=hexc("#bfe6ff"), rim_w=8, outline=hexc("#5a5068"), ow=6)
+    for fx in (-70, 60):   # feet
+        c.drawOval(skia.Rect.MakeXYWH(fx - 22, -14, 44, 16), P(hexc("#f3b5bd"))); c.drawOval(skia.Rect.MakeXYWH(fx - 22, -14, 44, 16), P(hexc("#5a5068"), stroke=4))
+    sn = 4 * math.sin(T * 14) * sniff
+    head = blob(118, -110 + sn * .3, 78, 62, n=12, wob=.04, t=T, seed=seed + 5, rot=-12)
+    shaded(c, head, hexc("#f7f4f1"), light=(-.3, -.7), rim=hexc("#bfe6ff"), rim_w=7, outline=hexc("#5a5068"), ow=6)
+    for ex_, ey_, r_ in ((92, -176, 34), (40, -170, 30)):   # ears
+        c.drawCircle(ex_, ey_, r_, P(hexc("#f7f4f1"))); c.drawCircle(ex_, ey_, r_ * .62, P(hexc("#f6a7b3"))); c.drawCircle(ex_, ey_, r_, P(hexc("#5a5068"), stroke=5))
+    c.drawCircle(196, -104 + sn * .3, 12, P(hexc("#ff7f91")))
+    for k in (-1, 1):   # whiskers
+        c.drawLine(186, -100, 250, -100 + k * 18 + sn, P(alpha(hexc("#5a5068"), .7), stroke=2.5))
+    eye(c, 140, -124, 15, T, look=look, blink_seed=seed + 2, iris=hexc("#d2425a"))
+    c.drawCircle(124, -92, 12, P(alpha(hexc("#ff8a9a"), .45), blur=4))
+    if heart > 0:
+        c.drawCircle(20, -84, 58, P(alpha(hexc("#1b2a48"), .55 * heart)))
+        c.drawCircle(20, -84, 58, P(alpha(hexc("#7ff0ff"), .9 * heart), stroke=4))
+        b = 1 + .08 * max(0, math.sin(T * 9))
+        hp = skia.Path(); r = 22 * (1 + heart_k) * b
+        hp.moveTo(20, -84 + r * .9); hp.cubicTo(20 - r * 1.6, -84 - r * .2, 20 - r * .6, -84 - r * 1.3, 20, -84 - r * .4)
+        hp.cubicTo(20 + r * .6, -84 - r * 1.3, 20 + r * 1.6, -84 - r * .2, 20, -84 + r * .9); hp.close()
+        c.drawPath(hp, P(alpha(hexc("#ff3b5c"), heart))); c.drawPath(hp, P(alpha(hexc("#7a0a22"), heart), stroke=3))
+    c.restore()
