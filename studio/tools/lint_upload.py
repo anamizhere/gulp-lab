@@ -1,6 +1,6 @@
 """Lint an upload package (out/<ep>_upload.md). Fails on placeholders, bad title, hashtag/tag counts, missing sources.
 Package format: sections '## Title', '## Description' (fenced), '## Tags' (comma list), '## Settings', '## Pinned comment', '## Publish'."""
-import re, sys, json
+import re, sys, json, os
 BAD = ["SOURCES_TO_ADD", "two sentences", "TODO", "TBD", "<add", "lorem", "PLACEHOLDER"]
 
 def parse(path):
@@ -25,7 +25,13 @@ def check(path):
     if "<" in desc or ">" in desc: errs.append("angle bracket in description (YouTube rejects)")
     tags_h = re.findall(r"#\w+", desc)
     if not 6 <= len(tags_h) <= 8: errs.append(f"{len(tags_h)} hashtags (want 6-8)")
-    if "#shorts" not in [h.lower() for h in tags_h]: errs.append("no #shorts")
+    long_form = os.path.basename(path).startswith("long_")
+    if long_form:   # LONG videos: no #shorts; YouTube chapters (first 0:00, >=3 chapters, each >=10 s, ascending)
+        if "#shorts" in [h.lower() for h in tags_h]: errs.append("#shorts on a long video")
+        ts = [int(m.group(1)) * 60 + int(m.group(2)) for m in re.finditer(r"^(\d+):(\d\d) ", desc, re.M)]
+        if len(ts) < 3 or ts[0] != 0: errs.append("chapters: need >=3, first at 0:00")
+        if any(b - a < 10 for a, b in zip(ts, ts[1:])): errs.append("chapters: each must be >=10 s")
+    elif "#shorts" not in [h.lower() for h in tags_h]: errs.append("no #shorts")
     links = re.findall(r"https?://\S+", desc)
     if len(links) < 2: errs.append(f"{len(links)} source links (want >=2)")
     if "Sources" not in desc: errs.append("no 'Sources:' line")

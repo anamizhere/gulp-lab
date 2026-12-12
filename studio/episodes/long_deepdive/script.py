@@ -97,3 +97,11 @@ Vary pitch and energy like real speech; no repeated melody at line ends. Numbers
 'forty percent', 'thirty thousand', 'eighty-six centimetre'). The word 'gulp' is soft and playful, never shouted.
 Breathe naturally. Stay warm and human throughout; hushed moments are quieter, not slower."""
 TAGS_DEFAULT = "warm, natural"
+
+UNIQUE = dict(format="Long-form museum night tour: 6 exhibits as chapters (16:9), cold open + outro question",
+              persona="night-shift museum guide on a private after-hours tour of the Hall of Impossible Gulps",
+              palette="moonlit museum navy + brass/gold, each exhibit its own habitat palette",
+              music="night-hall celesta + strings theme (D minor 72 bpm) framing six exhibit compositions (guitar/flute, marimba/clarinet, pizzicato/vibes, kalimba/bass, pads/piano, marimba/cello)",
+              signature_sfx="marble footsteps echoing in a big hall + glass display-case chime + celesta GULP sting",
+              structure="cold open inside a glass case -> pull out to the hall -> title -> 6 x (footsteps, brass plaque, push into the glass, exhibit) -> outro roll call + question",
+              new_chars="museum hall, display case with living miniatures, brass plaque, flashlight, lab mouse, blood vial, jungle floor, heat meter, stopwatch, gallon jug, seawater canal X-ray, scent ribbons, altitude bracket, saliva strands")
