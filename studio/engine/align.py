@@ -25,7 +25,7 @@ def words(wav, prompt=None):
     return out
 
 import re
-NUM = {"60": "sixty", "11": "eleven", "3": "three", "0": "zero", "30": "thirty", "5": "five", "2": "two", "1": "one", "10": "ten", "20": "twenty"}
+NUM = {"60": "sixty", "11": "eleven", "3": "three", "0": "zero", "30": "thirty", "5": "five", "2": "two", "1": "one", "10": "ten", "20": "twenty", "40": "forty"}
 def norm(t):
     t = t.lower().replace("slow -mo", "slowmo").replace("slo-mo", "slowmo").replace("slow-mo", "slowmo").replace("slo -mo", "slowmo").replace("slow mo", "slowmo")
     t = re.sub(r"\bx\s*-?\s*rays?\b", "xray", t).replace("%", " percent")
@@ -35,6 +35,7 @@ def norm(t):
     t = re.sub(r"\b150\b", "a hundred and fifty", t)           # EP12: '150 times a minute'
     t = re.sub(r"^\s*,?\s*000\b", "thousand", t)                # EP12: Whisper splits '30,000' into '30' + ',000'
     t = re.sub(r"\b30\s*,\s*000\b", "thirty thousand", t)
-    t = re.sub(r"\bgray\b", "grey", t)                          # EP15: Whisper uses the US spelling of 'grey'
+    t = re.sub(r"\bgray\b", "grey", t)
+    t = re.sub(r"\b(op|gup|golp)\b", "gulp", t)                  # Whisper sometimes hears a short "Gulp!" as "Op"                          # EP15: Whisper uses the US spelling of 'grey'
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]
