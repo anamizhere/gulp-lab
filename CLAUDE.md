@@ -229,6 +229,7 @@ It appends one line per video to `studio/ANALYTICS.md`, plus one lesson.
   - Give 3 options (recommended first), plus a searchable fallback. The searchable phrase goes in the description's first line and the tags.
 - **Description:** line 1 = the keyword question; 2 sentences; `Sources:` + 2–5 real links; then **6–8 hashtags**.
   - #shorts + 2 topic + 3–5 niche, researched from the hashtags top videos on that topic use. Never more than 15.
+  - **Owner, 12 Dec:** do real web research before writing the package (network is open): check which titles, keywords and hashtags top Shorts on the topic use now, and pick **at least 6 trending hashtags that fit**. Use real keywords in the title, description first line and tags (SEO), and keep the title true.
 - **Tags:** 8–12 (main keyword, variants, 1 misspelling, topic, niche, "gulp lab").
 - **Settings:** category **Entertainment (24)** · language English · altered content **No** (code-drawn + TTS) · made for kids **No** · pinned question comment.
 - **Publish slot:** the calendar date at 14:00 UTC. Shorts that come from a long video go public **after** it.
