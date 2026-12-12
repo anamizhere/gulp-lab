@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 12 Dec on contact sheets of the final take (END 34.3 s). Frame 0: tongue mid-flick into the mound hole (flick at 2.5/s, extension 0.75 and moving out), ants stuck on it; anteater face + snout + tongue + mound fill ~75% of the frame; hook 'NO TEETH!' (2 words, y=470) fades 2.0-2.3 s. Re-hooks (max gap ~3 s): 1.7 scoreboard rolls a whole day 0->30,000, 3.2 '?', 3.9 whip-pan to the contest stage, 8.4 secret-weapon '?', 9.0 tongue unrolls along the tape, 10.6 '60 cm' slam + red ring/arrow, 11.4 flick meter to 150 /MIN, 14.9 red ring on the ant-loaded tongue, 17.1 twist buzzer, 18.4 OUCH (ants bite back), 19.8 1:00 game clock, 21.3 tick: nest left standing, 22.2 next-nest whip-pan montage, 25.9 GULP-CAM stomach, 28.4 GRIND, 30.5 30,000 + confetti, 31.6 GULP! + sting, 32.3 board flips back to 0 -> loop. Twist ('But wait... the ants bite back!' -> leaves after about a minute, nest standing) at 17.1-21.3 s (50-62%); second reveal (stomach does the chewing) at 75%. CAPTIONS=False; on-screen English limited to the hook, scoreboard digits, 60 cm, 150 / MIN, OUCH!, 1:00, GULP-CAM, GRIND, GULP!. Safe zones: scoreboard top edge y=247 (>150), lower position bottom y=1483 (<1500), right edge x=852; flick meter/clock/'?' above y=900; tooth icon right edge ~877 and GULP!/60 cm baselines above y=1500. Every claim has 2 sources in SOURCES.md (30,000/day uses the lower of 30-35k). Format eating contest (game-show scoreboard) vs EP11 GULP-CAM POV; counter family used once before (EP08) -> 2 in 10. New: giant anteater, worker ant, tongue, termite mound, split-flap scoreboard, flick meter, game clock, tape, stomach grinder, savanna stage bg, confetti, tick."
+}

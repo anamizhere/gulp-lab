@@ -2,7 +2,7 @@
 slap bass + warm pad + muted clap), GULP sting, SFX cues synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 8.6, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 7.0, 8.0
 PEAK_CEIL_DB = -1.5      # headroom for AAC/true-peak overshoot (GULP + confetti stack)
 
 def _t(TL):

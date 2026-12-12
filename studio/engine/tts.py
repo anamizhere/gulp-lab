@@ -99,6 +99,15 @@ def director_prompt(S):
             "\nRead ONLY the transcript below. Never read headings, notes or bracketed tags aloud." +
             "\n\n#### TRANSCRIPT\n" + "\n".join(lines))
 
+def _cap_check(model):
+    """Optional hard cap on TTS HTTP requests (all models, retries included): set GULP_TTS_CAP=<n> and GULP_TTS_LOG=<file>.
+    Each request appends one line to the log; once n lines exist, no further request is sent."""
+    cap, log = os.environ.get("GULP_TTS_CAP"), os.environ.get("GULP_TTS_LOG")
+    if not cap or not log: return
+    n = sum(1 for _ in open(log)) if os.path.exists(log) else 0
+    if n >= int(cap): raise RuntimeError(f"TTS request cap reached ({n}/{cap})")
+    with open(log, "a") as f: f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {model}\n")
+
 def gemini_raw(prompt, voice, out_wav, models=TTS_MODELS, temperature=1.0):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "temperature": temperature,
@@ -106,6 +115,7 @@ def gemini_raw(prompt, voice, out_wav, models=TTS_MODELS, temperature=1.0):
     last = None
     for model in models:
         for a in range(3):
+            _cap_check(model)
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": _key()}, json=body, timeout=240)
             if r.status_code == 200:
