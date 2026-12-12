@@ -79,7 +79,7 @@ def cues(TL):
     add(wf("L3", "flap"), "boing", -16, -.3, f=380)
     add(L["L4"] - .05, "xray", -10, 0, d=.6)                                       # GULP-CAM on
     add(wf("L4", "swallow") + .02, "ep13_switch", -3, -.3)
-    add(wf("L4", "swings") + .1, "whoosh", -16, .1, d=.5, up=False)
+    add(wf("L4", "covers") + .1, "whoosh", -16, .1, d=.5, up=False)
     add(wf("L5", "breathing"), "freeze", -12)
     add(wf("L5", "safe"), "ding", -8, .3, f=1568)
     add(wf("L6", "tonight") - .05, "slam", -10)                                    # melodrama thunder
@@ -90,7 +90,7 @@ def cues(TL):
     add(wf("L8", "wrong"), "marker", -12, -.3, d=.35); add(wf("L8", "wrong") + .05, "boing", -14, -.3, f=220)
     add(wf("L9", "alarm") - .1, "ep13_bell", -6, .4, d=1.4)                        # signature: signal-box alarm bell
     c = wf("L9", "cough"); add(c - .03, "ep13_cough", -2, -.2); add(c, "slam", -12)
-    add(wf("L9", "shoots"), "whoosh", -10, 0, d=.5, up=True)
+    add(wf("L9", "fires"), "whoosh", -10, 0, d=.5, up=True)
     add(wf("L10", "track") - .1, "ep13_switch", -6, -.3)
     gp = wf("L10", "gulp"); add(gp - .03, "gulp", -4); add(gp - .03, sting(), -6.5)
     add(wf("L11", "hundreds"), "slam", -10); add(wf("L11", "hundreds") + .02, "pop", -8, 0, f=600)

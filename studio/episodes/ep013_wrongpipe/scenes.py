@@ -34,7 +34,7 @@ def setup(ctx):
         return hits[k] if len(hits) > k else L[lid]["s"]
     END = TL["end"]
     TM.update(END=END, **{k: v["s"] for k, v in L.items()}, **{k + "e": v["e"] for k, v in L.items()})
-    TM["tunnels"] = wfind("L1", "tunnels"); TM["trapdoor"] = wfind("L1", "trapdoor"); TM["which"] = wfind("L1", "which")
+    TM["tunnels"] = wfind("L1", "tunnels"); TM["trapdoor"] = wfind("L1", "trap"); TM["which"] = wfind("L1", "which")
     TM["air"] = wfind("L2", "^air"); TM["food2"] = wfind("L2", "food"); TM["hallway"] = wfind("L2", "hallway")
     TM["fork"] = wfind("L3", "fork"); TM["epi"] = wfind("L3", "epiglottis"); TM["flap"] = wfind("L3", "flap")
     TM["swallow"] = wfind("L4", "swallow"); TM["swings"] = wfind("L4", "swings"); TM["covers"] = wfind("L4", "covers")
@@ -42,7 +42,7 @@ def setup(ctx):
     TM["tonight"] = wfind("L6", "tonight"); TM["joke"] = wfind("L6", "joke")
     TM["laugh"] = wfind("L7", "laugh"); TM["late"] = wfind("L7", "late"); TM["beat"] = wfind("L7", "beat")
     TM["wrong"] = wfind("L8", "wrong"); TM["tunnel8"] = wfind("L8", "tunnel")
-    TM["alarm"] = wfind("L9", "alarm"); TM["cough"] = wfind("L9", "cough"); TM["shoots"] = wfind("L9", "shoots")
+    TM["alarm"] = wfind("L9", "alarm"); TM["cough"] = wfind("L9", "cough"); TM["shoots"] = wfind("L9", "fires")
     TM["track"] = wfind("L10", "track"); TM["gulp"] = wfind("L10", "gulp")
     TM["hundreds"] = wfind("L11", "hundreds"); TM["next"] = wfind("L12", "next")
     TM["loop"] = TM["L12"] - 0.1             # the closing shot IS shot A at negative time -> seamless loop
