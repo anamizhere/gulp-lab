@@ -105,7 +105,7 @@ def display_case(c, x, y, s, T, glow=1.0, seed=0, draw_inside=None, plaque=None,
     c.drawPath(g, P(alpha(skia.ColorWHITE, .10 * glass)))
     c.drawRect(box, P(hexc("#b08a4a"), stroke=8))
     c.drawRect(skia.Rect.MakeXYWH(-210, -512, 420, 16), lin((0, -512), (0, -496), [hexc("#d9b26a"), hexc("#7a5a2a")]))
-    if plaque: brass_plaque(c, 0, -85, .55, T, plaque[0], plaque[1], k=plaque_k)
+    if plaque: brass_plaque(c, 0, -85, .78, T, plaque[0], plaque[1], k=plaque_k)
     c.restore()
 
 def brass_plaque(c, x, y, s, T, num, title, k=1.0):
@@ -179,3 +179,77 @@ def title_card(c, T, t0, t1):
         text(c, "IMPOSSIBLE", 0, -10, 150, fill=skia.ColorWHITE); text(c, "GULPS", 0, 140, 170, fill=YEL)
         c.restore()
     flash(c, T, t1 - .1, .25, peak=.6)
+
+# ------------------------------------------------------------------ reuse of earlier episodes' pure shot helpers (re-framed for 16:9)
+_LEG = {}
+def legacy(ep):
+    """Import an earlier episode's scenes.py (pure helper functions) once. Under GULP_FMT=16x9 its W/H are 1920x1080."""
+    if ep not in _LEG:
+        import importlib.util, os, sys
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ep)
+        sys.path.insert(0, d)
+        spec = importlib.util.spec_from_file_location(f"legacy_{ep}", os.path.join(d, "scenes.py"))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); _LEG[ep] = m
+    return _LEG[ep]
+
+def jug(c, x, y, s, T, fill=1.0, a=1.0, label=None, col=None):
+    """New prop: a gallon jug (bottom-centre x, y) filling with sea water."""
+    col = col or hexc("#3ab7e8")
+    c.save(); c.translate(x, y); c.scale(s, s)
+    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-80, -200, 160, 200), 34, 34))
+    neck = skia.Rect.MakeXYWH(-30, -250, 60, 56)
+    contact_shadow(c, 0, 4, 170, 26, .35 * a)
+    c.drawPath(body, P(alpha(hexc("#dff3ff"), .18 * a)))
+    if fill > 0:
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        lvl = -200 * fill; wob = 6 * math.sin(T * 5) * (1 - fill * .5)
+        wp = skia.Path(); wp.moveTo(-90, lvl + wob); wp.quadTo(0, lvl - wob, 90, lvl + wob); wp.lineTo(90, 10); wp.lineTo(-90, 10); wp.close()
+        c.drawPath(wp, wp_paint(col, lvl, a))
+        c.restore()
+    c.drawRect(neck, P(alpha(hexc("#dff3ff"), .25 * a)))
+    c.drawPath(body, P(alpha(skia.ColorWHITE, .85 * a), stroke=7)); c.drawRect(neck, P(alpha(skia.ColorWHITE, .85 * a), stroke=6))
+    c.drawRect(skia.Rect.MakeXYWH(-36, -270, 72, 22), P(alpha(hexc("#ff7b54"), a)))
+    c.drawLine(-50, -170, -50, -40, P(alpha(skia.ColorWHITE, .35 * a), stroke=10))
+    c.restore()
+    if label: text(c, label, x, y + 70 * s, 54 * s, a=a)
+
+def wp_paint(col, lvl, a):
+    p = skia.Paint(AntiAlias=True); p.setShader(skia.GradientShader.MakeLinear([(0, lvl), (0, 0)], [alpha(shade(col, .2), .95 * a), alpha(shade(col, -.35), .95 * a)]))
+    return p
+
+def altitude(c, x, y0, y1, T, t0, lab="60 FT", a=1.0):
+    """New prop: dashed altitude bracket from the bird (y0) down to the sea (y1), label pops."""
+    k = ease_out(seg(T, t0, t0 + .5))
+    if k <= 0: return
+    ye = lerp(y0, y1, k)
+    p = P(alpha(skia.ColorWHITE, .85 * a), stroke=6); p.setPathEffect(skia.DashPathEffect.Make([22, 16], -T * 60))
+    c.drawLine(x, y0, x, ye, p)
+    for yy in (y0, ye): c.drawLine(x - 26, yy, x + 26, yy, P(alpha(skia.ColorWHITE, .9 * a), stroke=7))
+    tag(c, lab, x + 150, (y0 + y1) / 2, 64, T, t0 + .25, a=a)
+
+def stopwatch(c, x, y, R, T, k, a=1.0, readout=None):
+    """New prop: chrome stopwatch, hand sweeps k (0..1 of a turn), optional readout below."""
+    c.save(); c.translate(x, y)
+    contact_shadow(c, 0, R * 1.05, R * 1.6, R * .25, .3 * a)
+    c.drawRect(skia.Rect.MakeXYWH(-R * .18, -R * 1.32, R * .36, R * .26), P(alpha(hexc("#c9ccd6"), a)))
+    c.drawCircle(0, 0, R * 1.08, lin((0, -R), (0, R), [alpha(hexc("#f1f3f8"), a), alpha(hexc("#7d8494"), a)]))
+    c.drawCircle(0, 0, R * .9, rad((-R * .3, -R * .3), R * 1.3, [alpha(hexc("#ffffff"), a), alpha(hexc("#d8deea"), a)]))
+    for i in range(60):
+        ang = i / 60 * 2 * math.pi; L = R * (.14 if i % 5 == 0 else .07)
+        c.drawLine(math.sin(ang) * (R * .86 - L), -math.cos(ang) * (R * .86 - L), math.sin(ang) * R * .86, -math.cos(ang) * R * .86,
+                   P(alpha(INK, a), stroke=R * (.03 if i % 5 == 0 else .015)))
+    sweep = skia.Path(); sweep.moveTo(0, 0); sweep.arcTo(skia.Rect.MakeXYWH(-R * .8, -R * .8, R * 1.6, R * 1.6), -90, 360 * k, False); sweep.close()
+    c.drawPath(sweep, P(alpha(RED, .25 * a)))
+    ang = k * 2 * math.pi
+    c.drawLine(0, 0, math.sin(ang) * R * .78, -math.cos(ang) * R * .78, P(alpha(RED, a), stroke=R * .05))
+    c.drawCircle(0, 0, R * .07, P(alpha(INK, a)))
+    c.restore()
+    if readout: text(c, readout, x, y + R * 1.6, R * .55, fill=YEL, a=a)
+
+def goo(c, x0, y0, x1, y1, T, k, thick=1.0, col=None, seed=0):
+    """New prop: stretchy saliva strands between two points (k 0..1 = how stringy/thick)."""
+    col = col or hexc("#e9fbff")
+    for i in range(4):
+        r = rng(seed + i); ox = (r.random() - .5) * 60; sag = 30 + 50 * r.random()
+        p = skia.Path(); p.moveTo(x0 + ox, y0); p.quadTo((x0 + x1) / 2 + ox, (y0 + y1) / 2 + sag * (1 + .2 * math.sin(T * 4 + i)), x1 + ox * .5, y1)
+        c.drawPath(p, P(alpha(col, .55 * k), stroke=(3 + 7 * thick) * (1 - .3 * i / 4)))
