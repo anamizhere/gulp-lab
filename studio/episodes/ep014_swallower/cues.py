@@ -2,7 +2,7 @@
 GULP-CAM section adds a soft pulsing bass), new GULP sting, SFX cues synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, -3.2, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 2.0, 8.0
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
@@ -85,8 +85,8 @@ def cues(TL):
     add(wf("L8", "digest"), "squelch", -12, 0, d=.5)
     add(wf("L9", "spoils") - .05, "ep14_burble", -6, -.2, d=1.4)        # signature: gas burble
     add(wf("L9", "gas") - .05, "pop", -11, -.4, f=820)
-    add(wf("L9", "floats") - .1, "whoosh", -10, 0, d=1.1, up=True)
-    add(wf("L9", "floats") + .2, "ep14_burble", -12, .2, n=6, d=1.0)
+    add(wf("L9", "floats") - .1, "whoosh", -17, 0, d=1.1, up=True)
+    add(L["L9e"] if "L9e" in L else wf("L9", "up") + .3, "ep14_burble", -16, .2, n=6, d=1.0)
     add(wf("L9", "up"), "marker", -15, .4, d=.3)
     add(L["L10"] - .1, "whoosh", -10, 0, d=.5)
     add(wf("L10", "found"), "stamp", -6, .3)                            # 2007 stamp

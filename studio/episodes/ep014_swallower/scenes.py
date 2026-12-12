@@ -121,8 +121,8 @@ def shot_A(c, T):
     if T >= 0:
         cx, cy = to_screen(x, y, s, rot, -20, 300)
         if TM["twice"] - .2 < T < TM["L2"]:
-            red_arrow(c, cx + 430, cy - 330, cx + 250, cy - 120, T, TM["twice"] - .15)
-            times_label(c, T, TM["twice"], "×2", cx + 330, cy - 380, 210, out_t=TM["L2"] - .25)
+            red_arrow(c, 830, 1300, 740, 1210, T, TM["twice"] - .15)
+            times_label(c, T, TM["twice"], "×2", 800, 1450, 210, out_t=TM["L2"] - .25)
     if T >= -0.3: hook(c, T)
 
 # ---------------------------------------------------------------- B: meet the swallower (slim, before) + ruler
@@ -178,7 +178,7 @@ def shot_D(c, T):
     t0 = TM["L4"]
     props.ep14_abyss_bg(c, T, PAL_C, blur=14)
     s = 2.5; x, y = 180, 980
-    slide = ease_io(seg(T, TM["L4"] + .1, TM["L5"]))
+    slide = ease_io(seg(T, TM["L4"], TM["fold"] + .6))
     fold = ease_out(seg(T, TM["fold"] - .1, TM["fold"] + .35))
     with camera(c, 1.0 + .04 * smooth(seg(T, t0, TM["L5"])), W / 2, H / 2):
         # prey tail slides into the mouth from the right (drawn behind the head)
