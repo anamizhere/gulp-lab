@@ -1,0 +1,157 @@
+# Gulp Lab: production manager handover
+
+Written 12 Dec 2026, about 09:30 UTC, by the production manager session (`session_01DDSHnTvCiAxYkxQfCRaZrc`).
+A new Claude Code session that takes over coordination should **read this file first**, then `CLAUDE.md` (the full production manual).
+
+---
+
+## 1. What this project is
+
+- **Gulp Lab** (`@gulplab`) is a YouTube Shorts channel built on one idea: *something gets gulped, and we show you how*.
+- Every video is made by code in `studio/`, with no stock footage, AI images or downloaded audio:
+  - **Picture:** drawn with Skia.
+  - **Music:** MIDI rendered through FluidSynth.
+  - **Sound effects:** synthesised.
+  - **Voice:** Gemini TTS voice `Laomedeia`.
+- `CLAUDE.md` is the production manual. It holds the specs, story engine, visual and sound standard, QA checklist (§11), upload package (§13) and every owner decision.
+- `audit/CALENDAR_30_DAYS.md` is the 30-day plan, one block per episode.
+- `.claude/skills/new-episode/SKILL.md` is the step-by-step checklist an episode session follows.
+
+## 2. How a video is made (summary; details in CLAUDE.md §9–§11)
+
+Each episode gets **its own Claude Code session** (one episode per session), which works in `studio/episodes/epNNN_slug/`:
+
+1. Fact-check and write `SOURCES.md`, with two reputable sources per claim.
+2. Write `script.py`:
+   - 65–95 words; around 80 is safer for length.
+   - A persona, scene and director's notes, plus a `UNIQUE` card that differs from the previous episode in every field.
+3. Build new characters and props in `engine/chars.py` and `engine/props.py`, look at a test sheet (`tools/charsheet_epNNN.py`), then write the scenes, music, sound effects and cues.
+4. Record the voice:
+   - Run `GULP_KEY=<assigned key> python studio/build.py <ep> takes 4`, or `tools/takes_capped.py <ep> 4 --cap 5` to hard-cap the number of requests.
+   - Each take is checked by Whisper and scored by a Gemini judge, and the best take wins.
+5. Run the remaining steps in order:
+   - `timeline`
+   - contact sheet
+   - `audio --report` (voice 12–14 dB over the music)
+   - `listen` (every score ≥8)
+   - `render`, then `mux`
+   - loop check, `thumb`, `lint`
+   - `tools/qa.py`
+6. **On QA PASS**, upload with `tools/yt_upload.py`:
+   - private + `publishAt` at the calendar slot (14:00 UTC), with the right playlist;
+   - read it back to verify;
+   - write `studio/out/<ep>_youtube.json`.
+7. Update CLAUDE.md §0 and `studio/TOPICS.md`, push to `main`, and message the manager with the video ID and QA result.
+8. The **manager** then moves the episode's follow-up tasks into its own session and archives the episode session. The follow-ups are the comment post at publish time +10 min, and stats at 48 h and 7 days via `tools/yt_report.py`.
+
+### Hard owner rules (also in CLAUDE.md "Owner decisions")
+- **No word-by-word narration captions on screen**, ever. YouTube auto-dubbing is on in 21 languages. Only a few English labels, numbers or a hook of 5 words or fewer.
+- **Owner pre-approves anything that passes §11 QA:** schedule it directly; the owner does not need to listen.
+- Never publish below the quality bar. Slip the date instead.
+- Gemini keys `GEMINI_API_KEY_2/_3/_4` (owner-instructed):
+  - **one key per session**, assigned by the manager;
+  - **at most 10 TTS requests per model per day per key**, shared by at most 2 sessions at 5 each;
+  - never switch keys after a 429.
+- The Gemini quota day resets at **08:00 UTC** (midnight Pacific), so voice slots are booked from 08:15 UTC.
+- **12 Dec 2026 owner rule:** finish only the episodes already started (EP13, EP15, EP16). **Do NOT start EP17, LONG or any new video until the owner says "resume".** Do not archive unfinished sessions either.
+
+### Lessons learned (pass these to every new episode session)
+- **Takes run long.** Gemini leaves many short pauses, so a 90-word script gives 37–45 s. Aim for **about 80 words** and put firm pace notes in `NOTES` ("must fit in 27 s, pauses under a quarter second"). The length gate is 34.5 s.
+- **Showy personas** such as a game-show host score naturalness 7 in the final mix. Calmer deliveries pass, for example a late-night host or a hushed naturalist.
+- **Stage directions get performed literally:** "Cough!" was voiced as a real cough. Narrate the action instead.
+- **Whisper spelling mismatches:**
+  - "grey" comes back as "gray", "180" as digits, "Gulp" as "Op".
+  - Add mappings in `engine/align.py` `norm()`; "gray"→"grey" and "180" are already there.
+- **Fallbacks count against the cap.** `gemini_raw` retries 5xx errors and falls back to other models, so cap the total HTTP requests with `tools/takes_capped.py`.
+- **Format limits:**
+  - GULP-CAM POV is used up for this 10-episode window (EP07, EP11).
+  - Transformation is EP15's format, so EP16 must not use it back-to-back.
+- **The shared Claude usage limit is the main bottleneck.** Gulp, Wobble Parade and EconFable share it.
+  - Restart sessions **two at a time**; restarting six at once used it up in minutes.
+  - Keep turns and outputs small.
+
+## 3. Status of every episode (12 Dec, about 09:30 UTC)
+
+| Ep | Topic / format | Slot (14:00 UTC) | State | Video ID |
+|---|---|---|---|---|
+| EP06 | pelican / slow-mo replay | Sat 12 Dec | scheduled (captions burned in; owner said leave it) | `_zF3noLnSqY` |
+| EP07 | frog / GULP-CAM X-ray | Tue 15 Dec | scheduled | `2YAOB459Be4` |
+| EP08 | Venus flytrap / countdown | Thu 17 Dec | scheduled | `In-X0W7H3aM` |
+| EP09 | starfish / heist | Sat 19 Dec | scheduled | `5e0JzanfWTg` |
+| EP10 | seawater / versus race | Tue 22 Dec | scheduled | `MMgH1kxG658` |
+| EP11 | water journey / GULP-CAM POV | Thu 24 Dec | scheduled | `1p1pxueeqqQ` |
+| EP12 | anteater / eating-contest counter | Sat 26 Dec | scheduled | `wgwKbDh4QrE` |
+| EP13 | wrong pipe / character drama | Tue 29 Dec | **in progress**: everything built; voice retake 13 Dec 08:16 UTC, key `_2`, at most 4 requests (script v3, 81 words) | n/a |
+| EP14 | black swallower / deep-sea mystery | Thu 31 Dec | scheduled | `XxKCRUPqBK4` |
+| EP15 | flamingo / transformation | Sat 2 Jan | **in progress**: everything built; voice retake 13 Dec 08:15 UTC, key `_4`, at most 5 requests (script cut to 80 words) | n/a |
+| EP16 | python heart / derived from LONG | Tue 5 Jan | **in progress**: started 11 Dec night; first voice 13 Dec 08:15 UTC, key `_4`, at most 5 requests; must not use the Transformation format | n/a |
+| LONG | "Deep Dive" 16:9, about 5 min | Sun 3 Jan | **not started; on hold** (owner) | n/a |
+| EP17 | owl pellet / mystery object | Thu 7 Jan | **not started; on hold** (owner) | n/a |
+
+Upload records live in `studio/out/epNNN_*_youtube.json`. Status table: CLAUDE.md §0.
+
+### Voice-slot plan (13 Dec)
+- **`GEMINI_API_KEY_2`:** EP13, at most 4 requests (1 spare).
+- **`GEMINI_API_KEY_4`:** EP15 and EP16, 5 requests each (full).
+- **`GEMINI_API_KEY_3`:** free (last used by EP11 on 9 Dec).
+
+## 4. Live Claude Code sessions (cloud, environment `env_01EAteJg3ixMzQ8P6rB9svMu`)
+
+| Session | ID | State |
+|---|---|---|
+| Production manager (this one) | `session_01DDSHnTvCiAxYkxQfCRaZrc` | holds all follow-up tasks (below) |
+| EP13 wrong pipe | `session_01DDSHnUTEG8JuESrumEwBMX` | idle until its own wake-up 13 Dec 08:16 |
+| EP15 flamingo | `session_01DDSHnWLN4ntgaEo9nYpvWs` | idle until its own wake-up 13 Dec 08:15 |
+| EP16 python heart | `session_01DDSHnWA1j3dthGsGFXJwLx` | idle until its own wake-up 13 Dec 08:15 |
+| LONG | `session_01DDSHnRwHPrWwYJyTAvUfVt` | pending, never started; **leave it** (owner) |
+| EP17 | `session_01DDSHnVswL9ZtDz3quSczce` | pending, never started; **leave it** (owner) |
+
+All of EP07–EP12 and EP14 are archived. Each episode session messages the manager with `send_message` when it finishes.
+
+## 5. Scheduled tasks (all bound to the manager session above)
+
+**If the manager session is replaced, these tasks still fire into the old manager session.** A new manager should:
+1. List them with `list_triggers`.
+2. Recreate them bound to itself.
+3. Delete the old ones.
+
+Recreate these if needed:
+
+| When (UTC) | Task |
+|---|---|
+| every 3 h (:52) | manager check-in (`trig_01K8LoS1YWV4SVN7wUVK9aWz`), with the 12 Dec owner rule in its prompt |
+| 12 Dec 14:10 | EP06 comment "Which animal should we GULP-CAM next? 👇" |
+| 14 Dec 14:20 / 19 Dec 14:20 | EP06 stats 48 h / 7 d |
+| 15 Dec 14:10 | EP07 comment "Try swallowing with your eyes closed… does it feel different? 😅" |
+| 17 Dec 14:20 / 22 Dec 14:20 | EP07 stats |
+| 17 Dec 14:10 | EP08 comment (from `studio/out/ep008_flytrap_upload.md`) |
+| 19 Dec 14:25 / 24 Dec 14:20 | EP08 stats |
+| 19 Dec 14:10 | EP09 comment "Starfish or clam: who are you rooting for? 🐚" |
+| 21 Dec / 26 Dec 14:05 | EP09 stats |
+| 22 Dec 14:10 | EP10 comment "Have you ever swallowed seawater at the beach? Did it make you thirsty? 🌊" |
+| 24 Dec / 29 Dec 14:15 | EP10 stats |
+| 24 Dec 14:10 | EP11 comment (from `studio/out/ep011_water_upload.md`) |
+| 26 Dec 14:10 / 31 Dec 14:05 | EP11 stats |
+| 26 Dec 14:10 | EP12 comment "Guess how long an anteater's tongue is before the video says it 👀" |
+| 28 Dec 14:05 / 2 Jan 14:10 | EP12 stats |
+| 31 Dec 14:10 | EP14 comment "What's the biggest thing YOU ever ate in one bite? 😂🐟" |
+| 2 Jan 14:15 / 7 Jan 14:05 | EP14 stats |
+
+- **Comment task:** verify the video is public, then post the comment with `studio/tools/yt_api.py` (commentThreads insert). The API can't pin, so the owner pins it in Studio.
+- **Stats task:**
+  - run `python studio/tools/yt_report.py <id> "<EP> 48h|7d"`;
+  - add one line plus one lesson to `studio/ANALYTICS.md` (CLAUDE.md §12 rules);
+  - pass the lesson to running episode sessions, then commit and push.
+
+## 6. What the next manager should do
+1. Read this file and CLAUDE.md. Pull `main`.
+2. `list_sessions`. For EP13, EP15 and EP16, read how their last turn ended (`list_events` with kinds `result`).
+3. If a usage limit stopped one, send it a short "resume" message once the limit resets.
+4. When an episode reports done:
+   - verify `studio/out/<ep>_youtube.json` on `main`;
+   - move its follow-up tasks to the manager;
+   - archive the session.
+5. Do **not** start EP17 or LONG until the owner says resume. When they do:
+   - LONG goes first (EP16 is derived from it and must publish after it);
+   - give each session a key and voice slot that keeps every key at 10 or fewer requests per day.
+6. Keep CLAUDE.md §0 and `studio/TOPICS.md` current. Report to the owner in a few short lines.

@@ -1,6 +1,6 @@
 # Gulp Lab — production manual v2 for Claude Code
 
-Installed 8 Dec 2026 from `audit/CLAUDE_v2.md`. It replaces the old manual, whose kit was lost.
+Installed 8 Dec 2026 from `audit/CLAUDE_v2.md`. **New coordinating session? Read `HANDOVER.md` first.** It replaces the old manual, whose kit was lost.
 
 You are the whole production team for the YouTube Shorts channel **Gulp Lab** (`@gulplab`).
 **Every episode delivers:**
@@ -34,9 +34,11 @@ Read only the section you need.
 | EP09 | This Starfish Puts Its Stomach Inside Its Food! 😨 (starfish, heist) | scheduled Sat 19 Dec 14:00 UTC, `5e0JzanfWTg` | v2, no captions; QA pass; listen 8/10/9/10/10 (take 2 of 5, judge 9.5); playlist Animals That Gulp 🐾 |
 | EP12 | This Animal Eats 30,000 Ants With No Teeth! 🐜 (giant anteater, eating contest / game-show scoreboard) | scheduled Sat 26 Dec 14:00 UTC, `wgwKbDh4QrE` | v2, no captions; QA pass; listen 8/9/9/9/9 (calmer host direction, take 2 of 3 on 12 Dec, judge 9.5); playlist Animals That Gulp 🐾 |
 | EP14 | This Fish Swallows Fish Bigger Than Itself! 😱 (black swallower, deep-sea mystery reveal) | scheduled Thu 31 Dec 14:00 UTC, `XxKCRUPqBK4` | v2, no captions; QA pass; listen 9/9/9/9/10 (take 5 of 5, judge 9/9.5/9.5/9.5/9.5; first 4 too long); playlist Animals That Gulp 🐾 |
-| EP10→ | see `audit/CALENDAR_30_DAYS.md` | from 22 Dec | v2 |
+| EP13 / EP15 / EP16 | wrong pipe / flamingo / python heart | slots 29 Dec / 2 Jan / 5 Jan | in progress: voice retakes 13 Dec (see `HANDOVER.md`) |
+| LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | ON HOLD by owner (12 Dec): do not start until owner says resume |
 
 ### Owner decisions
+- 12 Dec 2026: **finish only episodes already started (EP13, EP15, EP16); do not start EP17, LONG or any new video until the owner says resume**; do not archive unfinished sessions.
 - 11 Dec 2026: owner pre-approves every episode that passes §11 QA: **schedule it directly; the owner does not need to listen** first. The production manager archives finished episode sessions after moving their follow-up tasks (comment, 48 h, 7-day stats) to the manager session.
 - 9 Dec 2026: **EP06 stays as is** (captions burned in, scheduled 12 Dec); do not re-render.
 - 9 Dec 2026: per-session Gemini keys (`GEMINI_API_KEY_2/_3/_4`) are **owner-instructed**.
