@@ -2,18 +2,18 @@
 TITLE = "Flamingos Aren't Born Pink! 🦩"
 FORMAT = "Transformation (before -> after): a makeover show with BEFORE/AFTER photos and a makeover meter"
 LINES = [
- ("L1", "Flamingos aren't born pink. So where's it from?", "Bright, curious, a little conspiratorial; a real question to the viewer."),
+ ("L1", "Flamingos aren't born pink. So how?", "Bright, curious, a little conspiratorial; a real question to the viewer."),
  ("L2", "Welcome to nature's slowest makeover!", "Warm, sunny show welcome, big smile."),
  ("L3", "Our star: a fluffy grey chick.", "Affectionate, presenting the contestant."),
  ("L4", "Step one: eat dinner upside down.", "Playful, a tiny laugh at 'upside down'."),
  ("L5", "The beak is a sieve; the tongue pumps water.", "Quick, clear, impressed, like a beauty secret."),
- ("L6", "Out goes water, in go tiny shrimp and algae. Gulp!", "Rhythmic out/in, then a short delighted 'Gulp!'"),
+ ("L6", "Water out, shrimp and algae in. Gulp!", "Rhythmic out/in, then a short delighted 'Gulp!'"),
  ("L7", "They're full of pink-orange pigments, like carrots.", "Confiding the secret ingredient."),
- ("L8", "Feather by feather, it turns pink. It takes years!", "Building wonder, proud reveal."),
- ("L9", "But plot twist: the parents start to fade!", "The twist: a gasp in the voice, still fun."),
- ("L10", "Their pink goes into bright red milk for the chick.", "Tender, impressed by the parents."),
+ ("L8", "Feather by feather, it turns pink over years!", "Building wonder, proud reveal."),
+ ("L9", "Plot twist: the parents fade!", "The twist: a gasp in the voice, still fun."),
+ ("L10", "Their pink goes into red milk for the chick.", "Tender, impressed by the parents."),
  ("L11", "By season's end, they're almost white!", "Mock-shocked, a laugh behind it."),
- ("L12", "Don't worry, they eat it back. After all...", "Soothing and cheeky; trails into the opening line."),
+ ("L12", "Don't worry, they eat it back.", "Soothing and cheeky; flows straight into the opening line."),
 ]
 
 # Voice performance for THIS episode only (EP06 sports commentator, EP07 pond naturalist, EP08 campfire storyteller, EP09 heist boss,
@@ -24,12 +24,12 @@ A real conversational voice; never an announcer, never a shopping-channel pitch,
 SCENE = """Bright morning at a pink-and-turquoise salt lagoon. She walks along the shore with a camera crew, introducing a fluffy grey
 flamingo chick as today's makeover star, revealing the beauty secrets one by one, gasping playfully at the twist, then reassuring
 the viewers and circling back to the opening question."""
-NOTES = """Pace: lively and flowing, about 190 words per minute; the whole piece MUST fit in about 30 seconds.
-Pauses are short beats (under a third of a second); only the '...' at the very end gets a slightly longer trailing beat.
+NOTES = """Pace: brisk and bubbly, about 200 words per minute: the whole piece MUST fit in 28 seconds (it is only 80 words).
+Keep it rolling: between lines only a quick breath (a quarter of a second), never a full stop; no slow, savouring delivery.
 Crisp consonants: 'sieve', 'shrimp and algae', 'pigments', 'carrots', 'fade', 'crop', 'almost white' must be clear.
-'Gulp!' is short and playful, not shouted. 'It takes years!' is a proud reveal. 'plot twist' is a fun gasp, not scary.
+'Gulp!' is short and playful, not shouted. 'over years!' is a proud reveal. 'plot twist' is a fun gasp, not scary.
 Vary pitch and energy line to line like real conversation; no sing-song rhythm, no over-stressing every word.
-The last line is soft and cheeky and leads straight back into 'Flamingos aren't born pink.'"""
+The last line is cheeky and leads straight back into 'Flamingos aren't born pink.'"""
 TAGS = {"L1": "curious", "L2": "sunny welcome", "L3": "affectionate", "L4": "playful", "L5": "beauty secret", "L6": "rhythmic, then delighted",
         "L7": "confiding", "L8": "building, proud", "L9": "playful gasp", "L10": "tender", "L11": "mock-shocked", "L12": "soothing, cheeky"}
 MAX_PAUSE = 0.35

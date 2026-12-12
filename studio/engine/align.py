@@ -35,5 +35,6 @@ def norm(t):
     t = re.sub(r"\b150\b", "a hundred and fifty", t)           # EP12: '150 times a minute'
     t = re.sub(r"^\s*,?\s*000\b", "thousand", t)                # EP12: Whisper splits '30,000' into '30' + ',000'
     t = re.sub(r"\b30\s*,\s*000\b", "thirty thousand", t)
+    t = re.sub(r"\bgray\b", "grey", t)                          # EP15: Whisper uses the US spelling of 'grey'
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
     return [NUM.get(w, w) for w in ws]

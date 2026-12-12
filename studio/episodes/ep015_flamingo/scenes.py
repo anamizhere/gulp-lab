@@ -28,15 +28,16 @@ def setup(ctx):
         return hits[k] if len(hits) > k else L[lid]["s"]
     END = TL["end"]
     TM.update(END=END, **{k: v["s"] for k, v in L.items()}, **{k + "e": v["e"] for k, v in L.items()})
-    for key, lid, pat in (("pink1", "L1", "pink"), ("where", "L1", "where"), ("makeover", "L2", "makeover"), ("star", "L3", "star"),
+    for key, lid, pat in (("pink1", "L1", "pink"), ("where", "L1", "how"), ("makeover", "L2", "makeover"), ("star", "L3", "star"),
                           ("fluffy", "L3", "fluffy"), ("chick3", "L3", "chick"), ("dinner", "L4", "dinner"), ("upside", "L4", "upside"),
                           ("beak", "L5", "beak"), ("sieve", "L5", "sieve"), ("tongue", "L5", "tongue"), ("pumps", "L5", "pumps"),
-                          ("out6", "L6", "out"), ("in6", "L6", r"^in$"), ("shrimp", "L6", "shrimp"), ("algae", "L6", "algae"), ("gulp", "L6", "gulp"),
+                          ("out6", "L6", "out"), ("in6", "L6", "shrimp"), ("shrimp", "L6", "shrimp"), ("algae", "L6", "algae"), ("gulp", "L6", "gulp"),
                           ("pigments", "L7", "pigment"), ("carrots", "L7", "carrot"), ("feather", "L8", "feather"), ("turns", "L8", "turns"),
                           ("years", "L8", "years"), ("twist", "L9", "twist"), ("parents", "L9", "parents"), ("fade", "L9", "fade"),
                           ("red", "L10", "red"), ("milk", "L10", "milk"), ("chick10", "L10", "chick"), ("send", "L11", "end"),
-                          ("white", "L11", "white"), ("worry", "L12", "worry"), ("eat", "L12", "eat"), ("back", "L12", "back"), ("after", "L12", "after")):
+                          ("white", "L11", "white"), ("worry", "L12", "worry"), ("eat", "L12", "eat"), ("back", "L12", "back")):
         TM[key] = wfind(lid, pat)
+    TM["after"] = max(TM["back"] + .3, TM["L12e"])          # refill runs to the end of the last line
     TM["sB"] = TM["L2"] - .05; TM["sC"] = TM["L4"] - .08; TM["sD"] = TM["L5"] - .1; TM["sE"] = TM["L7"] - .08; TM["sF"] = TM["L8"] - .1
     TM["sG"] = TM["L9"] - .08; TM["sH"] = TM["L11"] - .08; TM["sI"] = TM["L12"] - .1
     TM["loop"] = END - .4                                   # the closing shot hands over to shot A at negative time

@@ -61,7 +61,7 @@ def music_fx(mus, TL):
         a, b, r = int(t0 * SR), int(t1 * SR), int(ramp * SR)
         g[a:b] = np.minimum(g[a:b], lvl); g[max(0, a - r):a] = np.minimum(g[max(0, a - r):a], np.linspace(1, lvl, a - max(0, a - r)))
         g[b:b + r] = np.minimum(g[b:b + r], np.linspace(lvl, 1, len(g[b:b + r])))
-    dip(wf("L1", "where") - .05, L["L2"] - .05, .45)
+    dip(wf("L1", "how") - .05, L["L2"] - .05, .45)
     gp = wf("L6", "gulp"); dip(gp - .05, gp + 1.1, .25)
     dip(wf("L9", "twist") - .12, wf("L9", "parents") + .1, .12)
     dip(wf("L11", "white") - .1, L["L12"], .5, ramp=.2)
@@ -72,7 +72,7 @@ def cues(TL):
     def add(t, name, gdb=0, pan=0.0, **kw): C.append((t, name, gdb, kw, pan))
     add(END - .3, "pop", -12, -.2, f=700)                                   # hook pops across the loop seam
     add(wf("L1", "pink") - .03, "sparkle", -16, .3)
-    add(wf("L1", "where") - .05, "pop", -11, -.3, f=900)                     # '?'
+    add(wf("L1", "how") - .05, "pop", -11, -.3, f=900)                     # '?'
     add(L["L2"] - .1, "whoosh", -12, .3, d=.4, up=True)                      # whip to the makeover stage
     add(wf("L2", "makeover") - .1, "ep15_shimmer", -9, 0, d=1.0)
     tc = wf("L3", "chick"); add(tc - .04, "ep15_shutter", -6, .2)
@@ -90,7 +90,7 @@ def cues(TL):
     add(wf("L5", "sieve") - .08, "marker", -14, .2, d=.35)
     add(wf("L5", "tongue") - .05, "marker", -15, -.2, d=.3)
     for i in range(3): add(wf("L6", "out") - .05 + i * .07, "pop", -17, -.3 + .3 * i, f=1100 + 150 * i)
-    ti = wf("L6", r"^in$")
+    ti = wf("L6", "shrimp")
     for i in range(5): add(ti - .1 + i * .12, "pop", -18, .3 - .15 * i, f=1500 + 120 * i, d=.08)
     add(gp - .03, "gulp", -1); add(gp - .03, sting(), -5)
     add(L["L7"] - .1, "whoosh", -12, .3, d=.4, up=True)
