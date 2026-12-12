@@ -14,6 +14,7 @@ The old manager, its episode sessions and its scheduled tasks (§4, §5) are **n
 - **One daily manager task** at 14:12 UTC (`trig_01BmB4FRp4jrd5pvXBqQYGyH`) replaces the 3-hourly check-in and every comment and stats task in §5. It posts the comments and runs the 48 h / 7 d stats that are due that day, and checks the episode sessions.
 - 12 Dec 14:12: EP06 is public; its question comment is posted (owner pins it in Studio). The EP16 voice did not pass today: takes ran 41–45 s; script v3 (75 words) retakes 13 Dec 08:20 on key `_3`. EP16 is held until after LONG.
 - **Hold lifted 12 Dec 14:35 UTC** (owner: "start the next video when a slot frees"). LONG `session_01Ws6tBpXEHpPRK2Ahnu9wB5` started (key `_4`, 5 per day from 13 Dec 08:30). **EP17 next:** create its session when EP13 or EP15 finishes; key `_2` (after EP13's use, total ≤10 per day).
+- 12 Dec 18:05: LONG hit the 5-hour Claude limit at 14:59 and was resumed after the 18:00 reset. No episode has passed QA yet, so nothing new is scheduled.
 
 ---
 
