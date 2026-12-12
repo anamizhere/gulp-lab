@@ -35,6 +35,20 @@ def norm(t):
     t = re.sub(r"\b150\b", "a hundred and fifty", t)           # EP12: '150 times a minute'
     t = re.sub(r"^\s*,?\s*000\b", "thousand", t)                # EP12: Whisper splits '30,000' into '30' + ',000'
     t = re.sub(r"\b30\s*,\s*000\b", "thirty thousand", t)
-    t = re.sub(r"\bgray\b", "grey", t)                          # EP15: Whisper uses the US spelling of 'grey'
+    t = re.sub(r"\bgray\b", "grey", t)
+    t = re.sub(r"(\d)\s*cm\b", r"\1 centimetre", t).replace("centimeter", "centimetre").replace("millimeter", "millimetre")   # LONG: US spellings                          # EP15: Whisper uses the US spelling of 'grey'
     ws = re.sub(r"[^a-z0-9 ]", "", t.replace("-", " ").replace("'", "")).split()
-    return [NUM.get(w, w) for w in ws]
+    out = []
+    for w in ws:
+        if w in NUM: out.append(NUM[w])
+        elif w.isdigit() and len(w) <= 4: out += n2w(int(w)).split()   # LONG: any other number Whisper writes as digits
+        else: out.append(w)
+    return out
+
+_U = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_T = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def n2w(n):
+    if n < 20: return _U[n]
+    if n < 100: return _T[n // 10] + ("" if n % 10 == 0 else " " + _U[n % 10])
+    if n < 1000: return _U[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + n2w(n % 100))
+    return n2w(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + n2w(n % 1000))

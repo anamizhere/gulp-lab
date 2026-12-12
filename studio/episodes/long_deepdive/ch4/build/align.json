@@ -1,0 +1,56 @@
+{
+ "A1": {
+  "text": "Exhibit four. The giant anteater, with no teeth at all.",
+  "heard": "exhibit four the giant anteater with no teeth at all",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A2": {
+  "text": "Its nose finds ants with a sense of smell about forty times stronger than ours.",
+  "heard": "its nose finds ants with a sense of smell about forty times stronger than ours",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A3": {
+  "text": "Then out comes the tongue: about two feet long, and coated in sticky spit.",
+  "heard": "then out comes the tongue about two feet long and coated in sticky spit",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A4": {
+  "text": "In and out, up to a hundred and fifty times a minute.",
+  "heard": "in and out up to a hundred and fifty times a minute",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A5": {
+  "text": "But the ants bite back. So it feeds for only about a minute at each nest.",
+  "heard": "but the ants bite back so it feeds for only about a minute at each nest",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A6": {
+  "text": "Then it walks away, and leaves the nest standing.",
+  "heard": "then it walks away and leaves the nest standing",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A7": {
+  "text": "Nest after nest, that adds up to about thirty thousand insects a day.",
+  "heard": "nest after nest that adds up to about thirty thousand insects a day",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A8": {
+  "text": "With no teeth, who does the chewing? A muscular stomach grinds them up.",
+  "heard": "with no teeth who does the chewing a muscular stomach grinds them up",
+  "match": true,
+  "coverage": 1.0
+ },
+ "A9": {
+  "text": "Thirty thousand ants a day, and not a single tooth.",
+  "heard": "thirty thousand ants a day and not a single tooth",
+  "match": true,
+  "coverage": 1.0
+ }
+}

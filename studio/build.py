@@ -271,7 +271,7 @@ def cmd_sheet(d, ts=None, cols=4):
     if not ts:
         S = load(d, "scenes"); ts = getattr(S, "SHEET_TIMES", None) or [round(TL["end"] * k / 8, 2) for k in range(8)]
     p = os.path.join(OUT, f"{os.path.basename(d)}_sheet.png")
-    render.contact_sheet(frame_fn(d), ts, p, cols=cols); print(p)
+    render.contact_sheet(frame_fn(d), ts, p, cols=cols, **({'tw': 480, 'th': 270} if os.environ.get('GULP_FMT') == '16x9' else {})); print(p)
 
 def cmd_render(d, workers=4):
     from engine import render

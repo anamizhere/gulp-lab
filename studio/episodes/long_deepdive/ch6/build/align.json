@@ -1,0 +1,62 @@
+{
+ "Y1": {
+  "text": "Our last exhibit is brand new. A python.",
+  "heard": "last exhibit is brand new a python",
+  "match": true,
+  "coverage": 0.88
+ },
+ "Y2": {
+  "text": "It swallows its prey whole, and it can go months without another meal.",
+  "heard": "it swallows its prey whole and it can go months without another meal",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y3": {
+  "text": "But digesting a meal this big is hard work.",
+  "heard": "but digesting a meal this big is hard work",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y4": {
+  "text": "Its metabolism shoots up to about forty times normal.",
+  "heard": "its metabolism shoots up to about forty times normal",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y5": {
+  "text": "Its gut grows. And so does its heart: about forty percent bigger in just two days.",
+  "heard": "its gut grows and so does its heart about forty percent bigger in just two days",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y6": {
+  "text": "Then, once the meal is gone, everything shrinks back.",
+  "heard": "then once the meal is gone everything shrinks back",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y7": {
+  "text": "So what tells the heart to grow? Scientists found the answer in the snake's blood.",
+  "heard": "so what tells the heart to grow scientists found the answer in the snakes blood",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y8": {
+  "text": "After dinner, the blood fills with fats, and three of them made the heart grow.",
+  "heard": "after dinner the blood fills with fats and three of them made the heart grow",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y9": {
+  "text": "When they gave the same mix to mice, the mouse hearts grew too.",
+  "heard": "when they gave the same mix to mice the mouse hearts grew too",
+  "match": true,
+  "coverage": 1.0
+ },
+ "Y10": {
+  "text": "A snake's dinner, teaching us about hearts.",
+  "heard": "a snakes dinner teaching us about hearts",
+  "match": true,
+  "coverage": 1.0
+ }
+}
