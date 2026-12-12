@@ -12,6 +12,7 @@ The old manager, its episode sessions and its scheduled tasks (§4, §5) are **n
 - **EP15** `session_01Ws6tBpuz2GSe2p1PVPvgNY`: wakes 13 Dec 08:15 UTC (`trig_01SCTB8i4gWZWW1Kc2NuFAuC`), key `_4`, cap 5.
 - **EP16** `session_01Ws6tBsD6iLrnR3FKpCo7Ca`: moved up to **12 Dec 13:25 UTC** on the unused key `_3`, cap 5 per day (`trig_01Q5ZW7m2bz8G5z74ifT1KPq`); the old 13 Dec task `trig_01Po1ciuNLTXY2An8exZWLSp` is disabled. Key `_4` is now EP15 only.
 - **One daily manager task** at 14:12 UTC (`trig_01BmB4FRp4jrd5pvXBqQYGyH`) replaces the 3-hourly check-in and every comment and stats task in §5. It posts the comments and runs the 48 h / 7 d stats that are due that day, and checks the episode sessions.
+- 12 Dec 14:12: EP06 is public; its question comment is posted (owner pins it in Studio). The EP16 voice did not pass today: takes ran 41–45 s; script v3 (75 words) retakes 13 Dec 08:20 on key `_3`. EP16 is held until after LONG.
 - The owner hold on EP17 and LONG still applies.
 
 ---
