@@ -69,8 +69,7 @@ def draw(c, T, cc, t_next):
         sh_p.lineTo(W + 60, H + 40); sh_p.lineTo(-60, H + 40); sh_p.close()
         shaded(c, sh_p, hexc("#efe2c8"), light=(-.2, -.8), outline=hexc("#2a1d14"), ow=7)
         K.tag(c, "TUBE FEET", W / 2, 110, 76, T, tp)
-        n = int(seg(T, wf("S2", "hundreds"), wf("S2", "hundreds") + 1.2) * 600)
-        if n: K.label(c, f"x{max(n, 1)}", 1700, 620, 110, T, wf("S2", "hundreds"), col=YEL)
+        K.label(c, "100s", 1700, 640, 120, T, wf("S2", "hundreds"), col=YEL)
     elif T < TM["S4"] - .05:                                     # NEW: no blood, seawater pumps the feet
         t0 = TM["S3"]
         props.seabed_bg(c, T, TEAL, blur=14, floor=900)
@@ -96,17 +95,17 @@ def draw(c, T, cc, t_next):
         t0 = TM["S6"]
         props.seabed_bg(c, T, NIGHT, blur=16, floor=900)
         with camera(c, 4.2, 1180, 760): chars.clam(c, 1180, 820, 1.25, T, gap=.22, strain=.8, fear=1.0, look=(0, -.6))
-        y = 560
+        y = 680
         for sd in (-1, 1): red_arrow(c, 960 + sd * 420, y + sd * 0, 960 + sd * 60, y, T, t0 + .1)
-        K.label(c, "1 mm", 960, 360, 170, T, wf("S6", "millimetre"), col=YEL)
+        K.label(c, "1 mm", 960, 230, 170, T, wf("S6", "millimetre"), col=YEL)
     elif T < TM["S9"] - .05:                                     # GULP-CAM: stomach out of the mouth, into the shell
         t0 = TM["S7"]; tdig = TM["S8"]
         c.drawRect(skia.Rect.MakeWH(W, H), rad((W / 2, 600), 1300, [hexc("#3a0c2a"), hexc("#14061e"), hexc("#06020c")], [0, .5, 1]))
         props.scanlines(c, a=.08, off=int(T * 60) % 8)
         spread = ease_out(seg(T, wf("S7", "slides"), TM["S8"] + .3)); meat = 1 - .82 * smooth(seg(T, tdig, TM["S9"]))
-        x, y, s = 800, 760, 1.0
+        x, y, s = 720, 760, 1.4
         chars.clam_side(c, x, y, s, T, gap=.75, meat=meat, muscle=.35, seed=1, thick=True)
-        with layer_alpha(c, .9): chars.starfish(c, W - 160, y - 560, 1.0, T, rot=20, xray=True, cardiac_out=1.0)
+        with layer_alpha(c, .9): chars.starfish(c, W - 280, 190, 1.0, T, rot=20, xray=True, cardiac_out=1.0)
         E9.stomach_in(c, T, x, y, s, spread)
         if T > tdig - .2:
             props.drip_drops(c, T, x - 40, y - 140, n=9, col=LIME, a=.9 * seg(T, tdig - .2, tdig + .2), spread=300)
