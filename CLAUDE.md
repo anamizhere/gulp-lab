@@ -38,6 +38,7 @@ Read only the section you need.
 | LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | ON HOLD by owner (12 Dec): do not start until owner says resume |
 
 ### Owner decisions
+- 12 Dec 2026 (afternoon): owner gives **full network access and asks to use every resource attached to the environment** (all Gemini keys, tools such as Blender scripted by our code). Unchanged: **no copyright risk** (still no stock, downloaded music/SFX or AI images/video; picture and sound made by our code or recorded by the owner), **no "AI slop", no robotic voice**. Voice stays Gemini `Laomedeia` (approved female voice), directed for a natural, warm, human delivery with natural breaths and pacing. **From now on voice naturalness must score ≥9 in the listen check to publish** (other scores ≥8); otherwise re-take or slip. If the owner enables paid Gemini billing, the 10-per-day cap per key no longer applies; until then keep the free-tier limits.
 - 12 Dec 2026: **finish only episodes already started (EP13, EP15, EP16); do not start EP17, LONG or any new video until the owner says resume**; do not archive unfinished sessions.
 - 11 Dec 2026: owner pre-approves every episode that passes §11 QA: **schedule it directly; the owner does not need to listen** first. The production manager archives finished episode sessions after moving their follow-up tasks (comment, 48 h, 7-day stats) to the manager session.
 - 9 Dec 2026: **EP06 stays as is** (captions burned in, scheduled 12 Dec); do not re-render.
@@ -200,7 +201,7 @@ python studio/build.py <ep> all     # tts→align→timeline→audio→render→
 - [ ] A re-hook every ≤7 s and a twist.
 - [ ] No narration captions (owner rule); only sparse labels/numbers; nothing overlapping; safe zones respected.
 - [ ] Loop check passed.
-- [ ] Listen check: all scores ≥8.
+- [ ] Listen check: all scores ≥8, voice naturalness ≥9 (owner, 12 Dec).
 - [ ] Two sources per claim.
 - [ ] No brands, logos, known characters or copied wording; nothing dangerous.
 - [ ] Uniqueness card differs from the previous episode in every field (format, persona, palette, music, signature SFX, structure), plus ≥1 new character or prop.

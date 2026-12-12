@@ -10,7 +10,7 @@ A new Claude Code session that takes over coordination should **read this file f
 The old manager, its episode sessions and its scheduled tasks (§4, §5) are **not visible** from the current account, so they were replaced:
 - **EP13** `session_01Ws6tBod8iky5qekHnbGncL`: wakes 13 Dec 08:15 UTC (`trig_01CSDeDHVQTFapS7Ehwi9qCP`), key `_2`, cap 4.
 - **EP15** `session_01Ws6tBpuz2GSe2p1PVPvgNY`: wakes 13 Dec 08:15 UTC (`trig_01SCTB8i4gWZWW1Kc2NuFAuC`), key `_4`, cap 5.
-- **EP16** `session_01Ws6tBsD6iLrnR3FKpCo7Ca`: wakes 13 Dec 10:30 UTC (`trig_01Po1ciuNLTXY2An8exZWLSp`), key `_4`, cap 5. Staggered so no more than 2 sessions run at once.
+- **EP16** `session_01Ws6tBsD6iLrnR3FKpCo7Ca`: moved up to **12 Dec 13:25 UTC** on the unused key `_3`, cap 5 per day (`trig_01Q5ZW7m2bz8G5z74ifT1KPq`); the old 13 Dec task `trig_01Po1ciuNLTXY2An8exZWLSp` is disabled. Key `_4` is now EP15 only.
 - **One daily manager task** at 14:12 UTC (`trig_01BmB4FRp4jrd5pvXBqQYGyH`) replaces the 3-hourly check-in and every comment and stats task in §5. It posts the comments and runs the 48 h / 7 d stats that are due that day, and checks the episode sessions.
 - The owner hold on EP17 and LONG still applies.
 
