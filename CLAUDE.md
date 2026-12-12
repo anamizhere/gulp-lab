@@ -32,6 +32,7 @@ Read only the section you need.
 | EP10 | This Water Makes You Even Thirstier! 🌊 (seawater, versus race) | scheduled Tue 22 Dec 14:00 UTC, `MMgH1kxG658` | v2, no captions; QA pass; listen 8/9/9/9/9 (take 2 of 9, judge 8/10/9/9/10); playlist Inside Your Body 🫁 |
 | EP11 | Water Hits Your Blood Faster Than You Think! 💧 (water journey, GULP-CAM POV droplet-sub tour) | scheduled Thu 24 Dec 14:00 UTC, `1p1pxueeqqQ` | v2, no captions; QA pass; listen 8/9/9/9/9 (take 2 of 5, naturalness 8); playlist Inside Your Body 🫁 |
 | EP09 | This Starfish Puts Its Stomach Inside Its Food! 😨 (starfish, heist) | scheduled Sat 19 Dec 14:00 UTC, `5e0JzanfWTg` | v2, no captions; QA pass; listen 8/10/9/10/10 (take 2 of 5, judge 9.5); playlist Animals That Gulp 🐾 |
+| EP12 | This Animal Eats 30,000 Ants With No Teeth! 🐜 (giant anteater, eating contest / game-show scoreboard) | scheduled Sat 26 Dec 14:00 UTC, `wgwKbDh4QrE` | v2, no captions; QA pass; listen 8/9/9/9/9 (calmer host direction, take 2 of 3 on 12 Dec, judge 9.5); playlist Animals That Gulp 🐾 |
 | EP10→ | see `audit/CALENDAR_30_DAYS.md` | from 22 Dec | v2 |
 
 ### Owner decisions
