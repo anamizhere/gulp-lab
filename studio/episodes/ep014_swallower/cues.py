@@ -53,7 +53,7 @@ def music_fx(mus, TL):
 def cues(TL):
     L, wf = _t(TL); C = []; END = TL["end"]
     def add(t, name, gdb=0, pan=0.0, **kw): C.append((t, name, gdb, kw, pan))
-    loop = wf("L11", "came") - .1; pre = loop - END
+    loop = wf("L11", r"^this") - .1; pre = loop - END
     add(END + pre + .05, "ep14_beam", -10, .3, d=1.6)                  # searchlight finds the fish (loop run-up)
     add(END - .35, "ep14_stretch", -16, 0, d=.6)
     add(wf("L1", "twice") - .05, "pop", -10, .3, f=700)                  # x2

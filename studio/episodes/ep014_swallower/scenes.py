@@ -37,7 +37,7 @@ def setup(ctx):
     TM["big"] = wf("L8", "big"); TM["digest"] = wf("L8", "digest")
     TM["spoils"] = wf("L9", "spoils"); TM["gas"] = wf("L9", "gas"); TM["floats"] = wf("L9", "floats"); TM["up"] = wf("L9", r"^up")
     TM["found"] = wf("L10", "found"); TM["four"] = wf("L10", "four"); TM["length10"] = wf("L10", "length")
-    TM["years"] = wf("L11", "year"); TM["biggest"] = wf("L11", "biggest"); TM["came"] = wf("L11", "came")
+    TM["years"] = wf("L11", "year"); TM["biggest"] = wf("L11", "biggest"); TM["came"] = wf("L11", r"^this")
     TM["tiny11"] = wf("L11", "tiny")
     TM["loop"] = TM["came"] - 0.1          # the closing shot IS shot A at negative time -> seamless loop
     TM["pre"] = TM["loop"] - END
