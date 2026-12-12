@@ -5,6 +5,17 @@ A new Claude Code session that takes over coordination should **read this file f
 
 ---
 
+## 0. Update 12 Dec 2026, 13:15 UTC (new manager `session_01Ws6tBp33QZczDKgap5LGzH`, environment `env_01AuCoL8GRMkXKJPsSv5CPwA`)
+
+The old manager, its episode sessions and its scheduled tasks (§4, §5) are **not visible** from the current account, so they were replaced:
+- **EP13** `session_01Ws6tBod8iky5qekHnbGncL`: wakes 13 Dec 08:15 UTC (`trig_01CSDeDHVQTFapS7Ehwi9qCP`), key `_2`, cap 4.
+- **EP15** `session_01Ws6tBpuz2GSe2p1PVPvgNY`: wakes 13 Dec 08:15 UTC (`trig_01SCTB8i4gWZWW1Kc2NuFAuC`), key `_4`, cap 5.
+- **EP16** `session_01Ws6tBsD6iLrnR3FKpCo7Ca`: wakes 13 Dec 10:30 UTC (`trig_01Po1ciuNLTXY2An8exZWLSp`), key `_4`, cap 5. Staggered so no more than 2 sessions run at once.
+- **One daily manager task** at 14:12 UTC (`trig_01BmB4FRp4jrd5pvXBqQYGyH`) replaces the 3-hourly check-in and every comment and stats task in §5. It posts the comments and runs the 48 h / 7 d stats that are due that day, and checks the episode sessions.
+- The owner hold on EP17 and LONG still applies.
+
+---
+
 ## 1. What this project is
 
 - **Gulp Lab** (`@gulplab`) is a YouTube Shorts channel built on one idea: *something gets gulped, and we show you how*.
