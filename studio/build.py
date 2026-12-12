@@ -7,6 +7,7 @@ sys.path.insert(0, HERE)
 EPS = os.path.join(HERE, "episodes"); OUT = os.path.join(HERE, "out")
 
 def ep_dir(ep):
+    if os.path.isdir(ep) and os.path.exists(os.path.join(ep, "script.py")): return os.path.abspath(ep)   # LONG chapter folders
     for d in sorted(os.listdir(EPS)):
         if d.startswith(ep): return os.path.join(EPS, d)
     sys.exit(f"no episode {ep}")
@@ -110,10 +111,10 @@ def cmd_takes(d, n=4, reuse=False):
             lost = [w for w in wl if w not in got]
             if len(lost) > 1 or any(m in lost for m in must.get(lid, [])): miss.append((lid, lost))
         if miss: rec["missing"] = miss
-        if cov < 0.95 or extra > 4 or miss or not 24 <= len(a) / sr + 1.0 <= 35.5:
+        if cov < 0.95 or extra > 4 or miss or not getattr(S, "TAKE_LEN", (23.0, 34.5))[0] <= len(a) / sr <= getattr(S, "TAKE_LEN", (23.0, 34.5))[1]:
             rec["rejected"] = "words/length"; print(rec); log.append(rec); continue
         try:
-            r = listen_check.listen(p, context=f"narration take for a YouTube Short, '{S.TITLE}'. Persona: {S.PERSONA.strip()[:200]}",
+            r = listen_check.listen(p, context=getattr(S, "JUDGE_CONTEXT", f"narration take for a YouTube Short, '{S.TITLE}'") + f". Persona: {S.PERSONA.strip()[:200]}",
                                     voice_only=True, transcript=" ".join(t for _, t, _ in S.LINES))
             rec.update(scores=r["scores"], judge=r["model"], problems=r.get("problems", [])[:4])
             sc = r["scores"]; rec["score"] = round(sum(sc.values()) / len(sc) + min(sc.values()) * .5 + sc.get("voice_naturalness", 0) * .5, 2)
@@ -336,6 +337,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] == "doctor": doctor(); sys.exit()
     d, c, rest = ep_dir(a[0]), a[1], a[2:]
+    if os.path.basename(d).startswith("long_") or os.path.basename(os.path.dirname(d)).startswith("long_"): os.environ["GULP_FMT"] = "16x9"
     t0 = time.time()
     if c == "tts": cmd_tts(d, rest)
     elif c == "takes": cmd_takes(d, int([x for x in rest if x.isdigit()][0]) if any(x.isdigit() for x in rest) else 4, reuse="--reuse" in rest)
