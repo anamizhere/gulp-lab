@@ -1750,3 +1750,265 @@ def ep16_glitch(c, T, k, seed=0):
     for i in range(int(6 + 10 * k)):
         yy = r.uniform(0, H); hh = r.uniform(6, 40) * k
         c.drawRect(skia.Rect.MakeXYWH(0, yy, W, hh), P(alpha([EP16_NEON, EP16_RED, skia.ColorWHITE][i % 3], .25 * k)))
+
+# ------------------------------------------------------------------ EP17 owl pellet: woods, log, pellet, magnifier, clock, lab tray, tweezers, gut
+EP17_OUT = hexc("#2a1c14")
+EP17_PAL_DAWN = dict(top=hexc("#f3b98a"), mid=hexc("#8fae8c"), low=hexc("#2c4a3a"), trunk=hexc("#3f5a48"), trunk2=hexc("#5e7a5e"),
+                     glow=hexc("#ffd9a0"), fern=hexc("#2e5a36"), fern2=hexc("#4f8a4a"), mote=hexc("#fff0c8"))
+EP17_PAL_NIGHT = dict(top=hexc("#0b1236"), mid=hexc("#1c2a5c"), low=hexc("#0a1a1e"), trunk=hexc("#121c3a"), trunk2=hexc("#1e2c52"),
+                      glow=hexc("#e8f0ff"), fern=hexc("#0e2a2a"), fern2=hexc("#1a4040"), mote=hexc("#c8d8ff"))
+
+def ep17_woods_bg(c, T, pal, blur=10, cam_x=0.0, cam_y=0.0, moon=None, ground=1500):
+    """3 parallax layers: sky gradient + sun/moon glow, blurred far trunks + mist, mid ferns/meadow line; foreground motes via ep17_motes."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .45, 1]))
+    with blurred(c, blur):
+        gx, gy = (moon if moon else (760, 520))
+        c.drawCircle(gx - cam_x * .05, gy, 520, rad((gx, gy), 520, [alpha(pal["glow"], .55), alpha(pal["glow"], 0)]))
+        if moon: c.drawCircle(gx - cam_x * .05, gy, 90, P(alpha(pal["glow"], .95)))
+        for i in range(9):                                            # far trunks
+            r = rng(170 + i).random(3)
+            x = (r[0] * (W + 400) - 200 - cam_x * .2) % (W + 400) - 200
+            w = 40 + 60 * r[1]
+            c.drawRect(skia.Rect.MakeXYWH(x, -50, w, H + 100), P(alpha(pal["trunk2"], .55 + .3 * r[2])))
+        for j in range(3):                                            # drifting mist bands
+            yy = 900 + j * 260 + 30 * math.sin(T * .3 + j) - cam_y * .1
+            c.drawOval(skia.Rect.MakeXYWH(-300 + 80 * math.sin(T * .2 + j), yy, W + 600, 180), P(alpha(pal["glow"], .16), blur=40))
+    # mid trunks (sharper, darker)
+    for i in range(4):
+        r = rng(270 + i).random(2)
+        x = (r[0] * (W + 300) - 150 - cam_x * .5) % (W + 300) - 150
+        w = 90 + 70 * r[1]
+        tr = skia.Path(); tr.moveTo(x, -20); tr.lineTo(x + w, -20); tr.lineTo(x + w * 1.15, ground + 40); tr.lineTo(x - w * .15, ground + 40); tr.close()
+        c.drawPath(tr, lin((x, 0), (x + w, 0), [shade(pal["trunk"], .25), pal["trunk"], shade(pal["trunk"], -.3)]))
+    # ground + ferns
+    gp = skia.Path(); gp.moveTo(0, ground)
+    for k in range(13): gp.lineTo(k * 90, ground - 30 * math.sin(k * 1.3) - cam_y * .1)
+    gp.lineTo(W, H); gp.lineTo(0, H); gp.close()
+    c.drawPath(gp, lin((0, ground - 40), (0, H), [pal["fern2"], pal["low"]]))
+    for i in range(16):
+        r = rng(330 + i).random(3)
+        fx = (r[0] * (W + 200) - 100 - cam_x * .7) % (W + 200) - 100; fy = ground + 30 + 300 * r[1]
+        ep17_fern(c, fx, fy, .6 + .6 * r[2], T, pal, seed=i)
+
+def ep17_fern(c, x, y, s, T, pal, seed=0):
+    sway = 4 * math.sin(T * 1.3 + seed)
+    for k in (-1, 0, 1):
+        ang = -90 + k * 32 + sway
+        L = 170 * s
+        ex, ey = x + L * math.cos(math.radians(ang)), y + L * math.sin(math.radians(ang))
+        c.drawLine(x, y, ex, ey, P(pal["fern"], stroke=6 * s))
+        for j in range(1, 7):
+            u = j / 7; bx, by = lerp(x, ex, u), lerp(y, ey, u); ll = 46 * s * (1 - u * .7)
+            for sd in (-1, 1):
+                a2 = math.radians(ang + sd * 60)
+                c.drawLine(bx, by, bx + ll * math.cos(a2), by + ll * math.sin(a2), P(pal["fern2"] if j % 2 else pal["fern"], stroke=9 * s))
+
+def ep17_motes(c, T, pal, n=36, seed=7, a=.6):
+    """foreground dust motes / pollen catching the light (dawn) or fireflies (night)."""
+    for i in range(n):
+        r = rng(seed * 100 + i).random(4)
+        x = (r[0] * W + 30 * math.sin(T * .6 + i)) % W; y = (r[1] * H - T * (10 + 14 * r[2])) % H
+        tw = .5 + .5 * math.sin(T * 3 + i * 1.7)
+        c.drawCircle(x, y, 2 + 4 * r[3], P(alpha(pal["mote"], a * (.4 + .6 * tw)), blur=2 + 3 * r[3]))
+
+def ep17_log(c, x, y, w, T, seed=0):
+    """mossy fallen log seen from the side; top surface at y. Returns nothing."""
+    h = 210
+    lp = skia.Path(); lp.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2, y, w, h), 100, 100))
+    contact_shadow(c, x, y + h + 10, w * .9, 60, .45)
+    shaded(c, lp, hexc("#6b4a32"), rim=alpha(hexc("#ffcf9a"), .8), rim_w=14, gloss=False, outline=EP17_OUT, ow=8)
+    for i in range(7):                                                      # bark lines
+        yy = y + 40 + i * 24
+        c.drawPath(smooth_path([(x - w / 2 + 60, yy), (x - w / 6, yy + 8 * math.sin(i)), (x + w / 3, yy - 6), (x + w / 2 - 60, yy + 4)], closed=False),
+                   P(alpha(hexc("#3a2418"), .45), stroke=5))
+    ec = skia.Rect.MakeXYWH(x + w / 2 - 120, y + 10, 150, h - 20)            # cut end with rings
+    c.drawOval(ec, P(hexc("#d9b07a"))); c.drawOval(ec, P(EP17_OUT, stroke=7))
+    for k in range(1, 4):
+        c.drawOval(skia.Rect.MakeXYWH(ec.centerX() - 75 * k / 4, ec.centerY() - (h - 20) / 2 * k / 4, 150 * k / 4, (h - 20) * k / 4), P(alpha(hexc("#9a6a3a"), .7), stroke=4))
+    r = rng(seed + 40)                                                       # moss clumps on top
+    for i in range(30):
+        mx = x - w / 2 + 60 + r.random() * (w - 200); my = y + 6 + 10 * r.random()
+        c.drawCircle(mx, my, 16 + 14 * r.random(), P(mixc(hexc("#4f8a3a"), hexc("#9acd5a"), r.random())))
+    for i in range(3):                                                       # little mushrooms
+        mx = x - w / 2 + 120 + i * 90; my = y + 150
+        c.drawRect(skia.Rect.MakeXYWH(mx - 6, my - 30, 12, 34), P(hexc("#f4e8d0")))
+        cap = skia.Path(); cap.addArc(skia.Rect.MakeXYWH(mx - 26, my - 52, 52, 44), 180, 180); cap.close()
+        c.drawPath(cap, P(hexc("#d8603a"))); c.drawPath(cap, P(EP17_OUT, stroke=4))
+
+def _ep17_bone(c, x0, y0, x1, y1, w=10, col=None, a=1.0):
+    col = col or hexc("#f4ecdc")
+    c.drawLine(x0, y0, x1, y1, P(alpha(EP17_OUT, a), stroke=w + 6))
+    L = math.hypot(x1 - x0, y1 - y0) or 1; nx, ny = -(y1 - y0) / L * w * .45, (x1 - x0) / L * w * .45
+    knobs = [(x0 + nx, y0 + ny), (x0 - nx, y0 - ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny)]
+    for (bx, by) in knobs: c.drawCircle(bx, by, w * .7, P(alpha(EP17_OUT, a)))
+    c.drawLine(x0, y0, x1, y1, P(alpha(col, a), stroke=w))
+    for (bx, by) in knobs: c.drawCircle(bx, by, w * .5, P(alpha(col, a)))
+
+def ep17_pellet(c, x, y, s, T, rot=0.0, xray=0.0, seed=0, wob=1.0, a=1.0, glow=0.0):
+    """EP17 owl pellet: a grey fuzzy oval with a few bone ends poking out. s=1 ~ 300x170 px. xray 0..1 reveals the packed bones + skull."""
+    if a <= .01: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+        if glow > 0: c.drawOval(skia.Rect.MakeXYWH(-200, -130, 400, 260), P(alpha(hexc("#fff0b0"), .5 * glow), blur=40))
+        contact_shadow(c, 0, 80, 300, 40, .4)
+        body = blob(0, 0, 150, 84, n=14, wob=.05 * wob, t=T * .5, seed=seed + 1)
+        r = rng(seed + 2)
+        for i in range(110):                                            # soft fur fuzz around the edge
+            ang = 2 * math.pi * r.random(); rr = .95 + .06 * r.random()
+            px, py = math.cos(ang) * 150 * rr, math.sin(ang) * 84 * rr
+            c.drawLine(px, py, px * 1.04 + 3 * math.sin(T + i), py * 1.06, P(mixc(hexc("#6d6662"), hexc("#b8b0aa"), r.random()), stroke=5))
+        shaded(c, body, hexc("#8e8682"), rim=alpha(hexc("#e8e0da"), .9), rim_w=10, gloss=False, outline=EP17_OUT, ow=6)
+        for i in range(70):                                             # matted fur texture
+            px, py = r.random() * 260 - 130, r.random() * 140 - 70
+            if (px / 150) ** 2 + (py / 84) ** 2 < .85:
+                ang = r.random() * math.pi
+                c.drawLine(px, py, px + 16 * math.cos(ang), py + 16 * math.sin(ang), P(alpha(hexc("#5a5450") if i % 3 else hexc("#b8b0aa"), .7), stroke=4))
+        _ep17_bone(c, 90, -40, 168, -84, 10)                            # bones poking out
+        _ep17_bone(c, -120, 30, -176, 60, 9)
+        c.drawPath(smooth_path([(40, 66), (52, 92), (44, 110)], closed=False), P(hexc("#f4ecdc"), stroke=8))
+        if xray > .01:
+            with layer_alpha(c, xray):
+                c.save(); c.clipPath(body, doAntiAlias=True)
+                c.drawPath(body, P(alpha(hexc("#10263a"), .8)))
+                c.save(); c.translate(-30, -8); c.rotate(-8)
+                from engine import chars as _ch
+                _ch.ep17_skull_path_draw(c, .9, glow=.4)
+                c.restore()
+                for (a0, b0, a1, b1) in ((40, 30, 120, 10), (50, -40, 120, -30), (-110, 40, -40, 56), (-120, -40, -70, -10), (60, 50, 110, 60)):
+                    _ep17_bone(c, a0, b0, a1, b1, 8)
+                for i in range(5): c.drawPath(smooth_path([(-60 + i * 14, 40), (-50 + i * 14, 62)], closed=False), P(hexc("#f4ecdc"), stroke=5))
+                c.restore()
+                c.drawPath(body, P(alpha(hexc("#bfefff"), .9), stroke=5))
+        c.restore()
+
+def ep17_pellet_open(c, x, y, s, T, k=1.0, seed=0, skull_glow=0.0):
+    """the pellet pulled apart on the lab tray: k 0 closed .. 1 the halves slide apart and the bones are laid out in a neat row."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for sd in (-1, 1):
+        off = sd * 210 * ease_out(k)
+        half = blob(off + sd * 60, -150 * k, 90, 70, n=12, wob=.04, t=T * .3, seed=seed + 4 + sd)
+        shaded(c, half, hexc("#8e8682"), rim=alpha(hexc("#e8e0da"), .9), rim_w=8, gloss=False, outline=EP17_OUT, ow=5)
+        r = rng(seed + 9 + sd)
+        for i in range(30):
+            px, py = off + sd * 60 + r.random() * 140 - 70, -150 * k + r.random() * 100 - 50
+            c.drawLine(px, py, px + 12, py + 6, P(alpha(hexc("#5a5450"), .6), stroke=4))
+    u = ease_out(seg(k, .3, 1))
+    bones = [(-260, 90, -170, 90), (-130, 90, -40, 90), (40, 90, 150, 90), (180, 90, 270, 90), (-240, 170, -190, 170), (-150, 170, -100, 170),
+             (110, 170, 160, 170), (200, 170, 250, 170)]
+    for i, (a0, b0, a1, b1) in enumerate(bones):
+        uu = clamp(u * 1.6 - i * .08)
+        if uu > 0: _ep17_bone(c, a0 * uu, lerp(-120, b0, uu), a1 * uu, lerp(-120, b1, uu), 17, a=uu)
+    for i in range(7):                                                  # ribs
+        uu = clamp(u * 1.6 - .5 - i * .03)
+        if uu > 0: c.drawPath(smooth_path([(-60 + i * 20, 230), (-54 + i * 20, 262), (-62 + i * 20, 290)], closed=False), P(alpha(hexc("#f4ecdc"), uu), stroke=7))
+    su = clamp(u * 1.4 - .2)
+    if su > 0:
+        c.save(); c.translate(0, lerp(-120, -10, su)); c.rotate(lerp(30, 0, su))
+        from engine import chars as _ch
+        _ch.ep17_skull_path_draw(c, 1.15 * su, glow=skull_glow)
+        c.restore()
+    c.restore()
+
+def ep17_magnifier(c, x, y, r, T, draw_inside=None, rot=35, a=1.0):
+    """brass field magnifier; draw_inside(c) is called clipped to the lens (the caller handles any zoom)."""
+    if a <= .01: return
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(rot)
+        hl = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(r * .95, -r * .16, r * 1.25, r * .32), r * .12, r * .12)
+        c.drawRRect(hl, lin((0, -r * .16), (0, r * .16), [hexc("#8a5a2a"), hexc("#5a3418")])); c.drawRRect(hl, P(EP17_OUT, stroke=6))
+        c.restore()
+        if draw_inside:
+            c.save(); c.clipPath(skia.Path.Circle(x, y, r), doAntiAlias=True); draw_inside(c)
+            c.drawCircle(x, y, r, P(alpha(skia.ColorWHITE, .06)))
+            c.drawOval(skia.Rect.MakeXYWH(x - r * .6, y - r * .75, r * .7, r * .35), P(alpha(skia.ColorWHITE, .25), blur=10))   # glare
+            c.restore()
+        c.drawCircle(x, y, r + 10, P(EP17_OUT, stroke=30))
+        c.drawCircle(x, y, r + 10, P(hexc("#d9a848"), stroke=20))
+        c.drawCircle(x, y, r + 4, P(alpha(hexc("#fff0b8"), .7), stroke=4))
+
+def ep17_clock(c, x, y, R, T, hours, a=1.0, spin=0.0):
+    """ranger's pocket clock. hours = time shown (float, can run backwards); spin 0..1 adds motion-trail arcs."""
+    if a <= .01: return
+    with layer_alpha(c, a):
+        c.drawCircle(x, y + R * .12, R * 1.05, P(alpha(skia.ColorBLACK, .35), blur=R * .1))
+        c.drawCircle(x, y - R * 1.1, R * .14, P(hexc("#d9a848"))); c.drawCircle(x, y - R * 1.1, R * .14, P(EP17_OUT, stroke=6))
+        c.drawCircle(x, y, R * 1.06, lin((x - R, y - R), (x + R, y + R), [hexc("#ffe08a"), hexc("#b07a28")]))
+        c.drawCircle(x, y, R * 1.06, P(EP17_OUT, stroke=8))
+        c.drawCircle(x, y, R * .92, rad((x - R * .3, y - R * .3), R * 1.3, [hexc("#fffaf0"), hexc("#efe2c8")]))
+        for i in range(12):
+            an = math.radians(i * 30 - 90); r0 = R * (.74 if i % 3 else .66)
+            c.drawLine(x + math.cos(an) * r0, y + math.sin(an) * r0, x + math.cos(an) * R * .84, y + math.sin(an) * R * .84, P(EP17_OUT, stroke=R * (.05 if i % 3 == 0 else .025)))
+        hm = math.radians((hours % 12) * 30 - 90); mm = math.radians((hours % 1) * 360 - 90)
+        if spin > 0:
+            for k in range(6):
+                m2 = mm + (k + 1) * .14 * spin
+                c.drawLine(x, y, x + math.cos(m2) * R * .72, y + math.sin(m2) * R * .72, P(alpha(hexc("#4a7aa8"), .18 * (1 - k / 6)), stroke=R * .05))
+        c.drawLine(x, y, x + math.cos(hm) * R * .46, y + math.sin(hm) * R * .46, P(EP17_OUT, stroke=R * .08))
+        c.drawLine(x, y, x + math.cos(mm) * R * .74, y + math.sin(mm) * R * .74, P(hexc("#d83a3a"), stroke=R * .045))
+        c.drawCircle(x, y, R * .07, P(EP17_OUT))
+        c.drawOval(skia.Rect.MakeXYWH(x - R * .6, y - R * .78, R * .7, R * .3), P(alpha(skia.ColorWHITE, .35), blur=8))
+
+def ep17_rewind_arrow(c, x, y, R, T, a=1.0, cw=False):
+    """circular arrow around the clock (drawn as a path: Lilita lacks arrow glyphs). cw=False = backwards (rewind)."""
+    if a <= .01: return
+    ph = (T * (1 if cw else -1) * 220) % 360
+    rect = skia.Rect.MakeXYWH(x - R, y - R, 2 * R, 2 * R)
+    for k in range(2):
+        st = ph + k * 180
+        p = skia.Path(); p.addArc(rect, st, 120)
+        c.drawPath(p, P(alpha(EP17_OUT, a), stroke=34)); c.drawPath(p, P(alpha(hexc("#ffd83a"), a), stroke=20))
+        e = math.radians(st if not cw else st + 120)
+        tx, ty = x + math.cos(e) * R, y + math.sin(e) * R
+        d = -1 if not cw else 1
+        tgx, tgy = -math.sin(e) * d, math.cos(e) * d                     # tangent pointing along travel
+        hd = skia.Path(); hd.moveTo(tx + tgx * 44, ty + tgy * 44)
+        hd.lineTo(tx + math.cos(e) * 34, ty + math.sin(e) * 34); hd.lineTo(tx - math.cos(e) * 34, ty - math.sin(e) * 34); hd.close()
+        c.drawPath(hd, P(alpha(hexc("#ffd83a"), a))); c.drawPath(hd, P(alpha(EP17_OUT, a), stroke=6))
+
+def ep17_tray(c, x, y, w, h, T, lamp=1.0):
+    """white dissection tray with a measuring grid under a warm lamp pool."""
+    contact_shadow(c, x, y + h / 2 + 20, w * 1.05, 60, .5)
+    rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2, y - h / 2, w, h), 40, 40)
+    c.drawRRect(rr, lin((0, y - h / 2), (0, y + h / 2), [hexc("#fbf7ee"), hexc("#e2dccf")])); c.drawRRect(rr, P(EP17_OUT, stroke=8))
+    inner = skia.Rect.MakeXYWH(x - w / 2 + 30, y - h / 2 + 30, w - 60, h - 60)
+    for i in range(int((w - 60) / 50) + 1):
+        c.drawLine(inner.left() + i * 50, inner.top(), inner.left() + i * 50, inner.bottom(), P(alpha(hexc("#7ab0c8"), .35), stroke=2))
+    for j in range(int((h - 60) / 50) + 1):
+        c.drawLine(inner.left(), inner.top() + j * 50, inner.right(), inner.top() + j * 50, P(alpha(hexc("#7ab0c8"), .35), stroke=2))
+    c.drawOval(skia.Rect.MakeXYWH(x - w * .45, y - h * .5, w * .9, h * .9), P(alpha(hexc("#ffd890"), .22 * lamp), blur=60))
+
+def ep17_tweezers(c, x, y, T, rot=-30, pinch=0.0, s=1.0):
+    """steel tweezers held by a blue-gloved hand (gloves: pellets can carry germs). Tip at (x,y)."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    gap = 14 * (1 - pinch)
+    for sd in (-1, 1):
+        p = skia.Path(); p.moveTo(0, sd * 2); p.lineTo(360, sd * (gap + 18)); p.lineTo(360, sd * (gap + 4)); p.lineTo(4, sd * 0.5); p.close()
+        c.drawPath(p, lin((0, -20), (0, 20), [hexc("#eef2f6"), hexc("#8a96a2")])); c.drawPath(p, P(EP17_OUT, stroke=4))
+    glove = blob(420, 0, 120, 90, n=12, wob=.03, t=T, seed=5)
+    shaded(c, glove, hexc("#4a9ad8"), rim=alpha(hexc("#c8e8ff"), .9), rim_w=10, outline=EP17_OUT, ow=6)
+    for k in range(3):
+        f = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(310 + k * 10, -70 + k * 46, 110, 40), 20, 20)
+        c.drawRRect(f, P(hexc("#5aa8e2"))); c.drawRRect(f, P(EP17_OUT, stroke=5))
+    c.restore()
+
+def ep17_gut(c, T, meal=None, soft=0.0, pack=0.0, glow=0.0, pellet_u=0.0, xs=1.0):
+    """GULP-CAM organs inside the owl (owl-local coords): oesophagus from the beak base, glandular stomach (acid glow) and the muscular gizzard.
+    meal(c, cx, cy) draws the swallowed prey in the stomach. soft 0..1 = acid bubbles working, pack 0..1 = gizzard squeezes (pulses),
+    pellet_u 0..1 = the finished pellet travelling back up the oesophagus (0 = in the gizzard, 1 = at the beak)."""
+    gl = hexc("#bfefff")
+    c.drawPath(smooth_path([(0, -300), (4, -180), (-4, -60), (0, -10)], closed=False), P(alpha(gl, .5), stroke=44))
+    c.drawPath(smooth_path([(0, -300), (4, -180), (-4, -60), (0, -10)], closed=False), P(alpha(hexc("#ff9ab0"), .35), stroke=30))
+    st = blob(0, 30, 92, 70, n=12, wob=.04, t=T, seed=2)
+    c.drawPath(st, P(alpha(hexc("#ff7aa0"), .35 + .2 * glow))); c.drawPath(st, P(alpha(gl, .8), stroke=5))
+    sq = 1 - .14 * pack * (.5 + .5 * math.sin(T * 2 * math.pi * 2.2))
+    gz = blob(14, 140, 84 * sq, 66 / sq ** .3, n=12, wob=.03, t=T, seed=4)
+    c.drawPath(gz, lin((0, 80), (0, 210), [hexc("#d8605a"), hexc("#8a2a30")]))
+    c.drawPath(gz, P(alpha(gl, .9), stroke=6))
+    for i in range(4):                                                  # muscle bands
+        c.drawPath(smooth_path([(-50 * sq, 100 + i * 22), (14, 96 + i * 22), (76 * sq, 100 + i * 22)], closed=False), P(alpha(hexc("#ffb0a0"), .45), stroke=4))
+    if meal: meal(c, 0, 30)
+    if soft > 0:
+        for i in range(10):
+            ph = (T * .9 + i * .1) % 1
+            c.drawCircle(-60 + 12 * i, 70 - 90 * ph, (4 + 4 * ph) * soft, P(alpha(hexc("#c8ff7a"), .8 * (1 - ph) * soft), stroke=3))
+    c.drawPath(smooth_path([(14, 206), (36, 236), (16, 262)], closed=False), P(alpha(gl, .45), stroke=22))     # intestine
