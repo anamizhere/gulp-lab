@@ -9,6 +9,6 @@ NOTES = _m.NOTES + "\nThis is chapter 5, exhibit 'THE BALLOON' of a five-minute 
 TAGS = {lid: note.rstrip(".") for lid, _, note in LINES}
 MUST_SAY = {'W1': ['remember', 'exhibit'], 'W2': ['swallower', 'smaller'], 'W3': ['incredibly', 'swing'], 'W4': ['teeth', 'fold'], 'W5': ['scientists', 'think'], 'W6': ['stretches', 'stomach'], 'W7': ['swallow', 'length'], 'W8': ['sometimes', 'meal'], 'W9': ['digested', 'surface'], 'W10': ['centimetres', 'centimetre']}
 WHOLE_VO = True
-TAKE_LEN = (40.9, 61.2)
+TAKE_LEN = (41.5, 62.1)
 TAKE_MAX_PAUSE = 0.40
 JUDGE_CONTEXT = "narration for chapter 5, exhibit 'THE BALLOON' of a 5-minute YouTube nature documentary, 'Animals That Swallow the Impossible'"

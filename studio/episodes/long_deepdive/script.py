@@ -20,7 +20,7 @@ CHAPTERS = [
   ("P6", "So before it can swallow, it has to drain.", "Explaining, calm."),
   ("P7", "It tips its bill down and lets the water pour out.", "Gentle, slow."),
   ("P8", "And that's when a gull lands right on its head, hoping to steal the fish.", "Amused disbelief."),
-  ("P9", "Too late. Head back, fish goes in headfirst, and gulp. No chewing at all.", "Satisfied, soft 'gulp'."),
+  ("P9", "Too late. Head back, fish goes in head first, and gulp. No chewing at all.", "Satisfied, soft 'gulp'."),
  ]),
  ("ch2", "THE EYEBALL", "2", [
   ("F1", "Exhibit two. A frog, a cricket, and a very fast tongue.", "Curious, inviting."),
