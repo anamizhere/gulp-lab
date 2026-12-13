@@ -34,7 +34,7 @@ Read only the section you need.
 | EP09 | This Starfish Puts Its Stomach Inside Its Food! 😨 (starfish, heist) | scheduled Sat 19 Dec 14:00 UTC, `5e0JzanfWTg` | v2, no captions; QA pass; listen 8/10/9/10/10 (take 2 of 5, judge 9.5); playlist Animals That Gulp 🐾 |
 | EP12 | This Animal Eats 30,000 Ants With No Teeth! 🐜 (giant anteater, eating contest / game-show scoreboard) | scheduled Sat 26 Dec 14:00 UTC, `wgwKbDh4QrE` | v2, no captions; QA pass; listen 8/9/9/9/9 (calmer host direction, take 2 of 3 on 12 Dec, judge 9.5); playlist Animals That Gulp 🐾 |
 | EP14 | This Fish Swallows Fish Bigger Than Itself! 😱 (black swallower, deep-sea mystery reveal) | scheduled Thu 31 Dec 14:00 UTC, `XxKCRUPqBK4` | v2, no captions; QA pass; listen 9/9/9/9/10 (take 5 of 5, judge 9/9.5/9.5/9.5/9.5; first 4 too long); playlist Animals That Gulp 🐾 |
-| EP13 | Your Throat Has a Secret Trapdoor! 😵 (wrong pipe, soap-opera railway junction) | scheduled Tue 29 Dec 14:00 UTC, `APflDNeAza8` | v2, no captions; QA pass; listen 8.5/9/9.2/9.5/9.5 (take 1 of 4 on 13 Dec, judge 9.5/10/9.5/9.5/10); playlist Inside Your Body 🫁 |
+| EP13 | wrong pipe (soap-opera railway junction) | slot Tue 29 Dec 14:00 UTC, **not scheduled** | v1 upload `APflDNeAza8` set private with no publishAt on 13 Dec (naturalness 8.5 < 9, owner rule 12 Dec); retake 14 Dec 08:16 UTC on KEY_2 (cap 5) with calmer L7 direction; re-upload only on QA pass ≥9, else slip |
 | EP15 / EP16 | flamingo / python heart | slots 2 Jan / 5 Jan | in progress: voice retakes 13 Dec (see `HANDOVER.md`) |
 | LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | LONG in progress (started 12 Dec); EP17 starts when a slot frees |
 
