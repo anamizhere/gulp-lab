@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 13 Dec on the final contact sheet (8 stills 0-27 s) + 6 check stills (2.6-27.5 s) against take 1 timeline (END 30.77 s). Frame 0: crumb mid-roll at the fork with the flap swinging, AIR/FOOD signals, junction fills ~75% of frame; hook 'WRONG WAY?!' (2 words, y 430) fades 2.1-2.4 s. Shot changes/re-hooks (max gap 4.6 s): 2.6 ? + red ring on the flap, 4.4 tunnel-split close-up, 6.7 flap hero, 9.7 GULP-CAM cut + pause/AIR icon, 12.1 SAFE green light, 14.3 head cut-away (twist setup), 16.4 HA! laugh + late flap, 18.6 crumb heads down the wrong track, 21.1 alarm bell + COUGH! shake/flash, 24.3 GULP-CAM GULP! + sting, 26.3 500+ A DAY badge, 28.6 loop run-up into shot A. Twist 14.3-20.4 s (47-66%). CAPTIONS=False; on-screen English only WRONG WAY?!, ?, AIR, FOOD, EPIGLOTTIS, GULP-CAM, HA!, COUGH!, GULP!, 500+ A DAY. Nothing in top 150 px; no labels below y 1500; right-edge signs above y 900. Every claim has 2 sources in SOURCES.md (500+ = lower bound of both). Original characters; no brands. Format: character drama (soap-opera junction) vs EP12 eating contest; uniqueness card differs in every field. New: flap stationmaster, crumb, railway junction, signal lamps, alarm bell, head cut-away, 500+ badge."
+}
