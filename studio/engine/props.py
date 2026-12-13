@@ -2012,3 +2012,24 @@ def ep17_gut(c, T, meal=None, soft=0.0, pack=0.0, glow=0.0, pellet_u=0.0, xs=1.0
             ph = (T * .9 + i * .1) % 1
             c.drawCircle(-60 + 12 * i, 70 - 90 * ph, (4 + 4 * ph) * soft, P(alpha(hexc("#c8ff7a"), .8 * (1 - ph) * soft), stroke=3))
     c.drawPath(smooth_path([(14, 206), (36, 236), (16, 262)], closed=False), P(alpha(gl, .45), stroke=22))     # intestine
+
+EP17_PAL_LAB = dict(top=hexc("#2a1a12"), mid=hexc("#4a2e1c"), low=hexc("#1a100a"), glow=hexc("#ffcf7a"))
+def ep17_lab_bg(c, T, pal=EP17_PAL_LAB, blur=12, desk=1250):
+    """field-lab desk at dawn: blurred shelves of jars + window glow behind, warm lamp pool, wooden desk top."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .5, 1]))
+    with blurred(c, blur):
+        c.drawRect(skia.Rect.MakeXYWH(620, 180, 360, 520), P(alpha(hexc("#ffd9a0"), .35)))                       # window
+        for j in range(3):
+            y = 360 + j * 300
+            c.drawRect(skia.Rect.MakeXYWH(-20, y, 560, 22), P(hexc("#6a4228")))
+            for i in range(5):
+                r = rng(500 + j * 10 + i).random(3)
+                jx = 30 + i * 105; jh = 110 + 70 * r[0]
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(jx, y - jh, 80, jh), 14, 14),
+                            P(alpha(mixc(hexc("#9ad0c0"), hexc("#e8b070"), r[1]), .5)))
+        c.drawCircle(860, 760, 420, rad((860, 760), 420, [alpha(pal["glow"], .5), alpha(pal["glow"], 0)]))
+    c.drawRect(skia.Rect.MakeXYWH(0, desk, W, H - desk), lin((0, desk), (0, H), [hexc("#8a5a34"), hexc("#3a2214")]))
+    for i in range(6):
+        c.drawPath(smooth_path([(0, desk + 60 + i * 110), (400, desk + 50 + i * 112 + 10 * math.sin(i)), (W, desk + 70 + i * 108)], closed=False),
+                   P(alpha(hexc("#2a160c"), .35), stroke=4))
+    c.drawLine(0, desk, W, desk, P(alpha(hexc("#ffd9a0"), .5), stroke=4))

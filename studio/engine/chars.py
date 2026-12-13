@@ -2238,6 +2238,8 @@ def ep17_owl(c, x, y, s, T, wings=0.0, flap=0.0, tilt=0.0, beak=0.0, look=(0, 0)
         c.drawPath(body, P(alpha(hexc("#123048"), .55 * xa))); c.drawPath(body, P(alpha(gl, .8 * xa), stroke=6))
         if gut:
             with layer_alpha(c, xa): gut(c)
+    _hl = layer_alpha(c, 1 - .5 * xa) if xa > .01 else None
+    if _hl: _hl.__enter__()
     # head (rotates about the neck; neck lifts it)
     c.save(); c.translate(0, -90 - 70 * neck); c.rotate(tilt); c.translate(0, -120)
     if throat > 0:
@@ -2268,6 +2270,7 @@ def ep17_owl(c, x, y, s, T, wings=0.0, flap=0.0, tilt=0.0, beak=0.0, look=(0, 0)
     up = skia.Path(); up.moveTo(-22, 18); up.lineTo(22, 18); up.quadTo(16, 58, 0, 74 - 6 * bo); up.quadTo(-16, 58, -22, 18); up.close()
     shaded(c, up, hexc("#f2dcc2"), rim=None, gloss=True, outline=EP17_OUT, ow=5)
     c.restore()
+    if _hl: _hl.__exit__(None, None, None)
     c.restore()
 
 def ep17_mouse(c, x, y, s, T, rot=0.0, look=(1, 0), seed=0, run=0.0, xray=0.0, curl=0.0, a=1.0, facing=1):
