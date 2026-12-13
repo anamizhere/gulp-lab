@@ -36,7 +36,7 @@ Read only the section you need.
 | EP14 | This Fish Swallows Fish Bigger Than Itself! 😱 (black swallower, deep-sea mystery reveal) | scheduled Thu 31 Dec 14:00 UTC, `XxKCRUPqBK4` | v2, no captions; QA pass; listen 9/9/9/9/10 (take 5 of 5, judge 9/9.5/9.5/9.5/9.5; first 4 too long); playlist Animals That Gulp 🐾 |
 | EP13 | wrong pipe (soap-opera railway junction) | slot Tue 29 Dec 14:00 UTC, **not scheduled** | v1 upload `APflDNeAza8` set private with no publishAt on 13 Dec (naturalness 8.5 < 9, owner rule 12 Dec); retake 14 Dec 08:16 UTC on KEY_2 (cap 5) with calmer L7 direction; re-upload only on QA pass ≥9, else slip |
 | EP15 | flamingo (makeover/transformation) | slot Sat 2 Jan | built + rendered; 13 Dec best take 1 (32.9 s) but final-mix naturalness 8 then 7 (<9 gate): persona recast to a calm salon stylist; retake 14 Dec 08:15 UTC on key _4 |
-| EP16 | This Snake's Heart Grows After Dinner! 🐍 (python heart, arcade myth trial) | **QA PASS 13 Dec, NOT uploaded**: slot Tue 5 Jan 14:00 UTC, must go public after LONG, so upload once LONG is scheduled | v2, no captions; take 3 of 4 (judge 9/10/9/9/10), END 31.7 s; listen 9/10/9/10/10; −14 LUFS; loop pass; playlist Animals That Gulp 🐾 |
+| EP16 | This Snake's Heart Grows After Dinner! 🐍 (python heart, arcade myth trial) | scheduled Tue 5 Jan 14:00 UTC, `VL2Bi-QUjKc` (owner said "upload EP16" 13 Dec; after LONG's 3 Jan slot: if LONG slips, move this publishAt) | v2, no captions; take 3 of 4 (judge 9/10/9/9/10), END 31.7 s; listen 9/10/9/10/10; −14 LUFS; loop pass; playlist Animals That Gulp 🐾 |
 | LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | LONG in progress (ch0–1 voice pass); EP17 started 13 Dec (`session_01Ws6tBoMth6SrjcbYxfpPFn`) |
 
 ### Owner decisions
