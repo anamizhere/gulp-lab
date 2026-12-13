@@ -576,3 +576,41 @@ def ep17_hack(seed=1704):
     return norm(reverb(y, .15, .4), .85)
 
 LIB.update(ep17_rewind=ep17_rewind, ep17_swoop=ep17_swoop, ep17_squeeze=ep17_squeeze, ep17_hack=ep17_hack)
+
+# ------------------------------------------------------------------ EP18 sounds (eel escape)
+def ep18_wriggle(d=.9, seed=1801, n=5):
+    """signature: rubbery eel wriggle: n quick squeaky slides (wobbling band-passed tone, alternating up/down) over a slippery wet hiss."""
+    out = np.zeros(int(d * SR), np.float32); g = d / n
+    for i in range(n):
+        dd = g * 1.1; t = t_(dd); up = i % 2 == 0
+        f0, f1 = (700, 1150) if up else (1100, 680)
+        f = f0 * (f1 / f0) ** (t / dd) * (1 + .06 * np.sin(2 * np.pi * 38 * t))
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + .35 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+        y = bp(tone.astype(np.float32), 500, 2600) * env(len(t), .015, dd * .8, 1.6) * .6
+        s = int(i * g * SR); out[s:s + len(y)] += y[:len(out) - s]
+    out += bp(noise(d, seed), 2500, 7000) * .05 * env(len(out), .05, d * .9, 1.0)
+    return norm(reverb(out, .18, .5, 4, 4000), .75)
+
+def ep18_flup(seed=1802):
+    """signature: gill-cover 'flup': a soft fleshy flap (low thump) + a short water-burble out of the slit."""
+    d = .4; t = t_(d)
+    th = np.sin(2 * np.pi * np.cumsum(150 * (0.6 ** (t / .15))) / SR) * env(len(t), .003, .09, 3.0)
+    fl = lp(noise(d, seed), 900) * env(len(t), .002, .05, 4) * .7
+    bub = np.zeros(len(t), np.float32)
+    for k in range(4):
+        s = int((.06 + .05 * k) * SR); dd = .05; tt = t_(dd)
+        b = np.sin(2 * np.pi * np.cumsum(500 + 900 * tt / dd + 120 * k) / SR) * np.exp(-tt * 60)
+        bub[s:s + len(b)] += b[:len(bub) - s] * .35
+    return norm(reverb((th + fl + bub).astype(np.float32), .2, .5, 4, 3000), .85)
+
+def ep18_stopwatch(n=8, gap=.11, seed=1803):
+    """signature: mission stopwatch: a clicky start button then n fast mechanical ticks (bright metal) with a tiny ring."""
+    d = n * gap + .4; out = np.zeros(int(d * SR), np.float32)
+    b = bp(noise(.03, seed), 900, 3000) * env(int(.03 * SR), .001, .02, 3) * 1.2; out[:len(b)] += b
+    for i in range(n):
+        dd = .05; t = t_(dd)
+        y = (np.sin(2 * np.pi * 3400 * t) * .4 + bp(noise(dd, seed + i), 3000, 8000)) * np.exp(-t * 120)
+        s = int((.08 + i * gap) * SR); out[s:s + len(y)] += y.astype(np.float32)
+    return norm(reverb(out, .12, .4, 5, 6000), .7)
+
+LIB.update(ep18_wriggle=ep18_wriggle, ep18_flup=ep18_flup, ep18_stopwatch=ep18_stopwatch)

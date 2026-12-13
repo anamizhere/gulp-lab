@@ -2033,3 +2033,149 @@ def ep17_lab_bg(c, T, pal=EP17_PAL_LAB, blur=12, desk=1250):
         c.drawPath(smooth_path([(0, desk + 60 + i * 110), (400, desk + 50 + i * 112 + 10 * math.sin(i)), (W, desk + 70 + i * 108)], closed=False),
                    P(alpha(hexc("#2a160c"), .35), stroke=4))
     c.drawLine(0, desk, W, desk, P(alpha(hexc("#ffd9a0"), .5), stroke=4))
+
+
+# ================================================================== EP18 (eel escape): murky river, X-ray monitor, EXIT sign, stopwatch, tally
+EP18_PAL_RIVER = dict(top=hexc("#4a5a2a"), mid=hexc("#2c3a1e"), low=hexc("#141a0e"), glow=hexc("#e8d27a"),
+                      weed=hexc("#2f5a34"), weed2=hexc("#4f8a46"), stone=hexc("#3a3428"), mote=hexc("#f0e6b0"))
+EP18_PAL_DUSK = dict(EP18_PAL_RIVER, top=hexc("#6a4a3a"), glow=hexc("#ffb070"), mid=hexc("#2e3424"))
+EP18_PAL_XRAY = dict(top=hexc("#0a1e36"), mid=hexc("#06142a"), low=hexc("#020812"), glow=hexc("#8fe6ff"))
+
+def ep18_river_bg(c, T, pal, blur=10, cam_x=0.0, cam_y=0.0, bed=1560):
+    """3 parallax layers under water: murky gradient + god-rays (blurred far weeds), mid reeds + stones, river bed."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .5, 1]))
+    with blurred(c, blur):
+        for k in range(5):                                             # slanted light shafts from the surface
+            x = 120 + k * 230 + 40 * math.sin(T * .4 + k) - cam_x * .05
+            sh = skia.Path(); sh.moveTo(x, -50); sh.lineTo(x + 120, -50); sh.lineTo(x + 360, H); sh.lineTo(x + 160, H); sh.close()
+            c.drawPath(sh, P(alpha(pal["glow"], .10 + .05 * math.sin(T * .7 + k * 2)), blur=30))
+        for i in range(10):                                            # far weeds
+            r = rng(410 + i).random(3)
+            x = (r[0] * (W + 300) - 150 - cam_x * .2) % (W + 300) - 150; hgt = 600 + 600 * r[1]
+            wp = skia.Path(); wp.moveTo(x, H)
+            for j in range(1, 9):
+                u = j / 8; wp.lineTo(x + 40 * math.sin(T * 1.1 + u * 3 + i) * u, H - hgt * u)
+            c.drawPath(wp, P(alpha(pal["weed"], .5 + .3 * r[2]), stroke=26 + 20 * r[2]))
+    for i in range(6):                                                 # mid reeds
+        r = rng(510 + i).random(3)
+        x = (r[0] * (W + 200) - 100 - cam_x * .5) % (W + 200) - 100; hgt = 380 + 360 * r[1]
+        wp = skia.Path(); wp.moveTo(x, bed + 40)
+        for j in range(1, 9):
+            u = j / 8; wp.lineTo(x + 50 * math.sin(T * 1.4 + u * 3 + i * 2) * u, bed + 40 - hgt * u)
+        c.drawPath(wp, P(shade(pal["weed2"], -.2), stroke=22)); c.drawPath(wp, P(alpha(pal["glow"], .25), stroke=5))
+    gp = skia.Path(); gp.moveTo(0, bed)
+    for k in range(13): gp.lineTo(k * 90, bed - 24 * math.sin(k * 1.7) - cam_y * .1)
+    gp.lineTo(W, H); gp.lineTo(0, H); gp.close()
+    c.drawPath(gp, lin((0, bed - 30), (0, H), [shade(pal["stone"], .15), pal["low"]]))
+    for i in range(9):                                                 # pebbles
+        r = rng(610 + i).random(3); px = (r[0] * W - cam_x * .7) % W; py = bed + 40 + 260 * r[1]; pr = 22 + 30 * r[2]
+        st = blob(px, py, pr * 1.4, pr, n=8, wob=.1, seed=i); shaded(c, st, pal["stone"], gloss=False)
+
+def ep18_particles(c, T, pal, n=30, seed=7, a=.5):
+    """foreground silt specks + a few bubbles."""
+    R = rng(seed)
+    for i in range(n):
+        x = (R.random() * W + T * 14 * (R.random() - .5)) % W; y = (R.random() * H - T * 20 * R.random()) % H; r = 2 + 4 * R.random()
+        c.drawCircle(x, y, r, P(alpha(pal.get("mote", skia.ColorWHITE), a * (.4 + .6 * R.random())), blur=1.5))
+    bubbles(c, T, (60, 300, 1020, 1800), n=8, seed=seed + 3, a=a * .7, rmax=12, speed=90)
+
+def ep18_xray_bg(c, T, drift=0.0):
+    """X-ray monitor field: deep blue with a faint grid and a slow scan bar."""
+    c.drawRect(skia.Rect.MakeWH(W, H), rad((W / 2, H * .45), H * .85, [hexc("#12305a"), hexc("#030b18")]))
+    off = (drift * 40 + T * 10) % 90
+    for i in range(-1, 14): c.drawLine(i * 90 - off, 0, i * 90 - off, H, P(alpha(hexc("#2a6aa0"), .22), stroke=2))
+    for j in range(23): c.drawLine(0, j * 90, W, j * 90, P(alpha(hexc("#2a6aa0"), .22), stroke=2))
+    yy = (T * 480) % (H + 200) - 100
+    c.drawRect(skia.Rect.MakeXYWH(0, yy, W, 70), P(alpha(hexc("#8fe6ff"), .07), blur=24))
+
+def ep18_monitor(c, x, y, w, h, T, draw_inside=None, a=1.0, rec=True, tag="X-RAY"):
+    """chunky lab monitor bezel (rounded, dark teal plastic, rim light), screen with scan lines + REC dot + tag."""
+    with layer_alpha(c, a):
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2 + 14, y - h / 2 + 26, w, h), 46, 46), P(alpha(skia.ColorBLACK, .45), blur=22))
+        bez = skia.Path(); bez.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2, y - h / 2, w, h), 46, 46))
+        shaded(c, bez, hexc("#2a3a40"), rim=hexc("#9fe8ff"), rim_w=8, gloss=False, outline=hexc("#0a1014"), ow=6)
+        sr = skia.Rect.MakeXYWH(x - w / 2 + 40, y - h / 2 + 40, w - 80, h - 110)
+        c.save(); c.clipRRect(skia.RRect.MakeRectXY(sr, 22, 22), doAntiAlias=True)
+        c.drawRect(sr, P(hexc("#04101e")))
+        if draw_inside: draw_inside(c, sr)
+        for j in range(int(sr.top()), int(sr.bottom()), 6): c.drawLine(sr.left(), j, sr.right(), j, P(alpha(skia.ColorBLACK, .18), stroke=2))
+        c.drawRect(sr, rad((sr.centerX(), sr.centerY()), max(sr.width(), sr.height()) * .7, [alpha(skia.ColorBLACK, 0), alpha(skia.ColorBLACK, .45)], [.6, 1]))
+        c.restore()
+        c.drawRRect(skia.RRect.MakeRectXY(sr, 22, 22), P(hexc("#0a1014"), stroke=6))
+        if rec:
+            on = math.sin(T * 6) > -.3
+            c.drawCircle(sr.left() + 44, sr.top() + 44, 14, P(hexc("#ff2d3b") if on else alpha(hexc("#ff2d3b"), .3)))
+            text(c, tag, sr.left() + 150, sr.top() + 60, 46, fill=hexc("#8fe6ff"))
+        for k in range(3):                                             # knobs on the bottom bezel
+            kx = x + w / 2 - 90 - k * 70; ky = y + h / 2 - 36
+            c.drawCircle(kx, ky, 18, rad((kx - 5, ky - 5), 20, [hexc("#7a8a90"), hexc("#26343a")])); c.drawCircle(kx, ky, 18, P(hexc("#0a1014"), stroke=3))
+
+def ep18_arrow_path(x0, y0, x1, y1, w=26, head=60):
+    """thick arrow shape (drawn as a path: Lilita lacks the glyph)."""
+    ang = math.atan2(y1 - y0, x1 - x0); ca, sa = math.cos(ang), math.sin(ang); L = math.hypot(x1 - x0, y1 - y0)
+    def T_(u, v): return (x0 + ca * u - sa * v, y0 + sa * u + ca * v)
+    p = skia.Path(); pts = [(0, -w / 2), (L - head, -w / 2), (L - head, -head * .7), (L, 0), (L - head, head * .7), (L - head, w / 2), (0, w / 2)]
+    p.moveTo(*T_(*pts[0]))
+    for q in pts[1:]: p.lineTo(*T_(*q))
+    p.close(); return p
+
+def ep18_exit_sign(c, x, y, s, T, lit=1.0, rot=0.0, arrow=-1, a=1.0, word="EXIT"):
+    """glowing green EXIT box sign with a drawn arrow (arrow=-1 left, +1 right, 0 none). lit 0..1 powers it up."""
+    with layer_alpha(c, a):
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+        flick = 1.0 if lit >= 1 else lit * (.6 + .4 * (math.sin(T * 47) > 0))
+        g = hexc("#3dff7a")
+        if flick > 0: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-190, -80, 380, 160), 30, 30), P(alpha(g, .45 * flick), blur=40))
+        box = skia.Path(); box.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-170, -66, 340, 132), 20, 20))
+        c.drawPath(box, P(mixc(hexc("#0f3a1e"), hexc("#14b04a"), flick))); c.drawPath(box, P(hexc("#0a1a10"), stroke=8))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-160, -58, 320, 28), 14, 14), P(alpha(skia.ColorWHITE, .18 * flick)))
+        tx = 30 if arrow < 0 else (-30 if arrow > 0 else 0)
+        text(c, word, tx, 34, 96, fill=mixc(hexc("#6a8a70"), skia.ColorWHITE, flick), sw=8)
+        if arrow:
+            ax = -110 if arrow < 0 else 110
+            ap = ep18_arrow_path(ax - 40 * arrow, 0, ax + 40 * arrow, 0, w=18, head=36)
+            c.drawPath(ap, P(mixc(hexc("#6a8a70"), skia.ColorWHITE, flick))); c.drawPath(ap, P(hexc("#0a1a10"), stroke=5))
+        c.restore()
+
+def ep18_stopwatch(c, x, y, r, T, sec, a=1.0, run=1.0):
+    """mission stopwatch: chrome case, crown button, white face with 60 ticks, red second hand at `sec` seconds."""
+    with layer_alpha(c, a):
+        c.drawCircle(x + 10, y + 16, r * 1.05, P(alpha(skia.ColorBLACK, .4), blur=14))
+        cr = skia.Rect.MakeXYWH(x - r * .18, y - r * 1.32, r * .36, r * .24); c.drawRRect(skia.RRect.MakeRectXY(cr, 8, 8), P(hexc("#c8d0d8")))
+        c.drawRRect(skia.RRect.MakeRectXY(cr, 8, 8), P(hexc("#14121c"), stroke=4))
+        c.drawRect(skia.Rect.MakeXYWH(x - r * .08, y - r * 1.1, r * .16, r * .14), P(hexc("#8a949c")))
+        case = skia.Path(); case.addCircle(x, y, r)
+        shaded(c, case, hexc("#b8c2cc"), rim=hexc("#ffffff"), rim_w=8, outline=hexc("#14121c"), ow=6)
+        c.drawCircle(x, y, r * .84, rad((x - r * .2, y - r * .3), r, [hexc("#ffffff"), hexc("#dfe6ee")]))
+        c.drawCircle(x, y, r * .84, P(hexc("#14121c"), stroke=4))
+        for k in range(60):
+            an = k / 60 * 2 * math.pi; l = .14 if k % 5 == 0 else .07
+            c.drawLine(x + math.sin(an) * r * (.8 - l), y - math.cos(an) * r * (.8 - l), x + math.sin(an) * r * .8, y - math.cos(an) * r * .8,
+                       P(hexc("#14121c"), stroke=5 if k % 5 == 0 else 2))
+        an = sec / 60 * 2 * math.pi
+        ws = skia.Path(); ws.moveTo(x, y); ws.arcTo(skia.Rect.MakeXYWH(x - r * .7, y - r * .7, r * 1.4, r * 1.4), -90, sec / 60 * 360, False); ws.close()
+        c.drawPath(ws, P(alpha(hexc("#ff2d3b"), .18)))
+        c.drawLine(x - math.sin(an) * r * .15, y + math.cos(an) * r * .15, x + math.sin(an) * r * .74, y - math.cos(an) * r * .74, P(hexc("#ff2d3b"), stroke=7))
+        c.drawCircle(x, y, r * .08, P(hexc("#14121c")))
+
+def ep18_tally(c, x, y, T, k=1.0, escaped=9, total=32, cols=8, cell=96, hi=1.0, a=1.0, dim=0.0):
+    """32 tiny eel icons in a grid; the first `escaped` turn bright green (hi 0..1), the rest stay dim grey. k = how many shown (0..1)."""
+    rows = math.ceil(total / cols); x0 = x - (cols - 1) * cell / 2; y0 = y - (rows - 1) * cell / 2
+    with layer_alpha(c, a):
+        for i in range(total):
+            app = clamp(k * total - i)
+            if app <= 0: continue
+            cx, cy = x0 + (i % cols) * cell, y0 + (i // cols) * cell
+            g = hi if i < escaped else 0.0
+            col = mixc(hexc("#5a6068"), hexc("#3dff7a"), g)
+            sc = back(app) if app < 1 else 1.0
+            if g > .5: cy += 6 * math.sin(T * 7 + i)                      # escapers wriggle
+            c.save(); c.translate(cx, cy); c.scale(sc, sc)
+            if i >= escaped and dim > 0: c.saveLayerAlpha(None, int(255 * (1 - .65 * dim)))
+            ep = skia.Path(); ep.moveTo(-34, 6)
+            ep.cubicTo(-18, -14, -2, 18, 14, -2); ep.cubicTo(22, -10, 30, -8, 36, -4)
+            c.drawPath(ep, P(hexc("#14121c"), stroke=22)); c.drawPath(ep, P(col, stroke=14))
+            c.drawCircle(30, -8, 4, P(hexc("#14121c")))
+            if g > .5: c.drawPath(ep, P(alpha(hexc("#3dff7a"), .35 * g), stroke=30, blur=10))
+            if i >= escaped and dim > 0: c.restore()
+            c.restore()
