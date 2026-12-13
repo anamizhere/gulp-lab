@@ -7,12 +7,13 @@
  "_lufs": -14.0,
  "listen_all_>=8": true,
  "_listen": {
-  "voice_naturalness": 8.5,
-  "intelligibility": 9.0,
-  "music_balance": 9.2,
-  "sfx_timing": 9.5,
-  "clipping_harshness": 9.5
+  "voice_naturalness": 8,
+  "intelligibility": 9,
+  "music_balance": 9,
+  "sfx_timing": 9,
+  "clipping_harshness": 9
  },
+ "voice_naturalness_>=9": false,
  "line1_<=9_words": true,
  "words_65_95": true,
  "voice_heard_ok": true,
@@ -32,5 +33,5 @@
  "manual:no_brands_or_copied": true,
  "manual:format_differs_from_previous": true,
  "manual:new_character_or_prop": true,
- "pass": true
+ "pass": false
 }
