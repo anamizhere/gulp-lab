@@ -2540,3 +2540,143 @@ def ep18_sleeper_to_world(x, y, s, px, py, rot=0.0, flip=False):
     """fish-local point -> world (same transform as ep18_sleeper)."""
     lx = (-px if flip else px) * s; ly = py * s; r = math.radians(rot)
     return (x + lx * math.cos(r) - ly * math.sin(r), y + lx * math.sin(r) + ly * math.cos(r))
+
+# ------------------------------------------------------------------ EP19 pill journey (generic capsule, liver, velvet villi)
+EP19 = dict(coral=hexc("#ff6b5a"), coral_d=hexc("#b8303a"), cream=hexc("#fff1d6"), cream_d=hexc("#d9b98a"),
+            line=hexc("#3a1420"), rim=hexc("#ffe7b0"), mint=hexc("#7dffc8"), mint_d=hexc("#1f9a72"),
+            liver=hexc("#8a3a4c"), liver_d=hexc("#4a1626"), liver_rim=hexc("#ffb0a0"), amber=hexc("#ffb43a"),
+            vel=hexc("#ff7d9c"), vel_d=hexc("#9c2048"), vel_rim=hexc("#ffd0dc"), changed=hexc("#b9a2d8"))
+EP19_CAP_L, EP19_CAP_R = 520.0, 112.0
+
+def _ep19_pill_path(x0, x1, R):
+    p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0, -R, x1, R), R, R)); return p
+
+def ep19_capsule(c, x, y, s, T, rot=0.0, open_=0.0, look=(0, 0), mood=0.6, squash=0.0, glow=0.0, face=True, a=1.0,
+                 blink_seed=3, worried=0.0, wob=0.0):
+    """EP19 hero prop/character: a GENERIC two-tone capsule (coral body + cream cap, no markings, no brand), with a small face on
+    the coral half. Origin = centre, s=1 is 520 px long. open_ 0..1 = the shell breaks open (halves drift apart and tilt, the powder
+    inside shows). squash = peristalsis squeeze (thinner + longer). wob = jelly wobble amount."""
+    C = EP19; L, R = EP19_CAP_L, EP19_CAP_R
+    c.save(); c.translate(x, y); c.rotate(rot)
+    sq = 1 + .18 * squash + .04 * wob * math.sin(T * 17); c.scale(s * sq, s / sq)
+    if a < .999: c.saveLayerAlpha(None, int(255 * clamp(a)))
+    if glow > 0: c.drawOval(skia.Rect.MakeLTRB(-L * .62, -R * 1.7, L * .62, R * 1.7), P(alpha(C["amber"], .35 * glow), blur=50))
+    k = ease_out(open_); gap = 170 * k; tilt = 24 * k
+    # contact shadow (soft, under the body)
+    c.drawOval(skia.Rect.MakeLTRB(-L * .45, R * .95, L * .45, R * 1.25), P(alpha(skia.ColorBLACK, .22 * (1 - k)), blur=14))
+    def half(sign):
+        c.save(); c.translate(sign * gap * .5, 8 * k); c.rotate(sign * tilt)
+        if sign < 0:
+            body = _ep19_pill_path(-L / 2, 30, R); clipr = skia.Rect.MakeLTRB(-L, -2 * R, 6, 2 * R); base, dark = C["coral"], C["coral_d"]
+        else:
+            body = _ep19_pill_path(-36, L / 2, R * 1.04); clipr = skia.Rect.MakeLTRB(-36, -2 * R, L, 2 * R); base, dark = C["cream"], C["cream_d"]
+        c.save(); c.clipRect(clipr, doAntiAlias=True)
+        if k > .02:                                                   # powder inside, seen through the open end
+            c.drawOval(skia.Rect.MakeLTRB(sign * 10 - 40, -R * .8, sign * 10 + 40, R * .8), P(shade(C["cream"], -.1)))
+        c.drawPath(body, lin((0, -R), (0, R), [shade(base, .25), base, dark], [0, .45, 1]))
+        c.save(); c.clipPath(body, doAntiAlias=True)                   # rim light along the bottom edge + key light top
+        c.drawOval(skia.Rect.MakeLTRB(-L * .6, R * .55, L * .6, R * 1.6), P(alpha(C["rim"], .55), blur=10))
+        c.drawRect(skia.Rect.MakeLTRB(-L, -R * 1.2, L, -R * .55), P(alpha(skia.ColorWHITE, .12), blur=6))
+        c.restore()
+        c.drawPath(body, P(C["line"], stroke=9))
+        c.restore()
+        if k > .02:                                                   # open rim
+            ex = 6 if sign < 0 else -36; rw = 34 * min(1, k * 2); rh = R * .9
+            c.drawOval(skia.Rect.MakeLTRB(ex - rw, -rh, ex + rw, rh), P(shade(dark, -.25)))
+            c.drawOval(skia.Rect.MakeLTRB(ex - rw * .7, -rh * .75, ex + rw * .7, rh * .75), P(shade(C["cream"], -.05)))
+            c.drawOval(skia.Rect.MakeLTRB(ex - rw, -rh, ex + rw, rh), P(C["line"], stroke=7))
+        c.restore()
+    half(-1); half(1)
+    # gloss streak across both halves
+    if k < .5:
+        g = skia.Path(); g.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-L * .36, -R * .72, L * .36, -R * .5), 12, 12))
+        c.drawPath(g, P(alpha(skia.ColorWHITE, .55 * (1 - 2 * k)), blur=3))
+        c.drawCircle(L * .3, -R * .58, 9, P(alpha(skia.ColorWHITE, .8 * (1 - 2 * k))))
+    if face and k < .6:
+        fa = 1 - k / .6
+        with layer_alpha(c, fa):
+            fx = -112 - gap * .5
+            for ex in (-42, 42):
+                eye(c, fx + ex, -18, 25, T, look=look, blink_seed=blink_seed + (ex > 0), lid=.15 * worried)
+                if worried > 0:                                        # worried brows
+                    c.drawLine(fx + ex - 22, -58 - 6 * (ex < 0) * worried, fx + ex + 20, -58 - 6 * (ex > 0) * worried,
+                               P(alpha(C["line"], worried), stroke=7))
+            c.drawOval(skia.Rect.MakeXYWH(fx - 92, 18, 40, 20), P(alpha(hexc("#ff3a5a"), .45), blur=6))
+            c.drawOval(skia.Rect.MakeXYWH(fx + 52, 18, 40, 20), P(alpha(hexc("#ff3a5a"), .45), blur=6))
+            m = skia.Path(); sm = lerp(16, -10, worried) * mood
+            m.moveTo(fx - 22, 34); m.quadTo(fx, 34 + sm, fx + 22, 34)
+            c.drawPath(m, P(C["line"], stroke=7))
+    if a < .999: c.restore()
+    c.restore()
+
+def ep19_particle(c, x, y, r, T, changed=0.0, seed=0, a=1.0, glow=.6):
+    """medicine particle: a soft glowing mint grain; changed 0..1 -> dull lavender (after the liver)."""
+    col = mixc(EP19["mint"], EP19["changed"], changed); g = glow * (1 - .7 * changed)
+    if g > 0: c.drawCircle(x, y, r * 2.4, P(alpha(col, .3 * g * a), blur=r * 1.2))
+    c.drawCircle(x, y, r, P(alpha(shade(col, -.45), a)))
+    c.drawCircle(x, y, r * .78, P(alpha(col, a)))
+    c.drawCircle(x - r * .3, y - r * .3, r * .28, P(alpha(skia.ColorWHITE, .8 * a)))
+
+def ep19_liver_path():
+    p = skia.Path()
+    p.moveTo(-330, -40); p.cubicTo(-300, -170, -60, -190, 120, -150); p.cubicTo(260, -125, 360, -90, 350, -20)
+    p.cubicTo(340, 40, 230, 70, 120, 110); p.cubicTo(20, 150, -120, 190, -230, 150); p.cubicTo(-320, 115, -350, 40, -330, -40)
+    p.close(); return p
+
+def ep19_liver(c, x, y, s, T, look=(0, 0), scan=0.0, scan_on=0.0, mood=.5, blink_seed=5, a=1.0):
+    """EP19: the liver as a calm checkpoint officer. Origin = centre, s=1 is ~700 px wide. Plum-brown lobes, gallbladder tuck,
+    face on the big right lobe (viewer's left), and an amber scanner visor band; scan 0..1 = beam position, scan_on = beam alpha."""
+    C = EP19
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if a < .999: c.saveLayerAlpha(None, int(255 * clamp(a)))
+    c.drawOval(skia.Rect.MakeLTRB(-300, 150, 300, 220), P(alpha(skia.ColorBLACK, .3), blur=20))
+    body = ep19_liver_path()
+    c.drawPath(body, rad((-120, -110), 520, [shade(C["liver"], .3), C["liver"], C["liver_d"]], [0, .45, 1]))
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    c.drawPath(body, P(alpha(C["liver_rim"], .6), stroke=26, blur=10))                 # rim light
+    sh = skia.Path(body); sh.offset(16, 22); c.drawPath(sh, P(alpha(C["liver"], .9), blur=12))
+    lob = skia.Path(); lob.moveTo(60, -150); lob.cubicTo(40, -60, 70, 20, 120, 110)        # lobe groove
+    c.drawPath(lob, P(alpha(C["liver_d"], .8), stroke=10, blur=2))
+    for i in range(14):                                                                 # soft lobule texture
+        r_ = rng(i + 40); px, py = -280 + 600 * r_.random(), -140 + 260 * r_.random()
+        c.drawCircle(px, py, 10 + 14 * r_.random(), P(alpha(C["liver_d"], .18), blur=4))
+    c.restore()
+    c.drawOval(skia.Rect.MakeXYWH(-150, -150, 170, 40), P(alpha(skia.ColorWHITE, .28), blur=8))   # gloss
+    gb = skia.Path(); gb.addOval(skia.Rect.MakeXYWH(40, 80, 70, 100)); c.drawPath(gb, lin((40, 80), (110, 180), [hexc("#8fd07a"), hexc("#3d7a3a")]))
+    c.drawPath(gb, P(C["line"], stroke=7))
+    c.drawPath(body, P(C["line"], stroke=10))
+    # face
+    for ex in (-190, -80):
+        eye(c, ex, -50, 34, T, look=look, blink_seed=blink_seed + (ex > -100), lid=.35)
+    m = skia.Path(); m.moveTo(-170, 30); m.quadTo(-135, 30 + 26 * mood, -100, 30); c.drawPath(m, P(C["line"], stroke=8))
+    c.drawOval(skia.Rect.MakeXYWH(-250, 0, 46, 22), P(alpha(hexc("#ff6a8a"), .45), blur=6))
+    c.drawOval(skia.Rect.MakeXYWH(-70, 0, 46, 22), P(alpha(hexc("#ff6a8a"), .45), blur=6))
+    # scanner visor band + beam
+    vis = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-250, -100, -20, -86), 7, 7)
+    c.drawRRect(vis, P(alpha(C["amber"], .9))); c.drawRRect(vis, P(C["line"], stroke=5))
+    if scan_on > 0:
+        bx = lerp(-330, 350, scan)
+        c.drawRect(skia.Rect.MakeLTRB(bx - 8, -230, bx + 8, 230), P(alpha(C["amber"], .8 * scan_on), blur=6))
+        c.drawRect(skia.Rect.MakeLTRB(bx - 60, -230, bx + 60, 230), P(alpha(C["amber"], .18 * scan_on), blur=24))
+    if a < .999: c.restore()
+    c.restore()
+
+def ep19_villus(c, x, y, h, w, T, sway=0.0, soak=0.0, seed=0, lit=0.0, gulp=0.0):
+    """EP19 velvet villus: a soft rose finger rooted at (x, y) growing up by h. soak 0..1 fills it with mint glow from the tip;
+    gulp 0..1 = a little swallow bulge travelling down."""
+    C = EP19
+    bend = sway * h * .18
+    tip = (x + bend, y - h)
+    bul = 1 + .35 * math.sin(math.pi * clamp(gulp)) if 0 < gulp < 1 else 1
+    pts_l = [(x - w * .5, y), (x - w * .48 + bend * .3, y - h * .45), (tip[0] - w * .46 * bul, tip[1] + w * .5)]
+    pts_r = [(tip[0] + w * .46 * bul, tip[1] + w * .5), (x + w * .48 + bend * .3, y - h * .45), (x + w * .5, y)]
+    p = smooth_path(pts_l + [(tip[0], tip[1] - w * .05)] + pts_r, closed=True, tension=.45)
+    c.drawPath(p, lin((x, y - h), (x, y), [shade(C["vel"], .2), C["vel"], C["vel_d"]], [0, .4, 1]))
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    c.drawPath(p, P(alpha(C["vel_rim"], .55), stroke=w * .22, blur=w * .1))
+    if soak > 0:
+        c.drawRect(skia.Rect.MakeLTRB(x - w + bend, tip[1] - w, x + w + bend, tip[1] + (h + w) * soak), P(alpha(shade(C["mint"], .1), .8), blur=w * .2))
+    c.restore()
+    if lit > 0: c.drawPath(p, P(alpha(C["mint"], .7 * lit), stroke=8, blur=4))
+    c.drawPath(p, P(alpha(shade(C["vel_d"], -.4), .9), stroke=5))
+    c.drawCircle(tip[0] - w * .14, tip[1] + w * .3, w * .09, P(alpha(skia.ColorWHITE, .55)))

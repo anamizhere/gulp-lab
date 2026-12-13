@@ -2179,3 +2179,221 @@ def ep18_tally(c, x, y, T, k=1.0, escaped=9, total=32, cols=8, cell=96, hi=1.0, 
             if g > .5: c.drawPath(ep, P(alpha(hexc("#3dff7a"), .35 * g), stroke=30, blur=10))
             if i >= escaped and dim > 0: c.restore()
             c.restore()
+
+# ------------------------------------------------------------------ EP19 pill journey (wine-red body tunnels + mission-control HUD)
+EP19_PAL_THROAT = dict(top=hexc("#5a0f2a"), mid=hexc("#2a0616"), low=hexc("#12020a"), ring=hexc("#c8385e"), hi=hexc("#ff9ab4"))
+EP19_PAL_STOMACH = dict(top=hexc("#6a1a3c"), mid=hexc("#3a0c26"), low=hexc("#1a0414"), ring=hexc("#b8406a"), hi=hexc("#ffb0c8"),
+                        acid=hexc("#c8d84a"), acid_d=hexc("#6a7a1a"))
+EP19_PAL_GUT = dict(top=hexc("#7a1a40"), mid=hexc("#40102a"), low=hexc("#1c0612"), ring=hexc("#e0507a"), hi=hexc("#ffc0d4"))
+EP19_AMBER = hexc("#ffb43a"); EP19_MINT = hexc("#7dffc8"); EP19_NAVY = hexc("#06101e")
+
+def ep19_tunnel(c, T, pal, z=0.0, vp=(540, 860), n=12, squeeze=0.0, blur=6):
+    """POV muscle tunnel: ridged rings rushing towards the camera from a vanishing point. z = distance travelled (ring units);
+    squeeze 0..1 tightens the far rings (peristalsis wave)."""
+    c.drawRect(skia.Rect.MakeWH(W, H), rad(vp, 1500, [pal["low"], pal["mid"], pal["top"]], [0, .35, 1]))
+    with blurred(c, blur):
+        for i in range(n, 0, -1):
+            d = i - (z % 1)                                    # ring depth (1 = closest)
+            if d <= .05: continue
+            sc = 1.9 / d; sqz = 1 - .35 * squeeze * math.exp(-((d - 3) ** 2) / 2)
+            rx, ry = 520 * sc * sqz, 760 * sc * sqz; wob = 10 * sc * math.sin(T * 2 + i + math.floor(z))
+            cx, cy = vp[0] + (540 - vp[0]) * (1 - 1 / d) * .4, vp[1] + 60 * (1 - 1 / d)
+            r = skia.Rect.MakeLTRB(cx - rx, cy - ry + wob, cx + rx, cy + ry - wob)
+            fog = clamp(1.2 - d / n)
+            c.drawOval(r, P(alpha(shade(pal["ring"], -.35), .9 * fog), stroke=90 * sc))
+            c.drawOval(r, P(alpha(pal["hi"], .32 * fog), stroke=14 * sc, blur=6 * sc))
+    c.drawCircle(*vp, 140, P(alpha(pal["low"], .9), blur=60))
+
+def ep19_oesophagus(c, T, wave, cap_y, a=1.0, x=540, y0=-200, y1=2100, w=330):
+    """cut-away oesophagus (vertical muscular tube); wave = y of the squeezing ring (peristalsis), drawn above the capsule."""
+    C = EP19_PAL_THROAT
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [hexc("#2a0a1e"), hexc("#14040e")]))
+    with blurred(c, 10):                                          # back layer: ribs / soft tissue
+        for k in range(7):
+            yy = (k * 300 + T * 40) % 2200 - 150
+            c.drawOval(skia.Rect.MakeXYWH(-200, yy, 1480, 140), P(alpha(hexc("#4a1430"), .5)))
+    def half_w(y):
+        d = (y - wave) / 170.0
+        return w * .5 * (1 - .5 * math.exp(-d * d)) + (w * .18 * math.exp(-((y - cap_y) / 260) ** 2) if cap_y is not None else 0)
+    ys = [y0 + (y1 - y0) * i / 60 for i in range(61)]
+    left = [(x - half_w(y) - 70, y) for y in ys]; right = [(x + half_w(y) + 70, y) for y in ys[::-1]]
+    wall = smooth_path(left + right, closed=True, tension=.3)
+    c.drawPath(wall, lin((x - 300, 0), (x + 300, 0), [hexc("#b8304e"), hexc("#ff7a96"), hexc("#b8304e")]))
+    c.drawPath(wall, P(hexc("#3a0a1e"), stroke=10))
+    lum = smooth_path([(x - half_w(y), y) for y in ys] + [(x + half_w(y), y) for y in ys[::-1]], closed=True, tension=.3)
+    c.drawPath(lum, lin((x - 160, 0), (x + 160, 0), [hexc("#5a1028"), hexc("#7a1e3a"), hexc("#5a1028")]))
+    c.save(); c.clipPath(wall, doAntiAlias=True)
+    for k in range(16):                                           # circular muscle bands
+        yy = y0 + k * (y1 - y0) / 16
+        c.drawLine(x - 400, yy, x + 400, yy + 20, P(alpha(hexc("#ffc0d0"), .16), stroke=10))
+    c.restore()
+
+def ep19_stomach_bg(c, T, slosh=0.0, pool_y=1250, blur=10, acid_a=1.0):
+    """inside the stomach: wine-red chamber, soft rugae folds, a churning acid pool with fizz."""
+    C = EP19_PAL_STOMACH
+    c.drawRect(skia.Rect.MakeWH(W, H), rad((540, 700), 1400, [C["top"], C["mid"], C["low"]], [0, .5, 1]))
+    with blurred(c, blur):
+        for k in range(9):                                        # rugae (folds)
+            yy = 220 + k * 150; ph = T * .8 + k
+            pts = [(-60 + 150 * i, yy + 40 * math.sin(ph + i * .9)) for i in range(9)]
+            c.drawPath(smooth_path(pts, closed=False), P(alpha(C["ring"], .55), stroke=46))
+            c.drawPath(smooth_path(pts, closed=False), P(alpha(C["hi"], .18), stroke=10))
+    # acid pool
+    top = [(x, pool_y + 22 * math.sin(T * 2.2 + x / 140) * (1 + slosh) + 30 * slosh * math.sin(x / 300 - T * 3)) for x in range(-40, W + 81, 60)]
+    p = smooth_path(top + [(W + 80, H + 40), (-40, H + 40)], closed=True, tension=.4)
+    with layer_alpha(c, acid_a):
+        c.drawPath(p, lin((0, pool_y - 40), (0, H), [alpha(C["acid"], .85), alpha(C["acid_d"], .95)]))
+        c.drawPath(smooth_path(top, closed=False), P(alpha(hexc("#f4ffb0"), .7), stroke=8))
+
+def ep19_gut_bg(c, T, flow=0.0, blur=10, lit=0.0):
+    """small intestine: rose velvet tunnel walls (circular folds) receding to the centre."""
+    C = EP19_PAL_GUT
+    c.drawRect(skia.Rect.MakeWH(W, H), rad((540, 860), 1500, [C["low"], C["mid"], C["top"]], [0, .45, 1]))
+    with blurred(c, blur):
+        for i in range(10, 0, -1):
+            d = i - (flow % 1); sc = 1.7 / max(d, .1)
+            r = skia.Rect.MakeLTRB(540 - 560 * sc, 860 - 700 * sc, 540 + 560 * sc, 860 + 700 * sc)
+            c.drawOval(r, P(alpha(C["ring"], .5 * clamp(1.2 - d / 10)), stroke=70 * sc))
+            # velvet fringe on each fold
+            for k in range(28):
+                an = k / 28 * 2 * math.pi
+                c.drawCircle(540 + 560 * sc * math.cos(an), 860 + 700 * sc * math.sin(an), 16 * sc, P(alpha(C["hi"], .22 * clamp(1.2 - d / 10))))
+    if lit > 0: c.drawCircle(540, 860, 700, P(alpha(EP19_MINT, .12 * lit), blur=120))
+
+def ep19_hud(c, T, cam_a=1.0, depth=None, absorbed=None, stage=0, a=1.0, rec=True):
+    """mission-control overlay: GULP-CAM tag (top-left, below the 150 px safe line), checkpoint chips down the left edge
+    (stage 0 throat, 1 stomach, 2 intestine, 3 liver, 4 body), optional depth readout and absorbed gauge."""
+    if a <= 0: return
+    with layer_alpha(c, a):
+        # corner brackets
+        for (x, y, sx, sy) in ((40, 170, 1, 1), (1040, 170, -1, 1), (40, 1480, 1, -1), (1040, 1480, -1, -1)):
+            c.drawLine(x, y, x + 70 * sx, y, P(alpha(EP19_AMBER, .8), stroke=6)); c.drawLine(x, y, x, y + 70 * sy, P(alpha(EP19_AMBER, .8), stroke=6))
+        if cam_a > 0:
+            r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(70, 196, 380, 92), 22, 22)
+            c.drawRRect(r, P(alpha(EP19_NAVY, .8 * cam_a))); c.drawRRect(r, P(alpha(EP19_AMBER, cam_a), stroke=5))
+            if rec: c.drawCircle(112, 242, 14, P(alpha(hexc("#ff2d3b"), cam_a * (.5 + .5 * (math.sin(T * 9) > 0)))))
+            text(c, "GULP-CAM", 280, 270, 70, fill=EP19_AMBER, a=cam_a)
+        # checkpoint chips (icons only, no words)
+        for i in range(5):
+            y = 560 + i * 120; on = i == stage; done = i < stage
+            col = EP19_AMBER if on else (EP19_MINT if done else hexc("#4a5468"))
+            c.drawCircle(78, y, 30 if on else 22, P(alpha(EP19_NAVY, .85)))
+            c.drawCircle(78, y, 30 if on else 22, P(col, stroke=6))
+            if on: c.drawCircle(78, y, 42 + 6 * math.sin(T * 6), P(alpha(EP19_AMBER, .4), stroke=4))
+            if done: c.drawPath(_ep19_tick(78, y, 12), P(EP19_MINT, stroke=6))
+            if i < 4: c.drawLine(78, y + (30 if on else 22), 78, y + 120 - 22, P(alpha(col, .6), stroke=4))
+        if depth is not None:                                     # spinning depth readout (numbers only)
+            text(c, f"{depth:05.1f}", 930, 270, 60, fill=EP19_MINT, a=1)
+            for k in range(9):
+                yy = 330 + ((k * 40 + depth * 30) % 360)
+                c.drawLine(990, yy, 1030 - 18 * (k % 2), yy, P(alpha(EP19_MINT, .6), stroke=4))
+        if absorbed is not None:
+            ep19_gauge(c, 870, 400, 110, absorbed, T)
+
+def _ep19_tick(x, y, r):
+    p = skia.Path(); p.moveTo(x - r, y); p.lineTo(x - r * .3, y + r * .7); p.lineTo(x + r, y - r * .8); return p
+
+def ep19_gauge(c, x, y, r, v, T, a=1.0):
+    """half-moon dial; v 0..1 (needle jitters a little)."""
+    with layer_alpha(c, a):
+        c.drawCircle(x, y, r + 16, P(alpha(EP19_NAVY, .85)))
+        arc = skia.Path(); arc.addArc(skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), 180, 180)
+        c.drawPath(arc, P(hexc("#33405a"), stroke=22))
+        a1 = skia.Path(); a1.addArc(skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), 180, max(1, 180 * clamp(v)))
+        c.drawPath(a1, P(EP19_MINT, stroke=22))
+        an = math.pi * (1 + clamp(v + .01 * math.sin(T * 23)))
+        c.drawLine(x, y, x + math.cos(an) * r * .9, y + math.sin(an) * r * .9, P(EP19_AMBER, stroke=9))
+        c.drawCircle(x, y, 14, P(EP19_AMBER)); c.drawCircle(x, y, r + 16, P(EP19_AMBER, stroke=5))
+
+def ep19_torso_path(x, y, s):
+    """simple body silhouette (head + torso) for the route map, origin = sternum."""
+    p = skia.Path()
+    p.addCircle(x, y - 520 * s, 120 * s)
+    t = skia.Path(); t.moveTo(x - 80 * s, y - 400 * s); t.lineTo(x + 80 * s, y - 400 * s); t.cubicTo(x + 300 * s, y - 360 * s, x + 330 * s, y - 250 * s, x + 320 * s, y + 150 * s)
+    t.cubicTo(x + 310 * s, y + 420 * s, x + 220 * s, y + 560 * s, x, y + 580 * s); t.cubicTo(x - 220 * s, y + 560 * s, x - 310 * s, y + 420 * s, x - 320 * s, y + 150 * s)
+    t.cubicTo(x - 330 * s, y - 250 * s, x - 300 * s, y - 360 * s, x - 80 * s, y - 400 * s); t.close()
+    p.addPath(t); return p
+
+def ep19_route_pts(x, y, s):
+    """route nodes on the body map: mouth, stomach, intestine coil, portal -> liver, heart, then the body."""
+    return dict(mouth=(x, y - 470 * s), throat=(x, y - 260 * s), stomach=(x + 90 * s, y + 20 * s), gut=(x - 10 * s, y + 280 * s),
+                liver=(x - 150 * s, y - 60 * s), heart=(x + 40 * s, y - 230 * s))
+
+def ep19_body_map(c, x, y, s, T, k_route=1.0, liver_hi=0.0, spread=0.0, a=1.0, gut_hi=0.0, show_liver=1.0):
+    """telemetry screen: navy grid, mint torso outline, organ outlines, the capsule's route as an amber trace (k_route 0..1),
+    spread 0..1 = blood network lighting up through the whole body."""
+    with layer_alpha(c, a):
+        c.drawRect(skia.Rect.MakeWH(W, H), rad((540, 900), 1300, [hexc("#0e2236"), EP19_NAVY]))
+        for gx in range(0, W + 1, 90): c.drawLine(gx, 0, gx, H, P(alpha(EP19_MINT, .07), stroke=2))
+        for gy in range(0, H + 1, 90): c.drawLine(0, gy, W, gy, P(alpha(EP19_MINT, .07), stroke=2))
+        tor = ep19_torso_path(x, y, s)
+        c.drawPath(tor, P(alpha(EP19_MINT, .08)))
+        c.drawPath(tor, P(alpha(EP19_MINT, .25), stroke=26, blur=10)); c.drawPath(tor, P(EP19_MINT, stroke=6))
+        R = ep19_route_pts(x, y, s)
+        if spread > 0:                                            # blood network: curved vessels from the heart to head, arms, belly, legs
+            c.save(); c.clipPath(tor, doAntiAlias=True)
+            x0, y0 = R["heart"]
+            ends = [(x, y - 560 * s), (x - 300 * s, y - 330 * s), (x + 300 * s, y - 330 * s), (x - 310 * s, y + 160 * s), (x + 310 * s, y + 160 * s),
+                    (x - 170 * s, y + 560 * s), (x + 170 * s, y + 560 * s), (x, y + 420 * s)]
+            for i, (x1, y1) in enumerate(ends):
+                mx, my = (x0 + x1) / 2 + 60 * s * math.sin(i * 2.1), (y0 + y1) / 2 + 40 * s * math.cos(i * 1.7)
+                vp_ = smooth_path([(x0, y0), (mx, my), (x1, y1)], closed=False); me_ = skia.PathMeasure(vp_, False); Lv = me_.getLength()
+                d_ = skia.Path(); me_.getSegment(0, Lv * clamp(spread * 1.2), d_, True)
+                c.drawPath(d_, P(alpha(hexc("#ff5a7a"), .3), stroke=22 * s, blur=8)); c.drawPath(d_, P(alpha(hexc("#ff6a88"), .9), stroke=7 * s + 2))
+                for q in range(3):
+                    u = ((T * .6 + q / 3 + i * .13) % 1) * clamp(spread * 1.2)
+                    ok_, pos_, _ = _pm_pos(me_, Lv * u)
+                    if ok_: ep19_particle_dot(c, pos_.x(), pos_.y(), 8 * s + 3, a=clamp(spread * 2))
+            c.restore()
+        # organs
+        st = skia.Path(); sx, sy = R["stomach"]
+        st.addOval(skia.Rect.MakeXYWH(sx - 110 * s, sy - 80 * s, 220 * s, 150 * s))
+        c.drawPath(st, P(alpha(hexc("#ff7a9a"), .25))); c.drawPath(st, P(hexc("#ff7a9a"), stroke=5))
+        gx_, gy_ = R["gut"]; coil = [(gx_ + 170 * s * math.cos(t_) * (1 - t_ / 30), gy_ + 110 * s * math.sin(t_) * (1 - t_ / 30)) for t_ in [i * .35 for i in range(40)]]
+        c.drawPath(smooth_path(coil, closed=False), P(alpha(hexc("#ff9ab4"), .5 + .5 * gut_hi), stroke=14 * s + 4))
+        lx, ly = R["liver"]
+        if show_liver > 0:
+            with layer_alpha(c, show_liver):
+                c.save(); c.translate(lx, ly); c.scale(.42 * s, .42 * s)
+                lp = __import__("engine.chars", fromlist=["x"]).ep19_liver_path()
+                c.drawPath(lp, P(alpha(hexc("#c86a80"), .25 + .5 * liver_hi))); c.drawPath(lp, P(hexc("#e08aa0"), stroke=12 / s))
+                if liver_hi > 0: c.drawPath(lp, P(alpha(EP19_AMBER, .8 * liver_hi), stroke=30 / s, blur=10))
+                c.restore()
+        c.drawCircle(*R["heart"], 34 * s, P(alpha(hexc("#ff4a6a"), .7)))
+        # route trace: mouth -> throat -> stomach -> gut -> (portal) liver -> heart
+        pts = [R["mouth"], R["throat"], R["stomach"], R["gut"], (lx + 60 * s, ly + 120 * s), R["liver"], R["heart"]]
+        path = smooth_path(pts, closed=False, tension=.4); me = skia.PathMeasure(path, False); Lt = me.getLength()
+        dst = skia.Path(); me.getSegment(0, Lt * clamp(k_route), dst, True)
+        c.drawPath(dst, P(alpha(EP19_AMBER, .35), stroke=30, blur=10)); c.drawPath(dst, P(EP19_AMBER, stroke=10))
+        ok, pos, tan = _pm_pos(me, Lt * clamp(k_route))
+        if ok and k_route > 0: c.drawCircle(pos.x(), pos.y(), 18 + 4 * math.sin(T * 8), P(skia.ColorWHITE)); c.drawCircle(pos.x(), pos.y(), 30, P(alpha(EP19_AMBER, .5), stroke=5))
+        return R
+
+def _pm_pos(me, d):
+    try:
+        r = me.getPosTan(d)
+        if isinstance(r, tuple) and len(r) == 3: return r
+        return True, r[0], r[1]
+    except Exception:
+        return False, None, None
+
+def ep19_particle_dot(c, x, y, r, a=1.0):
+    c.drawCircle(x, y, r * 2, P(alpha(EP19_MINT, .3 * a), blur=r)); c.drawCircle(x, y, r, P(alpha(EP19_MINT, a)))
+
+def ep19_floor_grid(c, x, y, k, T, cell=74, cols=6, rows=5, a=1.0):
+    """'30 m2' floor plan: square-metre tiles flipping in one by one (k 0..1), cols x rows = 30 tiles."""
+    n = cols * rows; shown = k * n
+    w, h = cols * cell, rows * cell; x0, y0 = x - w / 2, y - h / 2
+    with layer_alpha(c, a):
+        c.drawRect(skia.Rect.MakeXYWH(x0 - 14, y0 - 14, w + 28, h + 28), P(alpha(EP19_NAVY, .8)))
+        for i in range(n):
+            u = clamp(shown - i)
+            if u <= 0: continue
+            cx, cy = x0 + (i % cols) * cell + cell / 2, y0 + (i // cols) * cell + cell / 2
+            sc = back(u) * .5
+            r = skia.Rect.MakeLTRB(cx - cell * sc + 4, cy - cell * sc + 4, cx + cell * sc - 4, cy + cell * sc - 4)
+            c.drawRect(r, lin((cx, cy - cell / 2), (cx, cy + cell / 2), [hexc("#ff9ab4"), hexc("#c83a64")]))
+            for j in range(3):                                    # velvet dots on each tile
+                c.drawCircle(cx - cell * .22 + j * cell * .22, cy + 4 * math.sin(T * 3 + i + j), 6 * sc * 2, P(alpha(hexc("#ffd0dc"), .7)))
+            c.drawRect(r, P(hexc("#3a0a1e"), stroke=4))
+        c.drawRect(skia.Rect.MakeXYWH(x0 - 14, y0 - 14, w + 28, h + 28), P(EP19_AMBER, stroke=6))
