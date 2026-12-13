@@ -1,0 +1,56 @@
+{
+ "P1": {
+  "text": "Exhibit one. A brown pelican, sixty feet up, spots a fish.",
+  "heard": "exhibit one a brown pelican sixty feet up spots a fish",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P2": {
+  "text": "It folds its wings and drops like an arrow.",
+  "heard": "it folds its wings and drops like an arrow",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P3": {
+  "text": "Air sacs under its skin cushion the crash.",
+  "heard": "air sacs under its skin cushion the crash",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P4": {
+  "text": "Splash! The pouch scoops up the fish, and a lot of seawater.",
+  "heard": "splash the pouch scoops up the fish and a lot of seawater",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P5": {
+  "text": "Up to three gallons. That's three times what its stomach holds.",
+  "heard": "up to three gallons thats three times what its stomach holds",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P6": {
+  "text": "So before it can swallow, it has to drain.",
+  "heard": "so before it can swallow it has to drain",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P7": {
+  "text": "It tips its bill down and lets the water pour out.",
+  "heard": "it tips its bill down and lets the water pour out",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P8": {
+  "text": "And that's when a gull lands right on its head, hoping to steal the fish.",
+  "heard": "and thats when a gull lands right on its head hoping to steal the fish",
+  "match": true,
+  "coverage": 1.0
+ },
+ "P9": {
+  "text": "Too late. Head back, fish goes in headfirst, and gulp. No chewing at all.",
+  "heard": "too late head back fish goes in and gulp no chewing at all",
+  "match": true,
+  "coverage": 0.93
+ }
+}

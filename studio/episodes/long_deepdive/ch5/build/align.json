@@ -1,0 +1,62 @@
+{
+ "W1": {
+  "text": "Exhibit five. Remember the little fish from the start?",
+  "heard": "exhibit five remember the little fish from the start",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W2": {
+  "text": "This is the black swallower. It's smaller than a ruler, and it lives deep in the dark.",
+  "heard": "this is the black swallower its smaller than a ruler and it lives deep in the dark",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W3": {
+  "text": "Its jaws swing open incredibly wide.",
+  "heard": "its jaws swing open incredibly wide",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W4": {
+  "text": "Its teeth fold back to let prey in, then lock to keep it there.",
+  "heard": "its teeth fold back to let prey in then lock to keep it there",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W5": {
+  "text": "Scientists think it walks its jaws over its meal, one side, then the other.",
+  "heard": "scientists think it walks its jaws over its meal one side then the other",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W6": {
+  "text": "Its stomach stretches so thin, you can see the fish inside.",
+  "heard": "its stomach stretches so thin you can see the fish inside",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W7": {
+  "text": "It can swallow prey twice its length, and up to ten times its weight.",
+  "heard": "it can swallow prey twice its length and up to ten times its weight",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W8": {
+  "text": "But sometimes the meal is just too big.",
+  "heard": "but sometimes the meal is just too big",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W9": {
+  "text": "It starts to rot before it's digested. Gas builds up, and the fish floats to the surface.",
+  "heard": "it starts to rot before its digested gas builds up and the fish floats to the surface",
+  "match": true,
+  "coverage": 1.0
+ },
+ "W10": {
+  "text": "In 2007, one about nineteen centimetres long was found with an eighty-six centimetre fish inside.",
+  "heard": "in two thousand seven one about nineteen centimetres long was found with an eighty six centimetre fish inside",
+  "match": true,
+  "coverage": 1.0
+ }
+}

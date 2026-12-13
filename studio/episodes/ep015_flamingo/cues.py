@@ -2,7 +2,7 @@
 muted plucks; the twist turns to Gm-Eb-Cm-F), GULP sting, SFX cues synced to words. Signature: camera shutter, glitter shimmer, tongue pump."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 2.6, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 8.4, 8.0
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
@@ -92,7 +92,7 @@ def cues(TL):
     for i in range(3): add(wf("L6", "out") - .05 + i * .07, "pop", -17, -.3 + .3 * i, f=1100 + 150 * i)
     ti = wf("L6", "shrimp")
     for i in range(5): add(ti - .1 + i * .12, "pop", -18, .3 - .15 * i, f=1500 + 120 * i, d=.08)
-    add(gp - .03, "gulp", -1); add(gp - .03, sting(), -5)
+    add(gp - .03, "gulp", 2); add(gp - .03, sting(), -4)
     add(L["L7"] - .1, "whoosh", -12, .3, d=.4, up=True)
     add(wf("L7", "pigment") - .2, "ep15_shimmer", -13, -.2, d=.8)
     add(wf("L7", "carrot") - .1, "pop", -10, .3, f=650); add(wf("L7", "carrot"), "boing", -18, .3, f=500)

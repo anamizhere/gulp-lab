@@ -3,7 +3,7 @@ import math, os, functools, contextlib
 import numpy as np
 import skia
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = (1920, 1080, 30) if os.environ.get("GULP_FMT") == "16x9" else (1080, 1920, 30)   # LONG videos: GULP_FMT=16x9
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(HERE, "assets", "fonts")
 

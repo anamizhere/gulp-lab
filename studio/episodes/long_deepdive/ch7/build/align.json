@@ -1,0 +1,20 @@
+{
+ "O1": {
+  "text": "Six animals. Six impossible gulps.",
+  "heard": "six animals six impossible gulps",
+  "match": true,
+  "coverage": 1.0
+ },
+ "O2": {
+  "text": "A net, an eyeball, a stomach that leaves home, a tongue, a balloon belly, and a growing heart.",
+  "heard": "a net eyeball a stomach that leaves home a tongue a balloon belly and a growing heart",
+  "match": true,
+  "coverage": 0.94
+ },
+ "O3": {
+  "text": "Which one surprised you most? Tell us in the comments.",
+  "heard": "which one surprised you most tell us in the comments",
+  "match": true,
+  "coverage": 1.0
+ }
+}

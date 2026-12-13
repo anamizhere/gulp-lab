@@ -1,0 +1,56 @@
+{
+ "S1": {
+  "text": "Exhibit three. A sea star, and a clam that has locked itself shut.",
+  "heard": "exhibit three a sea star and a clam that has locked itself shut",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S2": {
+  "text": "No teeth, no claws. Just hundreds of tiny tube feet.",
+  "heard": "no teeth no claws just hundreds of tiny tube feet",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S3": {
+  "text": "Here's something strange: a sea star has no blood. It pumps seawater through its body to work those feet.",
+  "heard": "heres something strange a sea star has no blood it pumps seawater through its body to work those feet",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S4": {
+  "text": "It grabs the shell, and pulls, and keeps on pulling.",
+  "heard": "it grabs the shell and pulls and keeps on pulling",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S5": {
+  "text": "Slowly, the clam's muscle gets tired, and the shell opens just a crack.",
+  "heard": "slowly the clams muscle gets tired and the shell opens just a crack",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S6": {
+  "text": "About a millimetre. That's all it needs.",
+  "heard": "about a thats all it needs",
+  "match": true,
+  "coverage": 0.86
+ },
+ "S7": {
+  "text": "Because the sea star pushes its own stomach out of its mouth, and slides it inside the shell.",
+  "heard": "because the sea star pushes its own stomach out of its mouth and slides it inside the shell",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S8": {
+  "text": "It digests the clam right there, inside the clam's own shell.",
+  "heard": "it digests the clam right there inside the clams own shell",
+  "match": true,
+  "coverage": 1.0
+ },
+ "S9": {
+  "text": "Then the stomach slides back in, and all that's left is an empty shell.",
+  "heard": "then the stomach slides back in and all thats left is an empty shell",
+  "match": true,
+  "coverage": 1.0
+ }
+}

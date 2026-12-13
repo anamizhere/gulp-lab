@@ -18,20 +18,20 @@ LINES = [
 
 # Voice performance for THIS episode only (EP06 sports commentator, EP07 pond naturalist, EP08 campfire storyteller, EP09 heist boss,
 # EP10 lifeguard, EP11 theme-park guide, EP12 late-night game-show host, EP13 soap narrator, EP14 late-night radio mystery host: never reuse).
-PERSONA = """A cheerful daytime makeover-show host, filming outdoors on a sunny salt lagoon: warm, upbeat and kind, delighted by her
-contestant like a favourite friend. Smiles you can hear, light playful teasing, quick natural rhythm with small breaths.
-A real conversational voice; never an announcer, never a shopping-channel pitch, never a cartoon, never shouting."""
-SCENE = """Bright morning at a pink-and-turquoise salt lagoon. She walks along the shore with a camera crew, introducing a fluffy grey
-flamingo chick as today's makeover star, revealing the beauty secrets one by one, gasping playfully at the twist, then reassuring
-the viewers and circling back to the opening question."""
-NOTES = """Pace: brisk and bubbly, about 200 words per minute: the whole piece MUST fit in 28 seconds (it is only 80 words).
-Keep it rolling: between lines only a quick breath (a quarter of a second), never a full stop; no slow, savouring delivery.
-Crisp consonants: 'sieve', 'shrimp and algae', 'pigments', 'carrots', 'fade', 'crop', 'almost white' must be clear.
-'Gulp!' is short and playful, not shouted. 'over years!' is a proud reveal. 'plot twist' is a fun gasp, not scary.
-Vary pitch and energy line to line like real conversation; no sing-song rhythm, no over-stressing every word.
-The last line is cheeky and leads straight back into 'Flamingos aren't born pink.'"""
-TAGS = {"L1": "curious", "L2": "sunny welcome", "L3": "affectionate", "L4": "playful", "L5": "beauty secret", "L6": "rhythmic, then delighted",
-        "L7": "confiding", "L8": "building, proud", "L9": "playful gasp", "L10": "tender", "L11": "mock-shocked", "L12": "soothing, cheeky"}
+PERSONA = """A calm, friendly salon stylist doing a makeover segment, talking to one viewer as if they were in the chair: relaxed,
+warm, quietly amused, a little dry. Low-key and intimate, close to the mic, like a real person chatting while she works.
+Never a host voice, never an announcer, never bubbly or sing-song, never a cartoon, never shouting."""
+SCENE = """Quiet morning at a pink-and-turquoise salt lagoon. She sits on the shore with a cup of tea, chatting softly about a fluffy
+grey flamingo chick's 'makeover', sharing the beauty secrets one by one like gossip, a small dry 'huh' at the twist, then
+reassuring the viewer and circling back to the opening question."""
+NOTES = """Pace: easy and conversational but tight, about 185 words per minute: the whole piece MUST fit in 29 seconds (it is only 80 words).
+Between lines only a short breath (a quarter of a second); keep it flowing like one thought.
+Natural, mostly level pitch: small rises and falls only, like ordinary speech. No exaggerated pitch swoops, no performed excitement.
+Crisp consonants: 'sieve', 'shrimp and algae', 'pigments', 'carrots', 'fade', 'almost white' must be clear.
+'So how?' is a plain, genuine question. 'Gulp!' is short and soft, almost a smile. 'Plot twist' is dry and understated.
+The last line is gently amused and leads straight back into 'Flamingos aren't born pink.'"""
+TAGS = {"L1": "plain, genuine question", "L2": "relaxed welcome", "L3": "fond", "L4": "dry amusement", "L5": "sharing a secret", "L6": "easy rhythm, soft 'Gulp'",
+        "L7": "confiding", "L8": "quiet wonder", "L9": "dry, understated", "L10": "tender", "L11": "wry", "L12": "soothing, gently amused"}
 MAX_PAUSE = 0.35
 MUST_SAY = {"L1": ["flamingos", "born", "pink"], "L2": ["makeover"], "L3": ["fluffy", "grey", "chick"], "L4": ["dinner", "upside"],
             "L5": ["beak", "sieve", "tongue", "water"], "L6": ["shrimp", "algae", "gulp"], "L7": ["pigments", "carrots"],
@@ -40,7 +40,7 @@ MUST_SAY = {"L1": ["flamingos", "born", "pink"], "L2": ["makeover"], "L3": ["flu
 WHOLE_VO = True
 CAPTIONS = False
 UNIQUE = dict(format="Transformation (before -> after): makeover show, BEFORE/AFTER photo frames + makeover meter, then a reverse makeover",
-              persona="cheerful outdoor makeover-show host at a salt lagoon (warm, upbeat, kind teasing)",
+              persona="calm salon stylist chatting at a salt lagoon (relaxed, warm, dry humour)",
               palette="pastel flamingo pink + lagoon turquoise + salt-flat white, sunrise peach sky, coral accents",
               music="Bb major 112 bpm ukulele/nylon-guitar strum + glockenspiel + soft kick",
               signature_sfx="camera-shutter flash 'snap' + glitter-shimmer sweep + rubbery piston-tongue pump squelch",

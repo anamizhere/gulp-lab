@@ -1,0 +1,56 @@
+{
+ "F1": {
+  "text": "Exhibit two. A frog, a cricket, and a very fast tongue.",
+  "heard": "exhibit two a frog a cricket and a very fast tongue",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F2": {
+  "text": "It strikes in less than a tenth of a second, about five times faster than you can blink.",
+  "heard": "it strikes in less than a tenth of a second about five times faster than you can blink",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F3": {
+  "text": "The tongue is ten times softer than yours, so it wraps right around the bug.",
+  "heard": "the tongue is ten times softer than yours so it wraps right around the bug",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F4": {
+  "text": "And the spit turns runny on impact, then thick and sticky.",
+  "heard": "and the spit turns runny on impact then thick and sticky",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F5": {
+  "text": "But frogs don't chew. So how do they push dinner down?",
+  "heard": "but frogs dont chew so how do they push dinner down",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F6": {
+  "text": "Watch the eyes.",
+  "heard": "watch the eyes",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F7": {
+  "text": "They sink down into the head, and press the food toward the throat.",
+  "heard": "they sink down into the head and press the food toward the throat",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F8": {
+  "text": "When scientists stopped the eyes from helping, frogs needed almost seventy-five percent more swallows per cricket.",
+  "heard": "when scientists stopped the eyes from helping frogs needed almost seventy five percent more swallows per cricket",
+  "match": true,
+  "coverage": 1.0
+ },
+ "F9": {
+  "text": "So that blink at dinner? It's a swallow.",
+  "heard": "so that blink at dinner its a swallow",
+  "match": true,
+  "coverage": 1.0
+ }
+}
