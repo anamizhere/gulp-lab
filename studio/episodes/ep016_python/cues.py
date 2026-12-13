@@ -2,7 +2,7 @@
 GULP sting (3 rising square notes + brass hit), SFX cues synced to words (8-bit power-up, coin chime, heart pump-up = new signatures)."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, -8.2, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, -2.3, 7.5
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
