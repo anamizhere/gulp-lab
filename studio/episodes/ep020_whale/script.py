@@ -42,7 +42,7 @@ WHOLE_VO = True
 UNIQUE = dict(format="Myth trial (seaside night court: numbered exhibits, evidence tags, gavel, MYTH stamp)",
               persona="calm small-town seaside magistrate settling an odd claim after hours (dry, warm)",
               palette="deep teal/indigo ocean + warm walnut courtroom wood and lamp amber, evidence-tag manila, stamp red",
-              music="F major 84 bpm walking upright bass (pizzicato) + celesta + soft brushed snare (gentle courtroom-jazz shuffle)",
+              music="F major 84 bpm walking acoustic upright bass (GM 32) + celesta + soft brushed snare (gentle courtroom-jazz shuffle)",
               signature_sfx="wooden gavel knock (two raps) + evidence-tag rubber-stamp thunk + whale 'ptoo' spit burble",
               structure="cold-open: diver inside a humpback's closing mouth, hook SWALLOWED WHOLE? -> gavel, court in session -> EXHIBIT 1 tag "
                         "on the humpback -> ~30 s stopwatch in the dark mouth -> spit-out burst -> GULP-CAM X-ray: throat ring + fist icon "

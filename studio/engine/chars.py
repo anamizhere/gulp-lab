@@ -2688,3 +2688,277 @@ def ep19_villus(c, x, y, h, w, T, sway=0.0, soak=0.0, seed=0, lit=0.0, gulp=0.0)
     if lit > 0: c.drawPath(p, P(alpha(C["mint"], .7 * lit), stroke=8, blur=4))
     c.drawPath(p, P(alpha(shade(C["vel_d"], -.4), .9), stroke=5))
     c.drawCircle(tip[0] - w * .14, tip[1] + w * .3, w * .09, P(alpha(skia.ColorWHITE, .55)))
+
+
+# ================================================================== EP20 whales (myth trial: could a whale swallow you?)
+EP20_OUT = hexc("#0b1522")
+def _ep20_tf(pts, hinge, ang, wfun):
+    """rotate each point about the hinge by ang*w(pt) degrees (partial rotation -> a jaw that bends, not a rigid flap)."""
+    out = []
+    for (px, py) in pts:
+        a = math.radians(ang * wfun(px, py)); dx, dy = px - hinge[0], py - hinge[1]
+        out.append((hinge[0] + dx * math.cos(a) - dy * math.sin(a), hinge[1] + dx * math.sin(a) + dy * math.cos(a)))
+    return out
+
+def _ep20_poly(pts, closed=True):
+    p = skia.Path(); p.moveTo(*pts[0])
+    for q in pts[1:]: p.lineTo(*q)
+    if closed: p.close()
+    return p
+
+EP20_HB_HINGE = (130, 6)
+def ep20_humpback(c, x, y, s, T, mouth=0.0, pouch=0.0, xray=0.0, throat_hi=0.0, look=(1, 0), lid=0.0, swim=1.0, seed=0,
+                  inside=None, a=1.0, flip=False, rot=0.0, mood=0.0):
+    """Humpback whale (cartoon side view, faces +x, ~1050 px snout to fluke at s=1). Slate-blue back, pale pleated throat,
+    knobbly tubercles, long white pectoral fin. mouth 0..1 drops the lower jaw (baleen shows); pouch 0..1 balloons the
+    pleated throat; xray 0..1 fades to an X-ray with a NARROW throat tube (throat_hi lights it). inside(c) draws in
+    whale-local coords, clipped to the open mouth cavity. mood>0 = small smile at the eye."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(-s if flip else s, s)
+    sw_ = swim * math.sin(T * 2.2 + seed); H_ = EP20_HB_HINGE
+    top = [(472, -6), (430, -40), (340, -78), (200, -112), (40, -126), (-140, -112), (-300, -82), (-430, -44), (-520, -16)]
+    belly_back = [(-520, 14), (-430, 40), (-300, 74), (-150, 104)]
+    jaw0 = [H_, (300, 2), (470, 4), (462, 22), (400, 52), (300, 86), (170, 118), (20, 126), (-90, 118), (-150, 104)]
+    ang = 34 * ease_out(mouth)
+    wj = lambda px, py: clamp((px + 120) / 260)
+    jaw = _ep20_tf(jaw0, H_, ang, wj)
+    bl = 46 * pouch + 18 * ease_out(mouth)                     # throat pouch balloons down
+    jaw = [(px, py + bl * math.sin(math.pi * clamp((px + 150) / 600)) * (1 if i > 3 else 0)) for i, (px, py) in enumerate(jaw)]
+    upper = smooth_path(top + belly_back + [(-60, 70), (60, 30), H_, (300, -4)], closed=True, tension=.4)
+    lower = smooth_path(jaw, closed=True, tension=.35)
+    cav = _ep20_poly([H_, (300, -4), (468, -2)] + [jaw[2], jaw[1]])
+    skin = 1 - xray; BODY = hexc("#2f4a66"); PALE = hexc("#d3dde6")
+    with layer_alpha(c, a):
+        def fluke(col, out):
+            fp = skia.Path(); bx = -515
+            fp.moveTo(bx, -10); fp.cubicTo(bx - 60, -40 + 30 * sw_, bx - 150, -120 + 40 * sw_, bx - 200, -110 + 40 * sw_)
+            fp.cubicTo(bx - 160, -60 + 30 * sw_, bx - 150, -10 + 20 * sw_, bx - 175, 30 + 20 * sw_)
+            fp.cubicTo(bx - 120, 40 + 14 * sw_, bx - 60, 30, bx, 12); fp.close()
+            c.drawPath(fp, col); c.drawPath(fp, out)
+        def pec(col, out):
+            pp = skia.Path(); fa = 8 * math.sin(T * 1.6 + seed)
+            pp.moveTo(70, 70); pp.cubicTo(20, 160 + fa, -120, 270 + fa, -300, 300 + fa)
+            pp.cubicTo(-200, 250 + fa, -60, 160, 0, 96); pp.close()
+            c.drawPath(pp, col); c.drawPath(pp, out)
+            for k in range(5):
+                bx_ = -40 - k * 50; c.drawCircle(bx_, 140 + k * 33 + fa * (k / 5), 7, P(alpha(shade(PALE, -.3), .8)))
+        c.drawOval(skia.Rect.MakeXYWH(-520, 170, 1000, 70), P(alpha(skia.ColorBLACK, .18 * skin), blur=36))
+        if skin > 0:
+            with layer_alpha(c, skin):
+                if mouth > .01:
+                    c.drawPath(cav, rad((300, 30), 260, [hexc("#b8506a"), hexc("#5a1a2e")]))
+                    c.save(); c.clipPath(cav, doAntiAlias=True)
+                    for k in range(26):                          # baleen comb hanging from the upper jaw
+                        bx_ = 170 + k * 11.5; c.drawLine(bx_, -4, bx_ - 6, 30 + 40 * mouth, P(alpha(hexc("#3a2a22"), .9), stroke=5))
+                        c.drawLine(bx_ + 3, -4, bx_ - 2, 22 + 34 * mouth, P(alpha(hexc("#8a7660"), .7), stroke=2))
+                    if inside: inside(c)
+                    c.restore()
+                    c.drawPath(cav, P(EP20_OUT, stroke=6))
+                fluke(P(BODY), P(EP20_OUT, stroke=7))
+                shaded(c, lower, PALE, light=(-.2, -.7), rim=hexc("#9fe8ff"), rim_w=9, gloss=False)
+                c.save(); c.clipPath(lower, doAntiAlias=True)                       # throat pleats follow the jaw
+                for k in range(9):
+                    pts = [(px, py) for (px, py) in jaw[3:10]]
+                    pl = [(px, py - (k + 1) * (12 + 3 * pouch)) for (px, py) in pts]
+                    c.drawPath(smooth_path(pl, closed=False), P(alpha(shade(PALE, -.35), .7), stroke=4))
+                c.restore()
+                c.drawPath(lower, P(EP20_OUT, stroke=7))
+                shaded(c, upper, BODY, light=(-.3, -.8), rim=hexc("#7fe3ff"), rim_w=12, gloss=True)
+                c.save(); c.clipPath(upper, doAntiAlias=True)
+                c.drawPath(upper, P(alpha(skia.ColorBLACK, .0)))
+                c.drawOval(skia.Rect.MakeXYWH(-400, 20, 600, 120), P(alpha(PALE, .25), blur=30))   # pale flank
+                R = rng(seed + 20)
+                for k in range(40):                                                 # barnacle speckle
+                    px = R.uniform(-480, 420); py = R.uniform(-110, 70)
+                    c.drawCircle(px, py, R.uniform(2, 6), P(alpha(shade(BODY, .35), .45)))
+                c.restore()
+                c.drawPath(upper, P(EP20_OUT, stroke=7))
+                dp = skia.Path(); dp.moveTo(-250, -92); dp.cubicTo(-270, -130, -300, -138, -330, -122); dp.lineTo(-320, -80); dp.close()
+                c.drawPath(dp, P(BODY)); c.drawPath(dp, P(EP20_OUT, stroke=6))    # small dorsal hump
+                for (tx, ty) in ((440, -26), (400, -46), (360, -62), (320, -74), (420, -10), (370, -32), (330, -48)):   # tubercles
+                    c.drawCircle(tx, ty, 9, rad((tx - 3, ty - 3), 10, [shade(BODY, .4), BODY])); c.drawCircle(tx, ty, 9, P(EP20_OUT, stroke=3))
+                pec(P(PALE), P(EP20_OUT, stroke=6))
+                ex, ey = 150, -26
+                eye(c, ex, ey, 22, T, look=look, blink_seed=seed + 3, lid=lid, iris=hexc("#2a3a52"))
+                if mood > 0:
+                    sm = skia.Path(); sm.moveTo(ex + 40, ey + 36); sm.quadTo(ex + 70, ey + 46 + 10 * mood, ex + 100, ey + 34)
+                    c.drawPath(sm, P(alpha(EP20_OUT, .7 * mood), stroke=5))
+        if xray > 0:
+            with layer_alpha(c, xray):
+                for pth in (upper, lower):
+                    c.drawPath(pth, P(alpha(hexc("#0e3a5c"), .55)))
+                    c.drawPath(pth, P(alpha(hexc("#7fe3ff"), .9), stroke=6, blur=3)); c.drawPath(pth, P(alpha(skia.ColorWHITE, .8), stroke=2.5))
+                for k in range(12):                                                  # spine
+                    vx = 60 - k * 46; c.drawRoundRect(skia.Rect.MakeXYWH(vx - 16, -78 + k * 2.5, 32, 26), 8, 8, P(alpha(hexc("#bfe9ff"), .45)))
+                tube = smooth_path([(200, 20), (90, 30), (-30, 36), (-120, 30)], closed=False)   # the NARROW throat
+                c.drawPath(tube, P(alpha(hexc("#ff6a7a"), .55 + .45 * throat_hi), stroke=16 + 6 * throat_hi, blur=2 + 6 * throat_hi))
+                c.drawPath(tube, P(alpha(skia.ColorWHITE, .9), stroke=4))
+                c.drawOval(skia.Rect.MakeXYWH(-250, 0, 140, 90), P(alpha(hexc("#ff9aa8"), .35)))
+                c.drawOval(skia.Rect.MakeXYWH(-250, 0, 140, 90), P(alpha(hexc("#ffc2ca"), .8), stroke=4))
+    c.restore()
+
+EP20_SP_HINGE = (30, 112)
+def ep20_sperm(c, x, y, s, T, mouth=0.0, xray=0.0, gullet_hi=0.0, look=(1, 0), lid=0.0, swim=1.0, seed=0, inside=None, a=1.0,
+               flip=False, rot=0.0):
+    """Sperm whale (cartoon side view, faces +x, ~1100 px at s=1): giant square head, wrinkled dark grey-brown skin, narrow
+    underslung toothy lower jaw, small eye near the jaw hinge. xray 0..1 shows a WIDE gullet from the mouth to the stomach
+    (gullet_hi lights it); inside(c) draws in whale-local coords clipped to the gullet (for the squid / person outline)."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(-s if flip else s, s)
+    sw_ = swim * math.sin(T * 1.9 + seed); H_ = EP20_SP_HINGE
+    body = smooth_path([(520, -120), (500, -150), (380, -170), (160, -170), (0, -158), (-200, -120), (-380, -70), (-520, -20),
+                        (-520, 18), (-380, 60), (-200, 112), (-20, 132), (40, 118), (520, 104), (540, 60), (540, -80)], closed=True, tension=.3)
+    jaw0 = [H_, (440, 112), (440, 128), (300, 138), (100, 140), (20, 130)]
+    jaw = _ep20_tf(jaw0, H_, 28 * ease_out(mouth), lambda px, py: clamp((px - 20) / 60))
+    jawp = smooth_path(jaw, closed=True, tension=.2)
+    gul = smooth_path([(420, 70), (250, 50), (60, 30), (-120, 10), (-240, 20), (-240, 110), (-120, 112), (60, 108), (250, 104), (420, 104)],
+                      closed=True, tension=.4)
+    BODY = hexc("#4b4f5e"); skin = 1 - xray
+    with layer_alpha(c, a):
+        c.drawOval(skia.Rect.MakeXYWH(-520, 190, 1060, 70), P(alpha(skia.ColorBLACK, .18 * skin), blur=36))
+        def fluke(col, out):
+            fp = skia.Path(); bx = -515
+            fp.moveTo(bx, -14); fp.cubicTo(bx - 70, -50 + 30 * sw_, bx - 150, -130 + 40 * sw_, bx - 210, -110 + 40 * sw_)
+            fp.cubicTo(bx - 170, -60 + 30 * sw_, bx - 160, 0 + 20 * sw_, bx - 190, 40 + 20 * sw_)
+            fp.cubicTo(bx - 120, 50 + 14 * sw_, bx - 60, 30, bx, 14); fp.close()
+            c.drawPath(fp, col); c.drawPath(fp, out)
+        if skin > 0:
+            with layer_alpha(c, skin):
+                fluke(P(BODY), P(EP20_OUT, stroke=7))
+                if mouth > .01:
+                    cav = _ep20_poly([H_, (520, 104)] + [jaw[1], jaw[0]])
+                    c.drawPath(cav, P(hexc("#e8a0b0")))
+                shaded(c, jawp, hexc("#d9d4cc"), light=(-.2, -.6), gloss=False)
+                for k in range(11):                                                    # teeth on the lower jaw
+                    tx, ty = jaw[0][0] + (jaw[1][0] - jaw[0][0]) * (k + 1) / 12, jaw[0][1] + (jaw[1][1] - jaw[0][1]) * (k + 1) / 12
+                    tp = _ep20_poly([(tx - 7, ty + 2), (tx, ty - 18), (tx + 7, ty + 2)]); c.drawPath(tp, P(hexc("#fffbf0"))); c.drawPath(tp, P(EP20_OUT, stroke=2))
+                c.drawPath(jawp, P(EP20_OUT, stroke=6))
+                shaded(c, body, BODY, light=(-.2, -.8), rim=hexc("#9fd8ff"), rim_w=12, gloss=True)
+                c.save(); c.clipPath(body, doAntiAlias=True)
+                for k in range(14):                                                    # prune-like wrinkles
+                    yy = -120 + k * 16; xx = -360 + (k % 3) * 30
+                    wp = smooth_path([(xx + i * 70, yy + 7 * math.sin(i * 1.3 + k)) for i in range(8)], closed=False)
+                    c.drawPath(wp, P(alpha(shade(BODY, -.35), .45), stroke=3))
+                c.drawOval(skia.Rect.MakeXYWH(-300, 40, 700, 110), P(alpha(hexc("#8a8e9c"), .35), blur=26))
+                c.restore()
+                c.drawPath(body, P(EP20_OUT, stroke=7))
+                for k in range(4):                                                     # knuckled dorsal ridge
+                    hx = -260 - k * 55; c.drawCircle(hx, -104 + k * 12, 14 - k * 2, P(BODY)); c.drawCircle(hx, -104 + k * 12, 14 - k * 2, P(EP20_OUT, stroke=3))
+                bh = skia.Path(); bh.addOval(skia.Rect.MakeXYWH(470, -168, 34, 14)); c.drawPath(bh, P(hexc("#1a1c24")))   # blowhole
+                pp = skia.Path(); fa = 6 * math.sin(T * 1.7 + seed)
+                pp.moveTo(-10, 100); pp.cubicTo(-30, 150 + fa, -90, 190 + fa, -150, 196 + fa); pp.cubicTo(-110, 160, -70, 120, -40, 96); pp.close()
+                c.drawPath(pp, P(shade(BODY, -.1))); c.drawPath(pp, P(EP20_OUT, stroke=5))
+                eye(c, 60, 70, 18, T, look=look, blink_seed=seed + 7, lid=lid, iris=hexc("#3a2a1a"))
+        if xray > 0:
+            with layer_alpha(c, xray):
+                for pth in (body, jawp):
+                    c.drawPath(pth, P(alpha(hexc("#0e3a5c"), .55)))
+                    c.drawPath(pth, P(alpha(hexc("#7fe3ff"), .9), stroke=6, blur=3)); c.drawPath(pth, P(alpha(skia.ColorWHITE, .8), stroke=2.5))
+                c.drawOval(skia.Rect.MakeXYWH(100, -150, 400, 170), P(alpha(hexc("#ffe7a8"), .18)))   # spermaceti organ (soft)
+                c.drawPath(gul, P(alpha(hexc("#ff6a7a"), .35 + .35 * gullet_hi), blur=2 + 4 * gullet_hi))
+                if inside:
+                    c.save(); c.clipPath(gul, doAntiAlias=True); inside(c); c.restore()
+                c.drawPath(gul, P(alpha(skia.ColorWHITE, .9), stroke=5))
+                c.drawPath(gul, P(alpha(hexc("#ff8a9a"), .5 + .5 * gullet_hi), stroke=14, blur=6))
+                c.drawOval(skia.Rect.MakeXYWH(-400, -20, 180, 140), P(alpha(hexc("#ff9aa8"), .3)))
+                c.drawOval(skia.Rect.MakeXYWH(-400, -20, 180, 140), P(alpha(hexc("#ffc2ca"), .8), stroke=4))
+    c.restore()
+
+def ep20_bluewhale(c, x, y, s, T, xray=0.0, throat_hi=0.0, swim=1.0, seed=0, look=(1, 0), a=1.0, flip=False, rot=0.0):
+    """Blue whale (cartoon side view, faces +x, ~1500 px long at s=1): very long, slender, mottled blue-grey, broad flat
+    U-shaped head, tiny dorsal fin far back. xray shows a tiny throat tube (throat_hi lights it)."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(-s if flip else s, s)
+    sw_ = swim * math.sin(T * 1.6 + seed)
+    body = smooth_path([(760, 0), (720, -40), (560, -78), (300, -100), (0, -96), (-300, -72), (-560, -36), (-720, -10),
+                        (-720, 12), (-560, 34), (-300, 70), (0, 104), (300, 100), (560, 66), (720, 30)], closed=True, tension=.4)
+    BODY = hexc("#5f86a8"); skin = 1 - xray
+    with layer_alpha(c, a):
+        fp = skia.Path(); bx = -715
+        fp.moveTo(bx, -8); fp.cubicTo(bx - 60, -40 + 25 * sw_, bx - 140, -100 + 35 * sw_, bx - 190, -90 + 35 * sw_)
+        fp.cubicTo(bx - 150, -50 + 25 * sw_, bx - 150, 0, bx - 170, 30 + 20 * sw_); fp.cubicTo(bx - 110, 36, bx - 50, 24, bx, 10); fp.close()
+        if skin > 0:
+            with layer_alpha(c, skin):
+                c.drawPath(fp, P(BODY)); c.drawPath(fp, P(EP20_OUT, stroke=7))
+                shaded(c, body, BODY, light=(-.2, -.8), rim=hexc("#b8f0ff"), rim_w=12, gloss=True)
+                c.save(); c.clipPath(body, doAntiAlias=True); R = rng(seed + 40)
+                for k in range(70):
+                    c.drawOval(skia.Rect.MakeXYWH(R.uniform(-700, 700), R.uniform(-100, 60), R.uniform(14, 40), R.uniform(8, 18)),
+                               P(alpha(shade(BODY, .3 if k % 2 else -.25), .35)))
+                for k in range(8): c.drawLine(560, 40 + k * 7, 120, 60 + k * 8, P(alpha(shade(BODY, -.35), .5), stroke=3))   # pleats
+                c.restore()
+                c.drawPath(body, P(EP20_OUT, stroke=7))
+                df = _ep20_poly([(-440, -50), (-470, -84), (-500, -46)]); c.drawPath(df, P(BODY)); c.drawPath(df, P(EP20_OUT, stroke=5))
+                c.drawLine(720, 14, 470, 30, P(alpha(EP20_OUT, .8), stroke=5))                                    # mouth line
+                eye(c, 470, 2, 16, T, look=look, blink_seed=seed + 9, iris=hexc("#22344a"))
+        if xray > 0:
+            with layer_alpha(c, xray):
+                c.drawPath(body, P(alpha(hexc("#0e3a5c"), .55)))
+                c.drawPath(body, P(alpha(hexc("#7fe3ff"), .9), stroke=6, blur=3)); c.drawPath(body, P(alpha(skia.ColorWHITE, .8), stroke=2.5))
+                c.drawPath(fp, P(alpha(hexc("#7fe3ff"), .7), stroke=4))
+                tube = smooth_path([(470, 30), (360, 34), (240, 36)], closed=False)
+                c.drawPath(tube, P(alpha(hexc("#ff6a7a"), .6 + .4 * throat_hi), stroke=12 + 6 * throat_hi, blur=2 + 6 * throat_hi))
+                c.drawPath(tube, P(alpha(skia.ColorWHITE, .9), stroke=3))
+    c.restore()
+
+def ep20_diver(c, x, y, s, T, rot=0.0, flail=0.0, look=(0, 0), seed=0, a=1.0, outline=False, worried=0.0, kick=1.0):
+    """Cartoon scuba/snorkel diver (~330 px head to fin tip at s=1), upright, arms up. Black wetsuit with teal stripes,
+    yellow mask with big eyes behind the glass, snorkel, long fins. flail 0..1 waves arms/legs; outline=True draws only
+    a glowing dashed person outline (used for 'maybe a person' inside the X-ray gullet)."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    ph = T * (3 + 6 * flail) + seed; k1 = math.sin(ph); k2 = math.sin(ph + 1.7)
+    SUIT = hexc("#1d2530"); TEAL = hexc("#29d3c2")
+    arm = lambda sx: [(sx * 34, -40), (sx * (70 + 10 * k1 * flail), -110 - 30 * flail * k2), (sx * (60 + 30 * flail * k2), -175 - 20 * flail)]
+    leg = lambda sx, kk: [(sx * 22, 70), (sx * (28 + 10 * kk * kick), 150), (sx * (24 + 16 * kk * kick), 215)]
+    torso = blob(0, 10, 46, 80, n=10, seed=seed)
+    with layer_alpha(c, a):
+        if outline:
+            pe = skia.DashPathEffect.Make([22, 14], (T * 60) % 36)
+            pp = P(alpha(hexc("#ffe07a"), .95), stroke=7); pp.setPathEffect(pe)
+            for sx in (-1, 1):
+                c.drawPath(smooth_path(arm(sx), closed=False), pp); c.drawPath(smooth_path(leg(sx, k1 if sx < 0 else k2), closed=False), pp)
+            c.drawPath(torso, pp); c.drawCircle(0, -98, 44, pp); c.restore(); return
+        for sx in (-1, 1):                                       # legs + fins
+            kk = k1 if sx < 0 else k2; L = leg(sx, kk)
+            c.drawPath(smooth_path(L, closed=False), P(SUIT, stroke=34)); c.drawPath(smooth_path(L, closed=False), P(TEAL, stroke=5))
+            fx, fy = L[-1]; fn = _ep20_poly([(fx - 20, fy - 8), (fx + 20, fy - 8), (fx + 30 + 10 * kk, fy + 90), (fx - 30 + 10 * kk, fy + 90)])
+            c.drawPath(fn, P(hexc("#ffcf3a"))); c.drawPath(fn, P(EP20_OUT, stroke=5))
+        for sx in (-1, 1):                                       # arms + hands
+            A = arm(sx); c.drawPath(smooth_path(A, closed=False), P(SUIT, stroke=30))
+            c.drawPath(smooth_path(A, closed=False), P(EP20_OUT, stroke=3)); hx, hy = A[-1]
+            c.drawCircle(hx, hy, 19, rad((hx - 5, hy - 5), 20, [hexc("#ffd9b8"), hexc("#e0a27a")])); c.drawCircle(hx, hy, 19, P(EP20_OUT, stroke=4))
+        tk = skia.Rect.MakeXYWH(-34, -30, 68, 110); c.drawRoundRect(tk.makeOffset(0, 0), 24, 24, P(hexc("#d8dde4")))   # tank behind
+        shaded(c, torso, SUIT, rim=TEAL, rim_w=8, gloss=True); c.drawPath(torso, P(EP20_OUT, stroke=5))
+        c.drawLine(-38, 0, 38, 0, P(TEAL, stroke=6))
+        hx, hy = 0, -98
+        c.drawCircle(hx, hy, 44, rad((hx - 12, hy - 14), 50, [hexc("#ffd9b8"), hexc("#d89a72")])); c.drawCircle(hx, hy, 44, P(EP20_OUT, stroke=5))
+        c.drawArc(skia.Rect.MakeXYWH(hx - 46, hy - 50, 92, 70), 180, 180, False, P(SUIT))            # hood
+        mk = skia.Rect.MakeXYWH(hx - 40, hy - 22, 80, 40); c.drawRoundRect(mk, 16, 16, P(hexc("#ffcf3a"))); c.drawRoundRect(mk, 16, 16, P(EP20_OUT, stroke=4))
+        gl = skia.Rect.MakeXYWH(hx - 33, hy - 16, 66, 28); c.drawRoundRect(gl, 12, 12, P(hexc("#bfefff")))
+        for ex in (-14, 14): eye(c, hx + ex, hy - 2, 10 + 3 * worried, T, look=look, blink_seed=seed + 2, iris=hexc("#3a5a2a"))
+        c.drawLine(hx + 40, hy - 4, hx + 52, hy - 60, P(hexc("#29d3c2"), stroke=9)); c.drawLine(hx + 40, hy - 4, hx + 52, hy - 60, P(EP20_OUT, stroke=2))
+        mo = skia.Path(); mo.addOval(skia.Rect.MakeXYWH(hx - 10, hy + 20, 20, 10 + 10 * worried)); c.drawPath(mo, P(hexc("#5a1a22")))
+    c.restore()
+
+def ep20_squid(c, x, y, s, T, rot=0.0, curl=0.0, look=(1, 0), seed=0, a=1.0, xray=False):
+    """Giant squid (cartoon, ~700 px at s=1, faces +x = arms forward... drawn mantle pointing -x, arms trailing +x).
+    Red-orange mantle with fins, huge blue eye, 8 arms + 2 long clubbed tentacles that wave; curl 0..1 bunches the arms."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    RED_ = hexc("#d9443a"); ph = T * 2.4 + seed
+    mantle = smooth_path([(-330, 0), (-250, -46), (-80, -66), (40, -56), (60, 0), (40, 56), (-80, 66), (-250, 46)], closed=True, tension=.45)
+    with layer_alpha(c, a):
+        for k in range(10):                                       # arms first (behind the head)
+            long_ = k >= 8; n = 9; L_ = (420 if long_ else 240) * (1 - .45 * curl); yy = (-36 + k * 9) if not long_ else (-20 if k == 8 else 20)
+            pts = [(80 + L_ * i / n, yy * (1 + i / n * 1.2 * (1 - curl)) + 18 * math.sin(ph + i * .7 + k) * i / n) for i in range(n + 1)]
+            w_ = 16 if not long_ else 10
+            c.drawPath(smooth_path(pts, closed=False), P(EP20_OUT, stroke=w_ + 6)); c.drawPath(smooth_path(pts, closed=False), P(shade(RED_, -.05), stroke=w_))
+            if long_:
+                cx_, cy_ = pts[-1]; c.drawOval(skia.Rect.MakeXYWH(cx_ - 30, cy_ - 13, 60, 26), P(RED_)); c.drawOval(skia.Rect.MakeXYWH(cx_ - 30, cy_ - 13, 60, 26), P(EP20_OUT, stroke=4))
+        head = blob(90, 0, 70, 52, n=10, seed=seed)
+        shaded(c, head, RED_, rim=hexc("#ffb08a"), rim_w=8); c.drawPath(head, P(EP20_OUT, stroke=5))
+        for sgn in (-1, 1):
+            fn = _ep20_poly([(-330, 0), (-250, sgn * 40), (-230, sgn * 110), (-300, sgn * 60)])
+            c.drawPath(smooth_path([(-330, 0), (-250, sgn * 40), (-230, sgn * 105), (-300, sgn * 60)], closed=True), P(shade(RED_, -.1)))
+            c.drawPath(smooth_path([(-330, 0), (-250, sgn * 40), (-230, sgn * 105), (-300, sgn * 60)], closed=True), P(EP20_OUT, stroke=5))
+        shaded(c, mantle, RED_, rim=hexc("#ffb08a"), rim_w=10, gloss=True); c.drawPath(mantle, P(EP20_OUT, stroke=6))
+        R = rng(seed + 5)
+        for k in range(22): c.drawCircle(R.uniform(-280, 30), R.uniform(-45, 45), R.uniform(3, 8), P(alpha(shade(RED_, -.35), .55)))
+        eye(c, 96, -6, 30, T, look=look, blink_seed=seed + 4, iris=hexc("#2a6ad0"))
+    c.restore()

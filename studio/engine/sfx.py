@@ -642,3 +642,40 @@ def ep19_scan(d=1.0, seed=1903):
     return norm(reverb((y * env(len(t), .08, d * .9, 1.2)).astype(np.float32), .3, .8, 3.5, 5000), .55)
 
 LIB.update(ep19_chirp=ep19_chirp, ep19_fizz=ep19_fizz, ep19_scan=ep19_scan)
+
+# ---------------------------------------------------------------- EP20 (seaside night court)
+def ep20_gavel(n=2, gap=.16, seed=2001):
+    """signature: wooden gavel knocks: hard click transient + hollow wood body (resonant band 600-900 Hz) + short room tail."""
+    r = np.random.default_rng(seed); out = np.zeros(int((n * gap + .6) * SR), np.float32)
+    for i in range(n):
+        d = .18; t = t_(d)
+        click = hp(noise(.012, seed + i), 2500) * env(int(.012 * SR), .0005, .01, 6) * .9
+        f = 720 * (1 + .04 * r.standard_normal())
+        body = (np.sin(2 * np.pi * f * t) * .7 + np.sin(2 * np.pi * f * 2.31 * t) * .25 + bp(noise(d, seed + 9 + i), 400, 1400) * .5) * env(len(t), .001, .09, 5)
+        thump = np.sin(2 * np.pi * 140 * t) * env(len(t), .001, .06, 4) * .6
+        y = body + thump; y[:len(click)] += click
+        i0 = int(i * gap * SR); out[i0:i0 + len(y)] += (y * (1 if i == n - 1 else .8)).astype(np.float32)
+    return norm(reverb(out, .22, .7, 4, 5000), .85)
+
+def ep20_inkstamp(seed=2002):
+    """signature: rubber stamp on paper: a soft low thunk + a papery slap + a tiny sticky peel-off."""
+    d = .5; t = t_(d)
+    thunk = np.sin(2 * np.pi * np.cumsum(170 * np.exp(-t * 9) + 70) / SR) * env(len(t), .001, .12, 4)
+    slap = bp(noise(d, seed), 1200, 5000) * env(len(t), .0008, .04, 6) * .8
+    peel = np.zeros(len(t)); i0 = int(.22 * SR); pd = int(.07 * SR)
+    peel[i0:i0 + pd] = hp(noise(.07, seed + 3), 3000) * env(pd, .01, .06, 2) * .25
+    return norm(reverb((thunk + slap + peel).astype(np.float32), .15, .5, 4, 6000), .85)
+
+def ep20_ptoo(d=.9, seed=2003):
+    """signature: whale spit 'ptoo': a lip-pop burst (pitch-dropping pop) into a big watery spray burble of bubbles."""
+    t = t_(d); r = np.random.default_rng(seed)
+    pop_ = np.sin(2 * np.pi * np.cumsum(900 * np.exp(-t * 30) + 180) / SR) * env(len(t), .001, .07, 5)
+    spray = bp(noise(d, seed), 700, 4500) * env(len(t), .01, d * .8, 2.2) * .5
+    bub = np.zeros(len(t))
+    for k in range(40):
+        t0 = r.random() * d * .8; f = 300 + 900 * r.random(); dd = .03 + .03 * r.random(); tt = t_(dd)
+        b = np.sin(2 * np.pi * np.cumsum(f * (1 + 2 * tt / dd)) / SR) * env(len(tt), .002, dd * .9, 3) * (.2 + .3 * r.random())
+        i0 = int(t0 * SR); bub[i0:i0 + len(b)] += b[:len(bub) - i0]
+    return norm(reverb((pop_ + spray + bub * np.exp(-t * 2)).astype(np.float32), .25, .8, 3.5, 5000), .8)
+
+LIB.update(ep20_gavel=ep20_gavel, ep20_inkstamp=ep20_inkstamp, ep20_ptoo=ep20_ptoo)
