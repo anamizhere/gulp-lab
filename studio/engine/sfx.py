@@ -614,3 +614,31 @@ def ep18_stopwatch(n=8, gap=.11, seed=1803):
     return norm(reverb(out, .12, .4, 5, 6000), .7)
 
 LIB.update(ep18_wriggle=ep18_wriggle, ep18_flup=ep18_flup, ep18_stopwatch=ep18_stopwatch)
+
+# ------------------------------------------------------------------ EP19 pill journey signature sounds
+def ep19_chirp(seed=1901):
+    """signature: soft two-tone telemetry chirp at each checkpoint (rounded sine blips, 1175 then 1568 Hz, small room)."""
+    out = np.zeros(int(.45 * SR), np.float32)
+    for i, f in enumerate((1175, 1568)):
+        d = .09; t = t_(d); y = (np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * 2 * f * t)) * env(len(t), .006, .08, 2.5)
+        i0 = int(i * .11 * SR); out[i0:i0 + len(y)] += y.astype(np.float32)
+    return norm(reverb(out, .18, .5, 4, 6000), .55)
+
+def ep19_fizz(d=1.1, seed=1902):
+    """signature: capsule-shell fizz: a dense crackle of tiny bubble pops (random high pitched blips) over hissing noise that fades."""
+    t = t_(d); r = np.random.default_rng(seed); out = np.zeros(len(t), np.float32)
+    hiss = hp(noise(d, seed), 3500) * .18 * np.exp(-t * 2.2) * np.clip(t / .03, 0, 1)
+    for k in range(int(70 * d)):
+        t0 = r.random() ** 1.6 * d * .9; f = 1800 + 3500 * r.random(); dd = .02 + .02 * r.random(); tt = t_(dd)
+        b = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.5 * tt / dd)) / SR) * env(len(tt), .001, dd * .9, 3) * (.3 + .5 * r.random())
+        i0 = int(t0 * SR); out[i0:i0 + len(b)] += b[:len(out) - i0].astype(np.float32)
+    return norm(reverb((out * np.exp(-t * 1.5) + hiss).astype(np.float32), .2, .6, 4, 7000), .7)
+
+def ep19_scan(d=1.0, seed=1903):
+    """signature: liver scanner sweep: a gentle rising-then-falling sine glide with a soft tremolo and airy band noise."""
+    t = t_(d); f = 520 + 380 * np.sin(np.pi * t / d)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.65 + .35 * np.sin(2 * np.pi * 9 * t))
+    y = y * .5 + bp(noise(d, seed), 900, 2600) * .12
+    return norm(reverb((y * env(len(t), .08, d * .9, 1.2)).astype(np.float32), .3, .8, 3.5, 5000), .55)
+
+LIB.update(ep19_chirp=ep19_chirp, ep19_fizz=ep19_fizz, ep19_scan=ep19_scan)

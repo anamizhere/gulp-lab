@@ -2597,7 +2597,15 @@ def ep19_capsule(c, x, y, s, T, rot=0.0, open_=0.0, look=(0, 0), mood=0.6, squas
         with layer_alpha(c, fa):
             fx = -112 - gap * .5
             for ex in (-42, 42):
-                eye(c, fx + ex, -18, 25, T, look=look, blink_seed=blink_seed + (ex > 0), lid=.15 * worried)
+                bs = blink_seed + (ex > 0); eye(c, fx + ex, -18, 25, T, look=look, blink_seed=bs, lid=.15 * worried)
+                ph = (T + 1.1 + bs * 0.37) % 3.3                     # same blink clock as eye(): repaint the lid in capsule coral
+                close = clamp(max(.15 * worried, 1 - abs(ph - 0.07) / 0.07 if ph < 0.14 and T > 0.4 else 0.0))
+                if close > 0:
+                    r_ = 25; c.save(); c.clipPath(skia.Path.Circle(fx + ex, -18, r_ * 1.1), doAntiAlias=True)
+                    top = -18 - r_ * 1.1 + 2.2 * r_ * close
+                    c.drawRect(skia.Rect.MakeLTRB(fx + ex - r_ * 1.2, -18 - r_ * 1.2, fx + ex + r_ * 1.2, top), P(shade(C["coral"], .08)))
+                    c.drawLine(fx + ex - r_ * 1.1, top, fx + ex + r_ * 1.1, top, P(C["line"], stroke=r_ * .14))
+                    c.restore()
                 if worried > 0:                                        # worried brows
                     c.drawLine(fx + ex - 22, -58 - 6 * (ex < 0) * worried, fx + ex + 20, -58 - 6 * (ex > 0) * worried,
                                P(alpha(C["line"], worried), stroke=7))
