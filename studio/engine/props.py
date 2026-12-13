@@ -2207,10 +2207,10 @@ def ep19_tunnel(c, T, pal, z=0.0, vp=(540, 860), n=12, squeeze=0.0, blur=6):
 def ep19_oesophagus(c, T, wave, cap_y, a=1.0, x=540, y0=-200, y1=2100, w=330):
     """cut-away oesophagus (vertical muscular tube); wave = y of the squeezing ring (peristalsis), drawn above the capsule."""
     C = EP19_PAL_THROAT
-    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [hexc("#2a0a1e"), hexc("#14040e")]))
+    c.drawRect(skia.Rect.MakeLTRB(-2000, y0 - 400, W + 2000, y1 + 400), lin((0, y0), (0, y1), [hexc("#2a0a1e"), hexc("#14040e")]))
     with blurred(c, 10):                                          # back layer: ribs / soft tissue
-        for k in range(7):
-            yy = (k * 300 + T * 40) % 2200 - 150
+        for k in range(12):
+            yy = y0 + (k * 300 + T * 40) % (y1 - y0)
             c.drawOval(skia.Rect.MakeXYWH(-200, yy, 1480, 140), P(alpha(hexc("#4a1430"), .5)))
     def half_w(y):
         d = (y - wave) / 170.0
@@ -2323,9 +2323,9 @@ def ep19_body_map(c, x, y, s, T, k_route=1.0, liver_hi=0.0, spread=0.0, a=1.0, g
     """telemetry screen: navy grid, mint torso outline, organ outlines, the capsule's route as an amber trace (k_route 0..1),
     spread 0..1 = blood network lighting up through the whole body."""
     with layer_alpha(c, a):
-        c.drawRect(skia.Rect.MakeWH(W, H), rad((540, 900), 1300, [hexc("#0e2236"), EP19_NAVY]))
-        for gx in range(0, W + 1, 90): c.drawLine(gx, 0, gx, H, P(alpha(EP19_MINT, .07), stroke=2))
-        for gy in range(0, H + 1, 90): c.drawLine(0, gy, W, gy, P(alpha(EP19_MINT, .07), stroke=2))
+        c.drawRect(skia.Rect.MakeLTRB(-1500, -1500, W + 1500, H + 1500), rad((540, 900), 1300, [hexc("#0e2236"), EP19_NAVY]))
+        for gx in range(-900, W + 901, 90): c.drawLine(gx, -900, gx, H + 900, P(alpha(EP19_MINT, .07), stroke=2))
+        for gy in range(-900, H + 901, 90): c.drawLine(-900, gy, W + 900, gy, P(alpha(EP19_MINT, .07), stroke=2))
         tor = ep19_torso_path(x, y, s)
         c.drawPath(tor, P(alpha(EP19_MINT, .08)))
         c.drawPath(tor, P(alpha(EP19_MINT, .25), stroke=26, blur=10)); c.drawPath(tor, P(EP19_MINT, stroke=6))
