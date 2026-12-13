@@ -38,6 +38,7 @@ Read only the section you need.
 | EP15 | flamingo (makeover/transformation) | slot Sat 2 Jan | built + rendered; 13 Dec best take 1 (32.9 s) but final-mix naturalness 8 then 7 (<9 gate): persona recast to a calm salon stylist; retake 14 Dec 08:15 UTC on key _4 |
 | EP16 | This Snake's Heart Grows After Dinner! 🐍 (python heart, arcade myth trial) | **QA PASS 13 Dec, NOT uploaded**: slot Tue 5 Jan 14:00 UTC, must go public after LONG, so upload once LONG is scheduled | v2, no captions; take 3 of 4 (judge 9/10/9/9/10), END 31.7 s; listen 9/10/9/10/10; −14 LUFS; loop pass; playlist Animals That Gulp 🐾 |
 | LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | LONG in progress (ch0–1 voice pass); EP17 started 13 Dec (`session_01Ws6tBoMth6SrjcbYxfpPFn`) |
+| EP18 | This Eel Escapes Through a Fish's Gills! 😮 (Japanese eel, heist/escape on an X-ray) | slot Sat 9 Jan 2027 14:00 UTC, **not scheduled** | session `session_01Ws6tBqhMn9ePM3xPgWGE33`; picture, music, SFX, thumbnail, package built on scratch VO 13 Dec; voice 14 Dec 18:35 UTC on KEY_2 (cap 5, calm aquarium-keeper persona) |
 
 ### Owner decisions
 - 12 Dec 2026 (14:35 UTC): owner says **"keep going, start the next video when a slot frees"**: the hold is lifted. LONG started now (session `session_01Ws6tBpXEHpPRK2Ahnu9wB5`, key `_4`); EP17 starts when the next slot frees (no more than 2 sessions busy at once).
