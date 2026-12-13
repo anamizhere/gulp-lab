@@ -37,7 +37,7 @@ Read only the section you need.
 | EP13 | wrong pipe (soap-opera railway junction) | slot Tue 29 Dec 14:00 UTC, **not scheduled** | v1 upload `APflDNeAza8` set private with no publishAt on 13 Dec (naturalness 8.5 < 9, owner rule 12 Dec); retake 14 Dec 08:16 UTC on KEY_2 (cap 5) with calmer L7 direction; re-upload only on QA pass ≥9, else slip |
 | EP15 | flamingo (makeover/transformation) | slot Sat 2 Jan | built + rendered; 13 Dec best take 1 (32.9 s) but final-mix naturalness 8 then 7 (<9 gate): persona recast to a calm salon stylist; retake 14 Dec 08:15 UTC on key _4 |
 | EP16 | python heart | slot 5 Jan | in progress: voice retakes 13 Dec (see `HANDOVER.md`) |
-| LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | LONG in progress (started 12 Dec); EP17 starts when a slot frees |
+| LONG / EP17 | deep dive / owl pellet | 3 Jan / 7 Jan | LONG in progress (ch0–1 voice pass); EP17 started 13 Dec (`session_01Ws6tBoMth6SrjcbYxfpPFn`) |
 
 ### Owner decisions
 - 12 Dec 2026 (14:35 UTC): owner says **"keep going, start the next video when a slot frees"**: the hold is lifted. LONG started now (session `session_01Ws6tBpXEHpPRK2Ahnu9wB5`, key `_4`); EP17 starts when the next slot frees (no more than 2 sessions busy at once).
