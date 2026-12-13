@@ -14,6 +14,7 @@ The old manager, its episode sessions and its scheduled tasks (§4, §5) are **n
 - **One daily manager task** at 14:12 UTC (`trig_01BmB4FRp4jrd5pvXBqQYGyH`) replaces the 3-hourly check-in and every comment and stats task in §5. It posts the comments and runs the 48 h / 7 d stats that are due that day, and checks the episode sessions.
 - 12 Dec 14:12: EP06 is public; its question comment is posted (owner pins it in Studio). The EP16 voice did not pass today: takes ran 41–45 s; script v3 (75 words) retakes 13 Dec 08:20 on key `_3`. EP16 is held until after LONG.
 - **Hold lifted 12 Dec 14:35 UTC** (owner: "start the next video when a slot frees"). LONG `session_01Ws6tBpXEHpPRK2Ahnu9wB5` started (key `_4`, 5 per day from 13 Dec 08:30). **EP17 next:** create its session when EP13 or EP15 finishes; key `_2` (after EP13's use, total ≤10 per day).
+- 13 Dec 16:54: **EP20** `session_01Ws6tBnjvyGVboWQ2z72juN` started (key `_4`, voice 15 Dec 13:30 UTC; every key is full on 14 Dec). EP19 is built; voice 14 Dec 13:25.
 - 13 Dec 16:41: **EP19** `session_01Ws6tBpmNMjWSxFbocoNxNj` started (key `_3`, voice 14 Dec 13:25 UTC). EP18 is built and waits for its voice at 18:35.
 - 13 Dec 16:45: **EP16 scheduled** `VL2Bi-QUjKc` (Tue 5 Jan 14:00 UTC; naturalness 9; verified); session archived. Follow-ups: comment 5 Jan, stats 7 and 12 Jan. **If LONG slips past 5 Jan, move EP16's publishAt after it.**
 - 13 Dec 16:27: **EP18** `session_01Ws6tBqhMn9ePM3xPgWGE33` started (key `_2`, voice 14 Dec 18:35 UTC). EP17 is fully built and waits for its voice at 18:30.
