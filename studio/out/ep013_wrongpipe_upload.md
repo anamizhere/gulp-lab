@@ -16,7 +16,7 @@ Cleveland Clinic, when something goes down the wrong pipe: https://health.clevel
 Indiana University (A Moment of Science), down the wrong tube: https://indianapublicmedia.org/amomentofscience/down-the-wrong-tube/
 Martin-Harris 2008, the breathing pause during swallowing: https://pmc.ncbi.nlm.nih.gov/articles/PMC3408079/
 
-#shorts #humanbody #anatomy #science #swallowing #epiglottis #biology #insidethebody
+#epiglottis #swallowing #humanbody #anatomy #shorts
 ```
 
 ## Tags
