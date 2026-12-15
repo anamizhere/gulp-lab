@@ -7,7 +7,7 @@ Alternatives: `Food Went Down the Wrong Pipe? Blame This! 😵` · `Why Food Goe
 
 ## Description
 ```
-Why does food go down the wrong pipe? 😵 Air and food share one passage in your throat, and a little flap called the epiglottis covers your airway every time you swallow while your breathing pauses for a moment. Laugh or talk mid-bite and it can be a beat too late, so your cough reflex fires the crumb right back out.
+What happens when you swallow? 😵 Air and food share one passage in your throat, and a little flap called the epiglottis covers your airway every time you swallow while your breathing pauses for a moment. Laugh or talk mid-bite and it can be a beat too late, so your cough reflex fires the crumb right back out.
 
 Sources:
 Cleveland Clinic, the epiglottis: https://my.clevelandclinic.org/health/body/24278-epiglottis
@@ -20,7 +20,7 @@ Martin-Harris 2008, the breathing pause during swallowing: https://pmc.ncbi.nlm.
 ```
 
 ## Tags
-why does food go down the wrong pipe, wrong pipe, epiglottis, how swallowing works, cough reflex, food down the wrong pipe, epiglotis, human body facts, anatomy animation, gulp lab
+what happens when you swallow, why does food go down the wrong pipe, wrong pipe, epiglottis, how swallowing works, cough reflex, epiglotis, human body facts, anatomy animation, gulp lab
 
 ## Settings
 Category: 24 (Entertainment) · Language: English · Altered content: No (code-drawn animation + TTS) · Made for kids: No · Playlist: Inside Your Body 🫁
