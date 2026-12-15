@@ -2,6 +2,14 @@
 
 The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. **New manager: `session_01Ws6tBpMp17Ji3sQoJKMPuq`.** Old daily task `trig_01BmB4FRp4jrd5pvXBqQYGyH` disabled. The new manager owns the daily task (14:12 UTC) and all coordination.
 
+**Manager tasks (created 15 Dec 10:03 UTC, bound to the new manager unless noted):** daily run `trig_01JiYEEUiz5SwcsohzMDFQXt` (cron 12 14 * * *: comments, 48 h/7 d stats, session checks, archive, §0/HANDOVER, push, 3-line report). One-shot voice resumes: LONG `trig_01KA3un9gERrtcQUukuhiSAZ` 15 Dec 15:10 (_4), EP17 `trig_012fDJmb9mxH2o7WrEwCje6K` 15:12 (_3), EP18 `trig_01XQDDCehxc55vZx4oTYRY6E` 20:15 (_2), EP19 `trig_01WAQkS7vkeuinx5NTnuxCSN` 20:17 (_3), each cap 5. EP13 (_2) and EP15 (_4) resumed by message at 10:03. EP20 moved its voice wake-up to 16 Dec 13:30 UTC (`trig_01KwrXhWh1RAGsbnixq7frph`, _4, cap 5); everything else built and linted.
+
+**15 Dec 20:20:** EP17 got 429 on key _3 at 20:17 (quota already spent today); retry 16 Dec 18:30 (_3, cap 5, its own send_later); EP19 moved to 16 Dec 18:35 (_3, cap 5). EP15 hit the Claude 5-h limit 15:26, resumed 20:18 (_4). LONG running since 20:15 (_4). EP18 01:20 16 Dec (_2). EP20 13:30 16 Dec (_4). Gemini free quotas reset 08:00 UTC.
+
+**15 Dec 15:10, OWNER: no new Gulp Lab video until the owner says resume; only finish EP15, LONG, EP17–EP20; archive each when scheduled + verified.** EP13 scheduled `TvZb4hiG62I` 29 Dec (verified, hashtags 5), session ARCHIVED 15:05. Follow-ups (daily task): comment 29 Dec from out/ep013_wrongpipe_upload.md, stats 31 Dec / 5 Jan. Old APflDNeAza8 still sits as a private item in the Inside Your Body playlist (owner: leave it).
+
+**15 Dec 15:05 update:** EP13/EP15 hit the Claude 5-h limit at 10:24 (EP13 voice take 2 PASSED, naturalness 9; render/QA pending); both resumed 15:01. LONG/EP17 moved to 20:15/20:17, EP18/EP19 to 16 Dec 01:20/01:22, EP20 16 Dec 13:30. Research rule is CLAUDE.md §16 (research/ folder); vidIQ 5 credits left until 14 Jan, TubeLab 0 (free tools only).
+
 **Status at 15 Dec 10:05 UTC:**
 - **Scheduled and verified:** EP06–EP12, EP14 (see CLAUDE.md §0), **EP16 `VL2Bi-QUjKc` (5 Jan)**. EP06 had 7,538 views on day 2, the channel record.
 - **The weekly Claude usage limit stopped everything from 14 Dec ~13:20 UTC until 15 Dec 10:00 UTC (reset).** Every wake-up in that window failed before doing any work: LONG and EP19 (14 Dec 13:20/13:25), EP17 and EP18 (14 Dec 18:30/18:35), EP13 and EP15 (15 Dec 08:15/08:16). **No Gemini TTS was used on 15 Dec, so every key has 10 free today.**

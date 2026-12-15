@@ -2,7 +2,7 @@
 GULP sting (lands on a C-major 'happy ending' chord), SFX cues synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 7.0, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 2.5, 8.0
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
