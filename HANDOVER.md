@@ -1,6 +1,6 @@
 ## 00. Manager change, 15 Dec 2026 10:05 UTC (READ FIRST)
 
-The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. The new manager owns the daily task (14:12 UTC) and all coordination.
+The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. **New manager: `session_01Ws6tBpMp17Ji3sQoJKMPuq`.** Old daily task `trig_01BmB4FRp4jrd5pvXBqQYGyH` disabled. The new manager owns the daily task (14:12 UTC) and all coordination.
 
 **Status at 15 Dec 10:05 UTC:**
 - **Scheduled and verified:** EP06–EP12, EP14 (see CLAUDE.md §0), **EP16 `VL2Bi-QUjKc` (5 Jan)**. EP06 had 7,538 views on day 2, the channel record.
