@@ -24,3 +24,12 @@
 - EP08 `In-X0W7H3aM`: tag + "venus flytrap eating"
 - EP09 `5e0JzanfWTg`: tag + "starfish eating"
 - No change: EP10, EP12, EP14 (already on the best phrases), titles (no scoring data yet).
+
+## 15 Dec 2026 — channel audit (public half, 10 cr) + 1 keyword (5 cr); ~90 credits left
+vidIQ still lists only Arcigma after two reconnects; Gulp Lab is probably on another Google login. Audit run on UCvRQ6GBOWTSjiq2ee9qYvbA with public data; private numbers from yt_report.py.
+- **Our winners vs losers (public views):** EP06 pelican 8K in 3 days (v2 kit, "This [animal]…"); whale 3.4K, gum 3.2K, snake egg 2.7K, mint 1.3K. AI-style/medical/off-promise flopped: pineapple 7, spicy 12, watermelon 11, 3 AM brain 31, cardiac long 15, cardiac Shorts 140–202.
+- **EP06 private (day 3):** 4,252 views, 2,284 engaged, stayed 0.54, avg viewed 76.1%, Shorts feed 4,104 / search 110.
+- **Niche breakouts (Shorts):** "What Happens When You Swallow?" 1.1M (384×, 9.4K-sub channel); kidney stone 132K (557×); woodpecker concussion 720K (73×); "What's inside your ear" 21×. Body-inside + swallow topics are breaking out for tiny channels.
+- **Keyword:** "what happens when you swallow" 66K/mo, comp 48; "human body facts" 265K/44; "epiglottis" 10K. Sent to EP13 session for its package.
+- **Peers:** Learning with Ayat (185 subs, +136% views), ZABOOM, NAZAR 3D science, Curiosity Explained.
+- **Lesson:** stick to the promise (something gets swallowed, shown inside). Body "what happens when you swallow X" + big-gulp animals; never health/medical explainers or AI-looking art.
