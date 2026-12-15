@@ -5,7 +5,7 @@ _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 TITLE = _m.TITLE
 LINES = [l for c in _m.CHAPTERS if c[0] == 'ch2' for l in c[3]]
 PERSONA, SCENE = _m.PERSONA, _m.SCENE
-NOTES = _m.NOTES + "\nThis is chapter 2, exhibit 'THE EYEBALL' of a five-minute tour; read just this part, as one continuous natural stretch."
+NOTES = _m.NOTES + "\nThis is chapter 2, exhibit 'THE EYEBALL' of a five-minute tour; read just this part, as one continuous natural stretch." + ("\n" + getattr(_m, "EXTRA_NOTES", {}).get('ch2', ""))
 TAGS = {lid: note.rstrip(".") for lid, _, note in LINES}
 MUST_SAY = {'F1': ['exhibit', 'cricket'], 'F2': ['strikes', 'second'], 'F3': ['tongue', 'softer'], 'F4': ['impact', 'sticky'], 'F5': ['dinner', 'frogs'], 'F6': ['watch', 'eyes'], 'F7': ['toward', 'throat'], 'F8': ['scientists', 'swallows'], 'F9': ['swallow', 'dinner']}
 WHOLE_VO = True

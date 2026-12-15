@@ -5,7 +5,7 @@ _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 TITLE = _m.TITLE
 LINES = [l for c in _m.CHAPTERS if c[0] == 'ch7' for l in c[3]]
 PERSONA, SCENE = _m.PERSONA, _m.SCENE
-NOTES = _m.NOTES + "\nThis is the closing words of the video of a five-minute tour; read just this part, as one continuous natural stretch."
+NOTES = _m.NOTES + "\nThis is the closing words of the video of a five-minute tour; read just this part, as one continuous natural stretch." + ("\n" + getattr(_m, "EXTRA_NOTES", {}).get('ch7', ""))
 TAGS = {lid: note.rstrip(".") for lid, _, note in LINES}
 MUST_SAY = {'O1': ['impossible', 'animals'], 'O2': ['eyeball', 'stomach'], 'O3': ['surprised', 'comments']}
 WHOLE_VO = True

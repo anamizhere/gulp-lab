@@ -24,7 +24,7 @@ _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 TITLE = _m.TITLE
 LINES = [l for c in _m.CHAPTERS if c[0] == {cid!r} for l in c[3]]
 PERSONA, SCENE = _m.PERSONA, _m.SCENE
-NOTES = _m.NOTES + "\\nThis is {pos} of a five-minute tour; read just this part, as one continuous natural stretch."
+NOTES = _m.NOTES + "\\nThis is {pos} of a five-minute tour; read just this part, as one continuous natural stretch." + ("\\n" + getattr(_m, "EXTRA_NOTES", {{}}).get({cid!r}, ""))
 TAGS = {{lid: note.rstrip(".") for lid, _, note in LINES}}
 MUST_SAY = {must!r}
 WHOLE_VO = True

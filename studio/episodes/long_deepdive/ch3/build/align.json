@@ -31,9 +31,9 @@
  },
  "S6": {
   "text": "About a millimetre. That's all it needs.",
-  "heard": "about a thats all it needs",
+  "heard": "about a millimetre thats all it needs",
   "match": true,
-  "coverage": 0.86
+  "coverage": 1.0
  },
  "S7": {
   "text": "Because the sea star pushes its own stomach out of its mouth, and slides it inside the shell.",

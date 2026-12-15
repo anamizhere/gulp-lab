@@ -52,7 +52,7 @@ def draw(c, T, cc, t_next):
         red_ring(c, pts[24][0], pts[24][1], 190, T, wh)
         if T > mo - .3: props.ep16_calendar(c, 1600, 320, .9, T, flip=(T - mo) * 1.5 % 1 if T > mo else 0, n0=1 + int(max(0, T - mo) * 1.5), a=seg(T, mo - .3, mo))
     elif T < TM["Y5"] - .05:                                          # hard work: metabolism x40
-        t0 = TM["Y3"]; up = wf("Y4", "shoots"); fo = wf("Y4", "forty")
+        t0 = TM["Y3"]; up = wf("Y4", "burns"); fo = wf("Y4", "forty")
         K.jungle_bg(c, T, pal=dict(top=hexc("#1a0c04"), mid=hexc("#4a2408"), low=hexc("#0a0402"), moon=hexc("#ffd0a0"), leaf=hexc("#3a1e08"), floor=hexc("#20140a")))
         heat = seg(T, up - .2, fo + .3)
         pts = h_spine(1300, 760, 1150, 18, 1.0, T, speed=.02)

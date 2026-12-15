@@ -1,9 +1,9 @@
 {
  "Y1": {
   "text": "Our last exhibit is brand new. A python.",
-  "heard": "last exhibit is brand new a python",
+  "heard": "our last exhibit is brand new a python",
   "match": true,
-  "coverage": 0.88
+  "coverage": 1.0
  },
  "Y2": {
   "text": "It swallows its prey whole, and it can go months without another meal.",
@@ -18,8 +18,8 @@
   "coverage": 1.0
  },
  "Y4": {
-  "text": "Its metabolism shoots up to about forty times normal.",
-  "heard": "its metabolism shoots up to about forty times normal",
+  "text": "Its body burns energy about forty times faster than normal.",
+  "heard": "its body burns energy about forty times faster than normal",
   "match": true,
   "coverage": 1.0
  },

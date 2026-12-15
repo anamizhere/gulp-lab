@@ -1,0 +1,28 @@
+[
+ {
+  "take": 0,
+  "model": "gemini-3.1-flash-tts-preview",
+  "dur": 43.5,
+  "coverage": 1.0,
+  "extra_words": 0,
+  "scores": {
+   "voice_naturalness": 7.8,
+   "intelligibility": 9.8,
+   "expressiveness": 8.0,
+   "pacing": 8.8,
+   "clipping_harshness": 9.8
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 6.8,
+    "issue": "Slightly robotic prosody and synthetic pitch inflection on 'about two feet long'."
+   },
+   {
+    "t": 35.8,
+    "issue": "Cadence becomes a bit rigid and mechanical during 'A muscular stomach grinds them up'."
+   }
+  ],
+  "score": 16.64
+ }
+]

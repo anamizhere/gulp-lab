@@ -6,3 +6,10 @@
 | 13 Dec 16:08 | ch1 pelican | 1 | PASS, take 0 (40.8 s); first rejected only for Whisper spelling 'head first' (script respelt, same words, re-judged with --reuse, 0 requests) | 9/10/9/9/10 |
 
 13 Dec: the 08:30 slot was missed (usage limit); manager reported key _4 had ~2 requests left, so 2 used. Remaining: ch2-ch7 (6 chapters) from 14 Dec 08:30 (5 per day).
+| 15 Dec 20:16 | ch2 frog | 1 | PASS, take 0 (46.0 s) | 10/10/10/10/10 |
+| 15 Dec 20:18 | ch3 sea star | 1 | PASS, take 0 (49.4 s) | 9.2/9.8/9.4/9.5/9.8 |
+| 15 Dec 20:19 | ch4 anteater | 1 | REJECTED (naturalness 7.8: synthetic prosody on 'about two feet long', 'muscular stomach grinds'); A3/A8 reworded, ch4 direction note added | 7.8/9.8/8.0/8.8/9.8 |
+| 15 Dec 20:20 | ch5 swallower | 1 | PASS, take 0 (53.0 s) | 9/10/9/9/10 |
+| 15 Dec 20:21 | ch6 python | 1 | NOT KEPT (naturalness 8.5 < 9: synthetic prosody on 'forty times normal'); Y4 reworded ('burns energy about forty times faster'), ch6 direction note added | 8.5/9.5/8.5/9.0/9.5 |
+
+14 Dec slot missed (reminder delivered only on 15 Dec 20:15). Remaining: ch4, ch6 retakes + ch7, from 16 Dec 13:20 UTC.
