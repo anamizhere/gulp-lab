@@ -62,7 +62,7 @@ def music_fx(mus, TL):
         g[a:b] = np.minimum(g[a:b], lvl); g[max(0, a - r):a] = np.minimum(g[max(0, a - r):a], np.linspace(1, lvl, a - max(0, a - r)))
         g[b:b + r] = np.minimum(g[b:b + r], np.linspace(lvl, 1, len(g[b:b + r])))
     dip(wf("L1", "how") - .05, L["L2"] - .05, .45)
-    gp = wf("L6", "gulp"); dip(gp - .05, gp + 1.1, .25)
+    gp = TL["lines"]["L6"]["e"] + .12; dip(gp - .05, gp + 1.1, .25)
     dip(wf("L9", "twist") - .12, wf("L9", "parents") + .1, .12)
     dip(wf("L11", "white") - .1, L["L12"], .5, ramp=.2)
     return mus * g[:, None]
@@ -81,7 +81,7 @@ def cues(TL):
     add(wf("L4", "dinner") + .05, "whoosh", -16, .2, d=.6, up=False)         # the head flips down
     add(wf("L4", "upside") + .12, "splash", -11, .3)
     add(L["L5"] - .12, "xray", -8, 0, d=.8)                                   # match cut into GULP-CAM
-    gp = wf("L6", "gulp")
+    gp = TL["lines"]["L6"]["e"] + .12
     k = 0
     while True:                                                              # tongue pumps: 2 per second (pump() peaks)
         t = (k + .5) / 2.0 - .06; k += 1
