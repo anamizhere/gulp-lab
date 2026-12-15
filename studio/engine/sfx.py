@@ -534,3 +534,111 @@ def ep16_glitch(d=.35, seed=1605):
             y[i * g:i * g + g] += x[:g]
     return norm(y, .55)
 LIB.update(ep16_powerup=ep16_powerup, ep16_coin=ep16_coin, ep16_heartpump=ep16_heartpump, ep16_powerdown=ep16_powerdown, ep16_glitch=ep16_glitch)
+
+# ------------------------------------------------------------------ EP17 owl pellet
+def ep17_rewind(d=1.4, seed=1701):
+    """signature: clock-hands rewind: a ratchet of ticks speeding up (rate 8 -> 40 Hz) with pitch falling, over a soft gear whirr."""
+    t = t_(d); rate = 8 + 32 * (t / d) ** 1.5
+    ph = np.cumsum(rate / SR); clicks = (np.diff(np.floor(ph), prepend=0) > 0).astype(np.float32)
+    tick_ = bp(clicks, 2200, 5200) * 3 + bp(clicks, 700, 1400) * 1.2
+    f = 520 * (0.55 ** (t / d)); wh = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * rate * t)) * .12
+    air = bp(noise(d, seed), 1500, 6000) * .08
+    y = (tick_ + wh + air) * env(len(t), .05, d * .95, 1.0)
+    return norm(reverb(y.astype(np.float32), .2, .6, 4, 5000), .8)
+
+def ep17_swoop(d=.8, seed=1702):
+    """signature: near-silent owl swoop: a soft feathery whoosh (low-passed noise swelling and fading) with a faint fluttering texture."""
+    t = t_(d); n = noise(d, seed)
+    shape = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    y = sweep_bp(n, 300, 1400, q=1.2) * shape * (1 + .25 * np.sin(2 * np.pi * 11 * t))
+    y += lp(noise(d, seed + 1), 260) * shape * .6
+    return norm(reverb(y.astype(np.float32), .25, .8, 3.5, 3000), .7)
+
+def ep17_squeeze(n=3, gap=.26, seed=1703):
+    """signature: squishy gizzard compactor: n wet squeezes (falling rubbery tone + low-passed squish noise + tiny crackle of bones)."""
+    d = n * gap + .4; out = np.zeros(int(d * SR), np.float32); rng_ = np.random.default_rng(seed)
+    for i in range(n):
+        dd = .3; t = t_(dd)
+        f = 180 * (0.6 ** (t / dd)) * (1 + .1 * i)
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 26 * t))
+        sq = lp(noise(dd, seed + i), 700) * .8
+        cr = (rng_.random(len(t)) > .997).astype(np.float32); cr = bp(cr, 2500, 6000) * 2.5
+        y = (tone * .7 + sq + cr) * env(len(t), .02, .22, 2.0)
+        s = int(i * gap * SR); out[s:s + len(y)] += y
+    return norm(reverb(out, .18, .5, 4, 2500), .85)
+
+def ep17_hack(seed=1704):
+    """soft cartoon 'hack' puff: short throaty band-passed noise burst + a little rising pop as the pellet leaves."""
+    d = .35; t = t_(d)
+    b = bp(noise(d, seed), 350, 1600) * env(len(t), .004, .12, 3.0)
+    tone = np.sin(2 * np.pi * np.cumsum(220 * (1.4 ** (t / d))) / SR) * env(len(t), .004, .08, 3) * .4
+    p = pop(900, .1)[:int(.2 * SR)]; y = pad((b + tone).astype(np.float32), .45); i0 = int(.12 * SR); y[i0:i0 + len(p)] += p[:len(y) - i0] * .5
+    return norm(reverb(y, .15, .4), .85)
+
+LIB.update(ep17_rewind=ep17_rewind, ep17_swoop=ep17_swoop, ep17_squeeze=ep17_squeeze, ep17_hack=ep17_hack)
+
+# ------------------------------------------------------------------ EP18 sounds (eel escape)
+def ep18_wriggle(d=.9, seed=1801, n=5):
+    """signature: rubbery eel wriggle: n quick squeaky slides (wobbling band-passed tone, alternating up/down) over a slippery wet hiss."""
+    out = np.zeros(int(d * SR), np.float32); g = d / n
+    for i in range(n):
+        dd = g * 1.1; t = t_(dd); up = i % 2 == 0
+        f0, f1 = (700, 1150) if up else (1100, 680)
+        f = f0 * (f1 / f0) ** (t / dd) * (1 + .06 * np.sin(2 * np.pi * 38 * t))
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + .35 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+        y = bp(tone.astype(np.float32), 500, 2600) * env(len(t), .015, dd * .8, 1.6) * .6
+        s = int(i * g * SR); out[s:s + len(y)] += y[:len(out) - s]
+    out += bp(noise(d, seed), 2500, 7000) * .05 * env(len(out), .05, d * .9, 1.0)
+    return norm(reverb(out, .18, .5, 4, 4000), .75)
+
+def ep18_flup(seed=1802):
+    """signature: gill-cover 'flup': a soft fleshy flap (low thump) + a short water-burble out of the slit."""
+    d = .4; t = t_(d)
+    th = np.sin(2 * np.pi * np.cumsum(150 * (0.6 ** (t / .15))) / SR) * env(len(t), .003, .09, 3.0)
+    fl = lp(noise(d, seed), 900) * env(len(t), .002, .05, 4) * .7
+    bub = np.zeros(len(t), np.float32)
+    for k in range(4):
+        s = int((.06 + .05 * k) * SR); dd = .05; tt = t_(dd)
+        b = np.sin(2 * np.pi * np.cumsum(500 + 900 * tt / dd + 120 * k) / SR) * np.exp(-tt * 60)
+        bub[s:s + len(b)] += b[:len(bub) - s] * .35
+    return norm(reverb((th + fl + bub).astype(np.float32), .2, .5, 4, 3000), .85)
+
+def ep18_stopwatch(n=8, gap=.11, seed=1803):
+    """signature: mission stopwatch: a clicky start button then n fast mechanical ticks (bright metal) with a tiny ring."""
+    d = n * gap + .4; out = np.zeros(int(d * SR), np.float32)
+    b = bp(noise(.03, seed), 900, 3000) * env(int(.03 * SR), .001, .02, 3) * 1.2; out[:len(b)] += b
+    for i in range(n):
+        dd = .05; t = t_(dd)
+        y = (np.sin(2 * np.pi * 3400 * t) * .4 + bp(noise(dd, seed + i), 3000, 8000)) * np.exp(-t * 120)
+        s = int((.08 + i * gap) * SR); out[s:s + len(y)] += y.astype(np.float32)
+    return norm(reverb(out, .12, .4, 5, 6000), .7)
+
+LIB.update(ep18_wriggle=ep18_wriggle, ep18_flup=ep18_flup, ep18_stopwatch=ep18_stopwatch)
+
+# ------------------------------------------------------------------ EP19 pill journey signature sounds
+def ep19_chirp(seed=1901):
+    """signature: soft two-tone telemetry chirp at each checkpoint (rounded sine blips, 1175 then 1568 Hz, small room)."""
+    out = np.zeros(int(.45 * SR), np.float32)
+    for i, f in enumerate((1175, 1568)):
+        d = .09; t = t_(d); y = (np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * 2 * f * t)) * env(len(t), .006, .08, 2.5)
+        i0 = int(i * .11 * SR); out[i0:i0 + len(y)] += y.astype(np.float32)
+    return norm(reverb(out, .18, .5, 4, 6000), .55)
+
+def ep19_fizz(d=1.1, seed=1902):
+    """signature: capsule-shell fizz: a dense crackle of tiny bubble pops (random high pitched blips) over hissing noise that fades."""
+    t = t_(d); r = np.random.default_rng(seed); out = np.zeros(len(t), np.float32)
+    hiss = hp(noise(d, seed), 3500) * .18 * np.exp(-t * 2.2) * np.clip(t / .03, 0, 1)
+    for k in range(int(70 * d)):
+        t0 = r.random() ** 1.6 * d * .9; f = 1800 + 3500 * r.random(); dd = .02 + .02 * r.random(); tt = t_(dd)
+        b = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.5 * tt / dd)) / SR) * env(len(tt), .001, dd * .9, 3) * (.3 + .5 * r.random())
+        i0 = int(t0 * SR); out[i0:i0 + len(b)] += b[:len(out) - i0].astype(np.float32)
+    return norm(reverb((out * np.exp(-t * 1.5) + hiss).astype(np.float32), .2, .6, 4, 7000), .7)
+
+def ep19_scan(d=1.0, seed=1903):
+    """signature: liver scanner sweep: a gentle rising-then-falling sine glide with a soft tremolo and airy band noise."""
+    t = t_(d); f = 520 + 380 * np.sin(np.pi * t / d)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.65 + .35 * np.sin(2 * np.pi * 9 * t))
+    y = y * .5 + bp(noise(d, seed), 900, 2600) * .12
+    return norm(reverb((y * env(len(t), .08, d * .9, 1.2)).astype(np.float32), .3, .8, 3.5, 5000), .55)
+
+LIB.update(ep19_chirp=ep19_chirp, ep19_fizz=ep19_fizz, ep19_scan=ep19_scan)

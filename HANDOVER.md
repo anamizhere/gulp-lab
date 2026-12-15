@@ -1,3 +1,38 @@
+## 00. Manager change, 15 Dec 2026 10:05 UTC (READ FIRST)
+
+The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. **New manager: `session_01Ws6tBpMp17Ji3sQoJKMPuq`.** Old daily task `trig_01BmB4FRp4jrd5pvXBqQYGyH` disabled. The new manager owns the daily task (14:12 UTC) and all coordination.
+
+**Manager tasks (created 15 Dec 10:03 UTC, bound to the new manager unless noted):** daily run `trig_01JiYEEUiz5SwcsohzMDFQXt` (cron 12 14 * * *: comments, 48 h/7 d stats, session checks, archive, §0/HANDOVER, push, 3-line report). One-shot voice resumes: LONG `trig_01KA3un9gERrtcQUukuhiSAZ` 15 Dec 15:10 (_4), EP17 `trig_012fDJmb9mxH2o7WrEwCje6K` 15:12 (_3), EP18 `trig_01XQDDCehxc55vZx4oTYRY6E` 20:15 (_2), EP19 `trig_01WAQkS7vkeuinx5NTnuxCSN` 20:17 (_3), each cap 5. EP13 (_2) and EP15 (_4) resumed by message at 10:03. EP20 moved its voice wake-up to 16 Dec 13:30 UTC (`trig_01KwrXhWh1RAGsbnixq7frph`, _4, cap 5); everything else built and linted.
+
+**15 Dec 15:10, OWNER: no new Gulp Lab video until the owner says resume; only finish EP15, LONG, EP17–EP20; archive each when scheduled + verified.** EP13 scheduled `TvZb4hiG62I` 29 Dec (verified, hashtags 5), session ARCHIVED 15:05. Follow-ups (daily task): comment 29 Dec from out/ep013_wrongpipe_upload.md, stats 31 Dec / 5 Jan. Old APflDNeAza8 still sits as a private item in the Inside Your Body playlist (owner: leave it).
+
+**15 Dec 15:05 update:** EP13/EP15 hit the Claude 5-h limit at 10:24 (EP13 voice take 2 PASSED, naturalness 9; render/QA pending); both resumed 15:01. LONG/EP17 moved to 20:15/20:17, EP18/EP19 to 16 Dec 01:20/01:22, EP20 16 Dec 13:30. Research rule is CLAUDE.md §16 (research/ folder); vidIQ 5 credits left until 14 Jan, TubeLab 0 (free tools only).
+
+**Status at 15 Dec 10:05 UTC:**
+- **Scheduled and verified:** EP06–EP12, EP14 (see CLAUDE.md §0), **EP16 `VL2Bi-QUjKc` (5 Jan)**. EP06 had 7,538 views on day 2, the channel record.
+- **The weekly Claude usage limit stopped everything from 14 Dec ~13:20 UTC until 15 Dec 10:00 UTC (reset).** Every wake-up in that window failed before doing any work: LONG and EP19 (14 Dec 13:20/13:25), EP17 and EP18 (14 Dec 18:30/18:35), EP13 and EP15 (15 Dec 08:15/08:16). **No Gemini TTS was used on 15 Dec, so every key has 10 free today.**
+- Waiting for voice (all built; only the voice is missing):
+
+| Ep | Session | Key | Slot | Notes |
+|---|---|---|---|---|
+| EP13 | `session_01Ws6tBod8iky5qekHnbGncL` | _2 | Tue 29 Dec | script 77 words; owner: re-record and schedule; old `APflDNeAza8` stays private, never delete |
+| EP15 | `session_01Ws6tBpuz2GSe2p1PVPvgNY` | _4 | Sat 2 Jan | script 76 words, calm stylist; takes ran 35–38 s |
+| LONG | `session_01Ws6tBpXEHpPRK2Ahnu9wB5` | _4 | Sun 3 Jan | ch0–1 voiced (naturalness 9); ch2–7 to go (5 per day) |
+| EP17 | `session_01Ws6tBoMth6SrjcbYxfpPFn` | _3 | Thu 7 Jan | owl pellet |
+| EP18 | `session_01Ws6tBqhMn9ePM3xPgWGE33` | _2 | Sat 9 Jan | eel escape |
+| EP19 | `session_01Ws6tBpmNMjWSxFbocoNxNj` | _3 | Tue 12 Jan | pill journey |
+| EP20 | `session_01Ws6tBnjvyGVboWQ2z72juN` | _4 | Thu 14 Jan | whale myth; its own voice wake-up 15 Dec 13:30 |
+
+**Key budget per day:** each key ≤10 TTS requests in total (_2: EP13 + EP18; _3: EP17 + EP19; _4: EP15 + LONG, EP20 later). A dead session's task does not run by itself: send it "resume" with its key and cap.
+
+**Rules for the new manager (lessons):**
+1. **The weekly Claude limit is now the hard bottleneck.** Wake no more than 2 sessions per 5-hour window, prioritised by slot date (EP13 → EP15 → LONG → EP17 → EP18 → EP19 → EP20). Don't start new episodes (EP21+) until the built ones are voiced and scheduled. Keep your own turns tiny.
+2. Episode sessions message the manager by ID: tell each session the new manager ID in its "resume" message.
+3. Owner rules: upload directly on QA pass (naturalness ≥9) without asking; archive a session once its video is scheduled and verified on YouTube; no word-by-word narration captions; copyright-free code-made art and sound only; never the vidIQ/AI video, image or music tools.
+4. Daily task (comments at publish +10 min, 48 h / 7 d stats): EP07 comment today 15 Dec; EP06 7-day stats 19 Dec.
+
+---
+
 # Gulp Lab: production manager handover
 
 Written 12 Dec 2026, about 09:30 UTC, by the production manager session (`session_01DDSHnTvCiAxYkxQfCRaZrc`).
@@ -14,6 +49,14 @@ The old manager, its episode sessions and its scheduled tasks (§4, §5) are **n
 - **One daily manager task** at 14:12 UTC (`trig_01BmB4FRp4jrd5pvXBqQYGyH`) replaces the 3-hourly check-in and every comment and stats task in §5. It posts the comments and runs the 48 h / 7 d stats that are due that day, and checks the episode sessions.
 - 12 Dec 14:12: EP06 is public; its question comment is posted (owner pins it in Studio). The EP16 voice did not pass today: takes ran 41–45 s; script v3 (75 words) retakes 13 Dec 08:20 on key `_3`. EP16 is held until after LONG.
 - **Hold lifted 12 Dec 14:35 UTC** (owner: "start the next video when a slot frees"). LONG `session_01Ws6tBpXEHpPRK2Ahnu9wB5` started (key `_4`, 5 per day from 13 Dec 08:30). **EP17 next:** create its session when EP13 or EP15 finishes; key `_2` (after EP13's use, total ≤10 per day).
+- 14 Dec 01:22: **EP13 back on (owner: "re-record the voice, then schedule it").** Session unarchived; retake `trig_01F6zwefoLVS23WnWp8YPoNG` 14 Dec 08:16 on key `_2` re-enabled; on pass, new upload for 29 Dec. Old `APflDNeAza8` stays private and is never deleted.
+- 13 Dec 16:54: **EP20** `session_01Ws6tBnjvyGVboWQ2z72juN` started (key `_4`, voice 15 Dec 13:30 UTC; every key is full on 14 Dec). EP19 is built; voice 14 Dec 13:25.
+- 13 Dec 16:41: **EP19** `session_01Ws6tBpmNMjWSxFbocoNxNj` started (key `_3`, voice 14 Dec 13:25 UTC). EP18 is built and waits for its voice at 18:35.
+- 13 Dec 16:45: **EP16 scheduled** `VL2Bi-QUjKc` (Tue 5 Jan 14:00 UTC; naturalness 9; verified); session archived. Follow-ups: comment 5 Jan, stats 7 and 12 Jan. **If LONG slips past 5 Jan, move EP16's publishAt after it.**
+- 13 Dec 16:27: **EP18** `session_01Ws6tBqhMn9ePM3xPgWGE33` started (key `_2`, voice 14 Dec 18:35 UTC). EP17 is fully built and waits for its voice at 18:30.
+- 13 Dec 16:13: **EP17** `session_01Ws6tBoMth6SrjcbYxfpPFn` started (key `_3`, voice from 14 Dec 18:30 UTC). LONG ch0–1 voice passes (naturalness 9); its 14 Dec voice moved to 13:20 UTC. EP13 and EP15 failed the ≥9 naturalness gate (showy personas); calm-persona retakes on 14 Dec at 08:15/08:16. **Wake-up plan, 14 Dec (UTC):** 08:15 EP13 + EP15; 13:20 LONG (+ EP16 if needed); 18:30 EP17.
+- 13 Dec 11:03: all 4 sessions hit the Claude 5-hour limit at their 08:15–08:30 wake-ups; no voice was recorded. EP13 and EP15 resumed at 11:03; EP16 and LONG wake at 16:05 (`trig_014Y6XMktSeU6zSFdqukTDDi`, `trig_012jEZNjaPBGtYMrvxUrq3Us`) in the next 5-hour window. **Lesson:** never wake more than 2 sessions in the same 5-hour window.
+- **13 Dec: plan through 31 Jan written:** `audit/CALENDAR_JAN_2027.md` (EP18–EP27, built from channel stats and million-view research). Queue order after EP17: EP18 → EP27, one new session each, no more than 2 busy at once.
 - 12 Dec 18:05: LONG hit the 5-hour Claude limit at 14:59 and was resumed after the 18:00 reset. No episode has passed QA yet, so nothing new is scheduled.
 
 ---

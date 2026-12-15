@@ -1,0 +1,26 @@
+"""EP17 character test sheet (barn owl poses + X-ray, field mouse, pellet, opened pellet, magnifier, clock, tray, tweezers). python tools/charsheet_ep017.py"""
+import sys, os, math
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from engine.lib import *
+from engine import chars, props
+s = skia.Surface(2160, 1920); c = s.getCanvas()
+c.save(); c.scale(1, 1); props.ep17_woods_bg(c, 1.0, props.EP17_PAL_DAWN, blur=10); c.restore()
+c.save(); c.translate(1080, 0); props.ep17_woods_bg(c, 1.0, props.EP17_PAL_NIGHT, blur=10, moon=(700, 300)); c.restore()
+chars.ep17_owl(c, 260, 520, .62, 1.0, look=(.3, .2))
+chars.ep17_owl(c, 760, 520, .55, 1.0, wings=1, flap=.3, talons=1, look=(0, .8))
+chars.ep17_owl(c, 1300, 520, .55, 1.0, tilt=-25, beak=.8, neck=.6, tail_out=.8, throat=.7, lid=.4)
+def meal(c, cx, cy): chars.ep17_mouse(c, cx, cy, .45, 1.0, curl=.8, xray=.7)
+chars.ep17_owl(c, 1850, 520, .55, 1.0, xray=1, gut=lambda c: props.ep17_gut(c, 1.0, meal=meal, soft=1, pack=1), look=(.2, .4))
+chars.ep17_mouse(c, 250, 1050, .9, 1.0, run=.6)
+chars.ep17_mouse(c, 650, 1050, .9, 1.0, xray=1)
+props.ep17_log(c, 1300, 980, 700, 1.0)
+props.ep17_pellet(c, 1300, 940, .9, 1.0)
+props.ep17_pellet(c, 1850, 1050, .9, 1.0, xray=1)
+props.ep17_tray(c, 500, 1550, 760, 520, 1.0)
+props.ep17_pellet_open(c, 500, 1550, .9, 1.0, k=1, skull_glow=.6)
+props.ep17_tweezers(c, 700, 1450, 1.0, pinch=.6)
+props.ep17_magnifier(c, 1300, 1550, 200, 1.0, draw_inside=lambda c: props.ep17_pellet(c, 1300, 1550, 1.6, 1.0, xray=1))
+props.ep17_clock(c, 1850, 1550, 170, 1.0, 9.3, spin=1)
+props.ep17_rewind_arrow(c, 1850, 1550, 250, 1.0)
+p = "out/stills/charsheet_ep017.png"; os.makedirs("out/stills", exist_ok=True)
+img = s.makeImageSnapshot(); img.resize(1080, 960).save(p, skia.kPNG); print(p)

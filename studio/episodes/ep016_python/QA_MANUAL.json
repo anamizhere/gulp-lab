@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 13 Dec on contact sheets (0-31.6 s, 8 + 10 stills) against the final take timeline (take 3 of 4, END 31.7 s). Frame 0: X-ray python coiled across ~75% of the frame, heart pumping; hook '+40%?!' (1 token, y~325) gone by 2.6 s, then TRUE/FALSE buttons. Re-hooks (gaps <6 s): 2.6 TRUE/FALSE, 4.0 PLAYER 1 + rat, 7.9 no-chewing X + whole swallow, 11.9 LEVEL 2 meter, 13.5 x40 blast, 15.9 POWER-UP gut, 18-20 heart hero + red ring/arrow + +40% + DAY counter, 21.5 twist (power-down, heart deflates, worried) at ~68%, 25 months, 27.7 next meal GULP + sting, 29.5 TRUE stamp + 40%, 31.6 loops to frame 0. CAPTIONS=False; on-screen English only +40%?!, TRUE/FALSE, PLAYER 1, LEVEL 2, x40, POWER-UP!, GUT, DAY n, TRUE!. Nothing in top 150 px or bottom 420 px; meter at x<=1040 above y 900. Every claim 2 sources in SOURCES.md. Original characters; no brands or game IP. Format myth trial vs EP15 transformation; uniqueness card differs in every field. New: python X-ray body, heart hero, rat, arcade buttons, metabolism meter, calendar, verdict stamp."
+}
