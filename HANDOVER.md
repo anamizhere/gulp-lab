@@ -2,7 +2,7 @@
 
 The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. **New manager: `session_01Ws6tBpMp17Ji3sQoJKMPuq`.** Old daily task `trig_01BmB4FRp4jrd5pvXBqQYGyH` disabled. The new manager owns the daily task (14:12 UTC) and all coordination.
 
-**Manager tasks (created 15 Dec 10:03 UTC, bound to the new manager unless noted):** daily run `trig_01JiYEEUiz5SwcsohzMDFQXt` (cron 12 14 * * *: comments, 48 h/7 d stats, session checks, archive, §0/HANDOVER, push, 3-line report). One-shot voice resumes: LONG `trig_01KA3un9gERrtcQUukuhiSAZ` 15 Dec 15:10 (_4), EP17 `trig_012fDJmb9mxH2o7WrEwCje6K` 15:12 (_3), EP18 `trig_01XQDDCehxc55vZx4oTYRY6E` 20:15 (_2), EP19 `trig_01WAQkS7vkeuinx5NTnuxCSN` 20:17 (_3), each cap 5. EP13 (_2) and EP15 (_4) resumed by message at 10:03. EP20 asked to move its 15 Dec 13:30 voice wake-up to 16 Dec.
+**Manager tasks (created 15 Dec 10:03 UTC, bound to the new manager unless noted):** daily run `trig_01JiYEEUiz5SwcsohzMDFQXt` (cron 12 14 * * *: comments, 48 h/7 d stats, session checks, archive, §0/HANDOVER, push, 3-line report). One-shot voice resumes: LONG `trig_01KA3un9gERrtcQUukuhiSAZ` 15 Dec 15:10 (_4), EP17 `trig_012fDJmb9mxH2o7WrEwCje6K` 15:12 (_3), EP18 `trig_01XQDDCehxc55vZx4oTYRY6E` 20:15 (_2), EP19 `trig_01WAQkS7vkeuinx5NTnuxCSN` 20:17 (_3), each cap 5. EP13 (_2) and EP15 (_4) resumed by message at 10:03. EP20 moved its voice wake-up to 16 Dec 13:30 UTC (`trig_01KwrXhWh1RAGsbnixq7frph`, _4, cap 5); everything else built and linted.
 
 **Status at 15 Dec 10:05 UTC:**
 - **Scheduled and verified:** EP06–EP12, EP14 (see CLAUDE.md §0), **EP16 `VL2Bi-QUjKc` (5 Jan)**. EP06 had 7,538 views on day 2, the channel record.
