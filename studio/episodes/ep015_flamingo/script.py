@@ -5,13 +5,13 @@ LINES = [
  ("L1", "Flamingos aren't born pink. So how?", "Bright, curious, a little conspiratorial; a real question to the viewer."),
  ("L2", "Welcome to nature's slowest makeover!", "Warm, sunny show welcome, big smile."),
  ("L3", "Our star: a fluffy grey chick.", "Affectionate, presenting the contestant."),
- ("L4", "Step one: eat dinner upside down.", "Playful, a tiny laugh at 'upside down'."),
+ ("L4", "Step one: dinner, upside down.", "Playful, a tiny laugh at 'upside down'."),
  ("L5", "The beak is a sieve; the tongue pumps water.", "Quick, clear, impressed, like a beauty secret."),
  ("L6", "Water out, shrimp and algae in. Gulp!", "Rhythmic out/in, then a short delighted 'Gulp!'"),
- ("L7", "They're full of pink-orange pigments, like carrots.", "Confiding the secret ingredient."),
+ ("L7", "Packed with pigments, like carrots.", "Confiding the secret ingredient."),
  ("L8", "Feather by feather, it turns pink over years!", "Building wonder, proud reveal."),
  ("L9", "Plot twist: the parents fade!", "The twist: a gasp in the voice, still fun."),
- ("L10", "Their pink goes into red milk for the chick.", "Tender, impressed by the parents."),
+ ("L10", "Their pink becomes red milk for the chick.", "Tender, impressed by the parents."),
  ("L11", "By season's end, they're almost white!", "Mock-shocked, a laugh behind it."),
  ("L12", "Don't worry, they eat it back.", "Soothing and cheeky; flows straight into the opening line."),
 ]
@@ -24,8 +24,8 @@ Never a host voice, never an announcer, never bubbly or sing-song, never a carto
 SCENE = """Quiet morning at a pink-and-turquoise salt lagoon. She sits on the shore with a cup of tea, chatting softly about a fluffy
 grey flamingo chick's 'makeover', sharing the beauty secrets one by one like gossip, a small dry 'huh' at the twist, then
 reassuring the viewer and circling back to the opening question."""
-NOTES = """Pace: easy and conversational but tight, about 185 words per minute: the whole piece MUST fit in 29 seconds (it is only 80 words).
-Between lines only a short breath (a quarter of a second); keep it flowing like one thought.
+NOTES = """Pace: relaxed in tone but QUICK in tempo, about 200 words per minute: the whole piece MUST fit in 26 seconds (it is only 75 words). Calm does not mean slow: no lingering, no drawn-out vowels.
+Between lines only a tiny breath (under a quarter of a second, never a full pause); keep it flowing like one thought.
 Natural, mostly level pitch: small rises and falls only, like ordinary speech. No exaggerated pitch swoops, no performed excitement.
 Crisp consonants: 'sieve', 'shrimp and algae', 'pigments', 'carrots', 'fade', 'almost white' must be clear.
 'So how?' is a plain, genuine question. 'Gulp!' is short and soft, almost a smile. 'Plot twist' is dry and understated.
