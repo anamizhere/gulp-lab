@@ -2,7 +2,7 @@
 muted plucks; the twist turns to Gm-Eb-Cm-F), GULP sting, SFX cues synced to words. Signature: camera shutter, glitter shimmer, tongue pump."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 8.4, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 6.6, 8.0
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
