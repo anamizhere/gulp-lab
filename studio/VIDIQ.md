@@ -1,7 +1,7 @@
 # vidIQ research log (reuse before spending credits)
 
 ## 15 Dec 2026 — first audit (45 credits used; balance 150 → ~105, renews 14 Jan)
-**Access:** vidIQ account has NO YouTube channel connected → audit, analytics, Blueprint and `vidiq_update_video` blocked. Owner must approve the connect link (tick every box). Edits done with `yt_api.py` instead.
+**Access:** first connect (15 Dec) linked the WRONG channel: Arcigma @arcigma (UCc0KaNaUr0S55gjbP1f-jkw). Gulp Lab = UCvRQ6GBOWTSjiq2ee9qYvbA (@gulplab); always pass this channelId and check vidiq_user_channels lists it before any private-analytics or audit call. Edits done with `yt_api.py` meanwhile.
 
 **Keyword research (monthly YouTube searches, competition 0–100):**
 | Topic | Best phrase | Searches | Comp | Note |
