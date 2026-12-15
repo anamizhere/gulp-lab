@@ -35,3 +35,9 @@ vidIQ still lists only Arcigma after two reconnects; Gulp Lab is probably on ano
 - **Keyword:** "what happens when you swallow" 66K/mo, comp 48; "human body facts" 265K/44; "epiglottis" 10K. Sent to EP13 session for its package.
 - **Peers:** Learning with Ayat (185 subs, +136% views), ZABOOM, NAZAR 3D science, Curiosity Explained.
 - **Lesson:** stick to the promise (something gets swallowed, shown inside). Body "what happens when you swallow X" + big-gulp animals; never health/medical explainers or AI-looking art.
+
+## 15 Dec 2026 — Gulp Lab connected; topic picks (40 cr) + EP11 title (10 cr); 45 credits left (renews 14 Jan)
+- Blueprint: none yet for Gulp Lab.
+- Topic keywords: chameleon tongue 14K/55 (slow motion +106%); why doesn't your stomach digest itself 16.6K/37; pitcher plant 33K/42 (+142%); gulper eel 26K/57; mouthbrooding fish <750; swallow upside down <750; swallows per day <750.
+- Body outliers (3 months): swallowed tooth 155K and 31K (7.8×); food digestion journey 1.2M (386×, AI-labelled); stomach growls 6.1M (Zack D.). → EP25 swapped to "What happens if you swallow a tooth".
+- EP11 `1p1pxueeqqQ` title: "What Happens When You Drink Water? 💧" scored 96 vs 88 for the old title → applied; line 1 reverted to "Where does water go after you drink it? 💧" to avoid repeating the title. publishAt 24 Dec unchanged.
