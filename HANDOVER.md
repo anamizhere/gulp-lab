@@ -1,3 +1,32 @@
+## 00. Manager change, 15 Dec 2026 10:05 UTC (READ FIRST)
+
+The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. The new manager owns the daily task (14:12 UTC) and all coordination.
+
+**Status at 15 Dec 10:05 UTC:**
+- **Scheduled and verified:** EP06–EP12, EP14 (see CLAUDE.md §0), **EP16 `VL2Bi-QUjKc` (5 Jan)**. EP06 had 7,538 views on day 2, the channel record.
+- **The weekly Claude usage limit stopped everything from 14 Dec ~13:20 UTC until 15 Dec 10:00 UTC (reset).** Every wake-up in that window failed before doing any work: LONG and EP19 (14 Dec 13:20/13:25), EP17 and EP18 (14 Dec 18:30/18:35), EP13 and EP15 (15 Dec 08:15/08:16). **No Gemini TTS was used on 15 Dec, so every key has 10 free today.**
+- Waiting for voice (all built; only the voice is missing):
+
+| Ep | Session | Key | Slot | Notes |
+|---|---|---|---|---|
+| EP13 | `session_01Ws6tBod8iky5qekHnbGncL` | _2 | Tue 29 Dec | script 77 words; owner: re-record and schedule; old `APflDNeAza8` stays private, never delete |
+| EP15 | `session_01Ws6tBpuz2GSe2p1PVPvgNY` | _4 | Sat 2 Jan | script 76 words, calm stylist; takes ran 35–38 s |
+| LONG | `session_01Ws6tBpXEHpPRK2Ahnu9wB5` | _4 | Sun 3 Jan | ch0–1 voiced (naturalness 9); ch2–7 to go (5 per day) |
+| EP17 | `session_01Ws6tBoMth6SrjcbYxfpPFn` | _3 | Thu 7 Jan | owl pellet |
+| EP18 | `session_01Ws6tBqhMn9ePM3xPgWGE33` | _2 | Sat 9 Jan | eel escape |
+| EP19 | `session_01Ws6tBpmNMjWSxFbocoNxNj` | _3 | Tue 12 Jan | pill journey |
+| EP20 | `session_01Ws6tBnjvyGVboWQ2z72juN` | _4 | Thu 14 Jan | whale myth; its own voice wake-up 15 Dec 13:30 |
+
+**Key budget per day:** each key ≤10 TTS requests in total (_2: EP13 + EP18; _3: EP17 + EP19; _4: EP15 + LONG, EP20 later). A dead session's task does not run by itself: send it "resume" with its key and cap.
+
+**Rules for the new manager (lessons):**
+1. **The weekly Claude limit is now the hard bottleneck.** Wake no more than 2 sessions per 5-hour window, prioritised by slot date (EP13 → EP15 → LONG → EP17 → EP18 → EP19 → EP20). Don't start new episodes (EP21+) until the built ones are voiced and scheduled. Keep your own turns tiny.
+2. Episode sessions message the manager by ID: tell each session the new manager ID in its "resume" message.
+3. Owner rules: upload directly on QA pass (naturalness ≥9) without asking; archive a session once its video is scheduled and verified on YouTube; no word-by-word narration captions; copyright-free code-made art and sound only; never the vidIQ/AI video, image or music tools.
+4. Daily task (comments at publish +10 min, 48 h / 7 d stats): EP07 comment today 15 Dec; EP06 7-day stats 19 Dec.
+
+---
+
 # Gulp Lab: production manager handover
 
 Written 12 Dec 2026, about 09:30 UTC, by the production manager session (`session_01DDSHnTvCiAxYkxQfCRaZrc`).
