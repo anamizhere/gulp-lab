@@ -7,7 +7,7 @@ LINES = [
  ("L3", "Our star: a fluffy grey chick.", "Affectionate, presenting the contestant."),
  ("L4", "Step one: dinner, upside down.", "Playful, a tiny laugh at 'upside down'."),
  ("L5", "The beak is a sieve; the tongue pumps water.", "Quick, clear, impressed, like a beauty secret."),
- ("L6", "Water out, shrimp and algae in. Gulp!", "Rhythmic out/in, then a short delighted 'Gulp!'"),
+ ("L6", "Water out, shrimp and algae in.", "Rhythmic out/in, then a short delighted 'Gulp!'"),
  ("L7", "Packed with pigments, like carrots.", "Confiding the secret ingredient."),
  ("L8", "Feather by feather, it turns pink over years!", "Building wonder, proud reveal."),
  ("L9", "Plot twist: the parents fade!", "The twist: a gasp in the voice, still fun."),
@@ -24,17 +24,17 @@ Never a host voice, never an announcer, never bubbly or sing-song, never a carto
 SCENE = """Quiet morning at a pink-and-turquoise salt lagoon. She sits on the shore with a cup of tea, chatting softly about a fluffy
 grey flamingo chick's 'makeover', sharing the beauty secrets one by one like gossip, a small dry 'huh' at the twist, then
 reassuring the viewer and circling back to the opening question."""
-NOTES = """Pace: relaxed in tone but QUICK in tempo, about 200 words per minute: the whole piece MUST fit in 26 seconds (it is only 75 words). Calm does not mean slow: no lingering, no drawn-out vowels.
+NOTES = """Pace: unhurried, natural conversational speed (about 175 words per minute); the whole piece fits in about 27 seconds (it is only 75 words). Never rushed, never clipped; no lingering either.
 Between lines only a tiny breath (under a quarter of a second, never a full pause); keep it flowing like one thought.
 Natural, mostly level pitch: small rises and falls only, like ordinary speech. No exaggerated pitch swoops, no performed excitement.
 Crisp consonants: 'sieve', 'shrimp and algae', 'pigments', 'carrots', 'fade', 'almost white' must be clear.
-'So how?' is a plain, genuine question. 'Gulp!' is short and soft, almost a smile. 'Plot twist' is dry and understated.
+'So how?' is a plain, genuine question. After 'shrimp and algae in.' leave a small beat (half a second) for a swallow sound. 'Plot twist' is dry and understated.
 The last line is gently amused and leads straight back into 'Flamingos aren't born pink.'"""
-TAGS = {"L1": "plain, genuine question", "L2": "relaxed welcome", "L3": "fond", "L4": "dry amusement", "L5": "sharing a secret", "L6": "easy rhythm, soft 'Gulp'",
+TAGS = {"L1": "plain, genuine question", "L2": "relaxed welcome", "L3": "fond", "L4": "dry amusement", "L5": "sharing a secret", "L6": "easy rhythm",
         "L7": "confiding", "L8": "quiet wonder", "L9": "dry, understated", "L10": "tender", "L11": "wry", "L12": "soothing, gently amused"}
 MAX_PAUSE = 0.35
 MUST_SAY = {"L1": ["flamingos", "born", "pink"], "L2": ["makeover"], "L3": ["fluffy", "grey", "chick"], "L4": ["dinner", "upside"],
-            "L5": ["beak", "sieve", "tongue", "water"], "L6": ["shrimp", "algae", "gulp"], "L7": ["pigments", "carrots"],
+            "L5": ["beak", "sieve", "tongue", "water"], "L6": ["shrimp", "algae"], "L7": ["pigments", "carrots"],
             "L8": ["feather", "years"], "L9": ["twist", "parents", "fade"], "L10": ["red", "milk", "chick"], "L11": ["almost", "white"],
             "L12": ["worry", "eat"]}
 WHOLE_VO = True
