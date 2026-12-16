@@ -17,7 +17,7 @@ StatPearls (NCBI), First-Pass Effect: https://www.ncbi.nlm.nih.gov/books/NBK5516
 NIDDK, Your Digestive System & How It Works: https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works
 Helander & Fändriks 2014, Surface area of the digestive tract: https://pubmed.ncbi.nlm.nih.gov/24694282/
 
-#shorts #humanbody #science #medicalanimation #healthfacts #pharmacology #digestivesystem #learnsomethingnew
+#humanbody #medicalanimation #pharmacology #science #shorts
 ```
 
 ## Tags

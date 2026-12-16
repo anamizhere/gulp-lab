@@ -17,7 +17,7 @@ Missouri Department of Conservation, The Polite Term is Pellets: https://mdc.mo.
 Stanford Birds, Pellets: https://web.stanford.edu/group/stanfordbirds/text/essays/Pellets.html
 Scholastic Science World, Barfing Bird: https://scienceworld.scholastic.com/issues/2020-21/011821/barfing-bird.html
 
-#shorts #owl #owlpellet #animalfacts #owls #birdfacts #naturefacts #wildlife
+#owlpellet #owl #birdfacts #animalfacts #shorts
 ```
 
 ## Tags
