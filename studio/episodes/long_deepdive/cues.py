@@ -205,7 +205,7 @@ def cues(TL):
     for i in range(3): add(L["Y1"] + .4 + i * .9, "glide", -18, -.4 + .4 * i, d=.9)
     add(wf("Y1", "new"), "sparkle", -14, -.4, n=6)
     add(wf("Y2", "whole"), "slurp", -10, 0, d=.8); add(wf("Y2", "months"), "ticktock", -14, .4) if "ticktock" in S.LIB else None
-    add(wf("Y4", "burns") - .1, "whoosh", -10, .3, d=.8); add(wf("Y4", "forty"), "slam", -8); add(wf("Y4", "forty"), "pop", -10, .3, f=640)
+    add(wf("Y4", "shoots") - .1, "whoosh", -10, .3, d=.8); add(wf("Y4", "forty"), "slam", -8); add(wf("Y4", "forty"), "pop", -10, .3, f=640)
     add(L["Y5"] - .05, "xray", -7, 0, d=.9)
     for i in range(4): add(wf("Y5", "heart") + i * .9, "ep16_heartpump", -9, 0, n=2, big=1.0 + .1 * i)
     fo = wf("Y5", "forty"); add(fo - .03, "gulp", -6); add(fo - .03, ST, -6.5)
