@@ -13,3 +13,4 @@
 | 15 Dec 20:21 | ch6 python | 1 | NOT KEPT (naturalness 8.5 < 9: synthetic prosody on 'forty times normal'); Y4 reworded ('burns energy about forty times faster'), ch6 direction note added | 8.5/9.5/8.5/9.0/9.5 |
 
 14 Dec slot missed (reminder delivered only on 15 Dec 20:15). Remaining: ch4, ch6 retakes + ch7, from 16 Dec 13:20 UTC.
+| 16 Dec 07:20 | ch6 python | 0 | PASS under owner rule 16 Dec (naturalness >=8; verified in manager transcript): 15 Dec take kept, original Y4 wording restored, re-judged with --reuse | 8.5/9.5/8.5/9.0/9.5 |

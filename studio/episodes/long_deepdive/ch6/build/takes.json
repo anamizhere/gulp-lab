@@ -1,7 +1,7 @@
 [
  {
   "take": 0,
-  "model": "gemini-3.1-flash-tts-preview",
+  "model": "reused",
   "dur": 48.51,
   "coverage": 1.0,
   "extra_words": 0,
@@ -13,12 +13,7 @@
    "clipping_harshness": 9.5
   },
   "judge": "gemini-3.5-flash",
-  "problems": [
-   {
-    "t": 16.5,
-    "issue": "Slightly synthetic prosody on 'forty times normal' and 'forty percent bigger'."
-   }
-  ],
+  "problems": [],
   "score": 17.5
  }
 ]
