@@ -2,7 +2,7 @@
 TITLE = "This Eel Escapes From Inside a Fish! 😮"
 FORMAT = "Heist / escape mission (prison break): an eel breaks out of a fish's stomach, steps on a mission map"
 LINES = [
- ("L1", "This eel got swallowed whole. How does it escape?", "Low and plain, like pointing at the screen; the question falls at the end, no rising sing-song."),
+ ("L1", "A fish swallowed this eel. How will it escape?", "Low and plain, like pointing at the screen; the question falls at the end, no rising sing-song."),
  ("L2", "The plan starts deep inside a hungry fish's stomach.", "Low and easy, a little conspiratorial."),
  ("L3", "Scientists watched on X-ray video.", "Matter-of-fact, gently impressed."),
  ("L4", "First, it has to find the way back up.", "Plain and easy, as if thinking it through."),
@@ -34,7 +34,7 @@ TAGS = {"L1": "quiet intrigue", "L2": "low, conspiratorial", "L3": "gently impre
         "L6": "knowing smile", "L7": "quietly delighted", "L8": "relieved", "L9": "steady numbers", "L10": "soft, then warm"}
 MAX_PAUSE = 0.35
 TAKE_MAX_PAUSE = 0.28
-MUST_SAY = {"L1": ["eel", "swallowed", "escape"], "L2": ["plan", "stomach"], "L3": ["scientists", "video"], "L4": ["first", "way"],
+MUST_SAY = {"L1": ["fish", "eel", "escape"], "L2": ["plan", "stomach"], "L3": ["scientists", "video"], "L4": ["first", "way"],
             "L5": ["turns", "tail"], "L6": ["exit", "mouth"], "L7": ["gills", "tail"], "L8": ["wriggles", "minute"],
             "L9": ["thirty", "nine", "escaped"], "L10": ["most", "watch"]}
 WHOLE_VO = True
