@@ -2,13 +2,13 @@
 TITLE = "This Eel Escapes From Inside a Fish! 😮"
 FORMAT = "Heist / escape mission (prison break): an eel breaks out of a fish's stomach, steps on a mission map"
 LINES = [
- ("L1", "This eel got swallowed whole. How does it escape?", "Quiet, intrigued, leaning towards the monitor; 'escape?' is a soft real question."),
+ ("L1", "This eel got swallowed whole. How does it escape?", "Low and plain, like pointing at the screen; the question falls at the end, no rising sing-song."),
  ("L2", "The plan starts deep inside a hungry fish's stomach.", "Low and easy, a little conspiratorial."),
  ("L3", "Scientists watched on X-ray video.", "Matter-of-fact, gently impressed."),
- ("L4", "Step one: find the way back up.", "Calm, like reading a plan off a note."),
- ("L5", "It turns around and crawls back up, tail first.", "Following it with your eyes, easy rhythm."),
- ("L6", "Step two: the exit isn't the mouth.", "A small knowing smile."),
- ("L7", "It's the gills! The tail pokes out.", "Quietly delighted, a turn in the story, never shouted."),
+ ("L4", "First, it has to find the way back up.", "Plain and easy, as if thinking it through."),
+ ("L5", "So it turns around and crawls back, tail first.", "Following it with your eyes, easy rhythm."),
+ ("L6", "But the exit isn't the mouth.", "A small knowing smile, quiet."),
+ ("L7", "It's the gills. The tail pokes right out.", "Quietly pleased, matter-of-fact, no exclamation."),
  ("L8", "Then it wriggles free, in about a minute.", "Relieved and warm."),
  ("L9", "Out of thirty-two swallowed eels, nine escaped.", "Clear and steady on the numbers."),
  ("L10", "Most didn't make it. But watch this one.", "Softer, honest, then warm again, nodding at the screen; flows straight into the first line."),
@@ -26,13 +26,15 @@ and walks her colleague through the eel's escape like the steps of a little plan
 NOTES = """Pace: EASY but BRISK, about 190 words per minute; the whole piece MUST fit in 26 seconds.
 Pauses between lines are short (under a quarter of a second), never dramatic stops; calm does NOT mean slow.
 Natural, relaxed conversational delivery with real breaths; vary pitch a little line to line like real speech, no sing-song.
-Crisp consonants on 'gills', 'tail', 'wriggles', 'thirty-two', 'escaped'. 'Step one' and 'Step two' are light, not announced.
-No sound effects, no whispering, no dramatic movie voice. The last line is warm and quiet."""
+Crisp consonants on 'gills', 'tail', 'wriggles', 'thirty-two', 'escaped'.
+LOW ENERGY and understated: speak to ONE person sitting next to you, like real late-night small talk.
+Keep pitch movement small and natural; questions fall, never a rising announcer lilt; no emphasis on every line.
+No sound effects, no whispering, no dramatic movie voice, no presenter energy. The last line is warm and quiet."""
 TAGS = {"L1": "quiet intrigue", "L2": "low, conspiratorial", "L3": "gently impressed", "L4": "reading the plan", "L5": "following along",
         "L6": "knowing smile", "L7": "quietly delighted", "L8": "relieved", "L9": "steady numbers", "L10": "soft, then warm"}
 MAX_PAUSE = 0.35
 TAKE_MAX_PAUSE = 0.28
-MUST_SAY = {"L1": ["eel", "swallowed", "escape"], "L2": ["plan", "stomach"], "L3": ["scientists", "video"], "L4": ["step", "one"],
+MUST_SAY = {"L1": ["eel", "swallowed", "escape"], "L2": ["plan", "stomach"], "L3": ["scientists", "video"], "L4": ["first", "way"],
             "L5": ["turns", "tail"], "L6": ["exit", "mouth"], "L7": ["gills", "tail"], "L8": ["wriggles", "minute"],
             "L9": ["thirty", "nine", "escaped"], "L10": ["most", "watch"]}
 WHOLE_VO = True

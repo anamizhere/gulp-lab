@@ -2,7 +2,7 @@
 the X-ray plan stretch thins to clavinet + celesta), new GULP sting at the payoff (the fish snaps at empty water), SFX synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 7.5, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 11.0, 8.0
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
@@ -76,13 +76,13 @@ def cues(TL):
     add(wf("L3", "scientist") + .05, "pop", -12, 0, f=740)              # X-RAY
     add(wf("L3", "video") - .1, "marker", -14, 0, d=.35)                 # ring on the eel
     add(L["L4"] - .08, "whoosh", -14, 0, d=.4)
-    add(wf("L4", "step"), "pop", -10, 0, f=640); add(wf("L4", "step"), "slam", -14)      # STEP 1
+    add(wf("L4", "first"), "pop", -10, 0, f=640); add(wf("L4", "first"), "slam", -14)      # STEP 1
     add(wf("L4", "way") - .1, "marker", -12, 0, d=.6)                    # dotted route drawn
     add(wf("L5", "turns") - .1, "ep18_wriggle", -9, 0, d=.7, n=4)       # it turns
     add(wf("L5", "crawl"), "squelch", -16, 0, d=.45)
     add(wf("L5", "tail") - .05, "pop", -11, 0, f=820)                    # TAIL FIRST
     add(wf("L5", "tail"), "marker", -15, .3, d=.3)                       # red arrow
-    add(wf("L6", "step"), "pop", -10, 0, f=680); add(wf("L6", "step"), "slam", -14)      # STEP 2
+    add(wf("L6", "^but"), "pop", -10, 0, f=680); add(wf("L6", "^but"), "slam", -14)      # STEP 2
     add(wf("L6", "exit") - .1, "blip", -14, .3, n=1)                    # the mouth EXIT sign flickers
     add(wf("L6", "mouth") - .05, "marker", -11, .3, d=.4)                # red X
     add(wf("L6", "mouth") + .1, "boing", -18, .3, f=180)
