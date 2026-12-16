@@ -21,11 +21,11 @@ def run():
         if not c["id"].startswith("ch"): continue
         p = os.path.join(d, c["id"], "build", "takes.json")
         if not os.path.exists(p): takes_ok = False; continue
-        good = [r for r in json.load(open(p)) if r.get("scores") and "rejected" not in r and min(r["scores"].values()) >= 8 and r["scores"].get("voice_naturalness", 0) >= 9]
+        good = [r for r in json.load(open(p)) if r.get("scores") and "rejected" not in r and min(r["scores"].values()) >= 8 and r["scores"].get("voice_naturalness", 0) >= 8]
         takes_ok &= bool(good); R["_takes"][c["id"]] = max((r["scores"] for r in good), key=lambda x: sum(x.values()), default=None)
-    R["chapter_takes_nat>=9_all>=8"] = takes_ok
+    R["chapter_takes_nat>=8_all>=8"] = takes_ok
     lis = json.load(open(os.path.join(d, "build", "listen.json")))
-    R["final_listen_all>=8"] = lis["min"] >= 8; R["final_listen_naturalness>=9"] = lis["scores"].get("voice_naturalness", 0) >= 9; R["_listen"] = lis["scores"]
+    R["final_listen_all>=8"] = lis["min"] >= 8; R["final_listen_naturalness>=8"] = lis["scores"].get("voice_naturalness", 0) >= 8; R["_listen"] = lis["scores"]
     R["no_captions_flag"] = "CAPTIONS = False" in open(os.path.join(d, "scenes.py")).read()
     R["sources_md"] = os.path.exists(os.path.join(d, "SOURCES.md"))
     R["upload_lint"] = not lint_upload.check(os.path.join(out, f"{name}_upload.md"))[0]

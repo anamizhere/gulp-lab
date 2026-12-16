@@ -42,6 +42,7 @@ Read only the section you need.
 | EP19 | Where Does a Pill Go After You Swallow It? 💊 (pill journey, GULP-CAM POV on a mission-control HUD) | slot Tue 12 Jan 2027 14:00 UTC, **not scheduled** | session `session_01Ws6tBpmNMjWSxFbocoNxNj`; picture, music, SFX, thumbnail, package built on scratch VO 13 Dec; voice 14 Dec 13:25 UTC on KEY_3 (cap 5, calm night-shift flight controller); playlist Inside Your Body 🫁 |
 
 ### Owner decisions
+- 16 Dec 2026 (07:15 UTC), owner: **voice bar lowered: naturalness ≥8 (all other listen scores ≥8) passes QA and is scheduled; the goal is still the highest quality we can get.** Pick the best take that passes; don't burn quota chasing 9 once a ≥8 take exists, unless time and quota are free. **Open-source TTS is allowed too:** Kokoro (Apache-2.0, `af_heart` and other Kokoro voices) or another open-source TTS **with a licence that allows commercial use** (e.g. Apache-2.0/MIT models and voices; never non-commercial licences such as CC-BY-NC or CPML, and never cloning a real person). Whichever voice passes the same listen check (all scores ≥8) can be scheduled; Gemini Laomedeia stays first choice for consistency, Kokoro when Gemini quota is spent or its takes fail. Log the engine and voice in the episode's VOICE_LOG and LICENSES.md. Replaces the 12 Dec "≥9" rule and the "Kokoro fallback only" note.
 - 16 Dec 2026, owner (PERMANENT): **integrate MoneyPrinterTurbo** (https://github.com/harry0703/MoneyPrinterTurbo) and use the best combination of all tools for every new video. Evaluated and integrated under the Absolute rules, see §17. Owner confirmed the same day: **keep the rules as they are** (no AI video/images, no stock, no edge-tts/AI voices beyond Gemini Laomedeia, no burned subtitles, no downloaded music).
 - 15 Dec 2026 (15:10 UTC), owner: **no new Gulp Lab video until the owner says resume.** Only finish what is already started (EP15, LONG, EP17, EP18, EP19, EP20); do not start EP21+ or any new session. Archive each session once its video is scheduled and verified on YouTube.
 - 15 Dec 2026, owner (PERMANENT): **vidIQ is a mandatory part of the workflow** for Shorts and long-form: research before creating, optimise metadata before scheduling, apply justified improvements directly on YouTube, analyse performance regularly. Details in §16.
@@ -141,7 +142,7 @@ Read only the section you need.
 - **Wording that survives TTS:** avoid words that blur (e.g. "grips" → heard "drips"). If the judge or Whisper hears a different meaning, reword and record new takes.
 - **Quota:** the key is free tier, so 10 TTS requests per model per day. Plan about 4–5 takes per episode; if the quota is spent, build the picture and sound on the best take so far and re-take the next day. Never fall back to a robotic voice to hit a date: slip instead.
 - **Most human option:** owner-recorded narration in `studio/assets/voice/owner/<ep>.wav` always beats TTS when available.
-- Kokoro `af_heart` is an emergency fallback only, and never for publishing unless the owner approves.
+- Kokoro (Apache-2.0) and other commercially licensed open-source TTS are approved (owner, 16 Dec) when they pass the listen check (all ≥8).
 - Never clone or imitate a real person's voice.
 
 ## 6b. Uniqueness card (owner rule, 8 Dec 2026: no repeated or mass-produced content)
@@ -211,7 +212,7 @@ python studio/build.py <ep> all     # tts→align→timeline→audio→render→
 - [ ] A re-hook every ≤7 s and a twist.
 - [ ] No narration captions (owner rule); only sparse labels/numbers; nothing overlapping; safe zones respected.
 - [ ] Loop check passed.
-- [ ] Listen check: all scores ≥8, voice naturalness ≥9 (owner, 12 Dec).
+- [ ] Listen check: all scores ≥8 including voice naturalness (owner, 16 Dec; aim higher).
 - [ ] Two sources per claim.
 - [ ] No brands, logos, known characters or copied wording; nothing dangerous.
 - [ ] Uniqueness card differs from the previous episode in every field (format, persona, palette, music, signature SFX, structure), plus ≥1 new character or prop.

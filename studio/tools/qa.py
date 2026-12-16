@@ -27,7 +27,7 @@ def run(ep):
     R["loudness_-14"] = abs(I + 14) <= 1.0; R["_lufs"] = I
     lis = json.load(open(os.path.join(d, "build", "listen.json")))
     R["listen_all_>=8"] = lis["min"] >= 8; R["_listen"] = lis["scores"]
-    R["voice_naturalness_>=9"] = lis["scores"].get("voice_naturalness", 0) >= 9  # owner rule 12 Dec 2026
+    R["voice_naturalness_>=8"] = lis["scores"].get("voice_naturalness", 0) >= 8  # owner 16 Dec 2026: 8 acceptable, aim higher
     spec = importlib.util.spec_from_file_location("s", os.path.join(d, "script.py")); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
     R["line1_<=9_words"] = len(S.LINES[0][1].split()) <= 9
     wc = sum(len(t.split()) for _, t, _ in S.LINES); R["words_65_95"] = 65 <= wc <= 95
