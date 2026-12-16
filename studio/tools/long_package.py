@@ -23,7 +23,7 @@ Riquelme et al. 2011, Science (python heart growth): https://pmc.ncbi.nlm.nih.go
 
 All animation and music are drawn and composed by code; narration is a synthetic voice.
 
-#animalfacts #wildlife #animals #nature #wildlifedocumentary #deepsea #science #biology"""
+#animalfacts #wildlifedocumentary #deepsea #wildlife #nature"""
 md = f"""# LONG upload package: Deep Dive, Animals That Swallow the Impossible (16:9, {TL['end'] / 60:.1f} min)
 
 ## Title
