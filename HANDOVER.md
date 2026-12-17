@@ -219,3 +219,5 @@ Recreate these if needed:
    - LONG goes first (EP16 is derived from it and must publish after it);
    - give each session a key and voice slot that keeps every key at 10 or fewer requests per day.
 6. Keep CLAUDE.md §0 and `studio/TOPICS.md` current. Report to the owner in a few short lines.
+
+**17 Dec 02:10:** Step 0: vidIQ 5 credits (renews 14 Jan), TubeLab 0. Task A snapshots saved for EP15 `2j9etGkyZTI` and EP17 `vZUxPt0HEKw` (research/snapshots/2026-12-17_*); both already have 5 hashtags and 11–12 tags, so no edit is needed. Today: EP08 goes public 14:00 UTC, so post its pinned comment in the 14:12 daily run. If this manager stops at a usage limit, the daily task `trig_01JiYEEUiz5SwcsohzMDFQXt` and the 07:40 check-in pick everything up from this file.
