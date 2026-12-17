@@ -16,7 +16,7 @@ YouTube Shorts channel **Gulp Lab** (`@gulplab`). New manager session: read `HAN
 The live table is `docs/STATUS.md`. "Update §0" means update that file. Scheduled ids are verified there.
 
 ## 0b. Owner rules in force (history in docs/DECISIONS.md)
-- **Voice:** Kokoro `af_heart` is the default (16 Dec): `GULP_VOICE=kokoro:af_heart python studio/build.py <ep> takes 4`, speeds 0.84–0.92. Gemini `Laomedeia` is the alternative.
+- **Voice:** Kokoro `af_heart` is the default (16 Dec): `GULP_VOICE=kokoro:af_heart python studio/build.py <ep> takes 4`, speeds 0.83–0.88 (0.92 ran short). Gemini `Laomedeia` is the alternative.
   - Other open-source TTS is allowed only with a commercial-use licence (Apache-2.0/MIT; never CC-BY-NC/CPML) and never cloning a real person.
   - Log the engine and voice in VOICE_LOG.md and LICENSES.md.
 - **Pass bar:** every listen score ≥8, including naturalness (aim higher). Pick the best passing take.
