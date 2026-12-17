@@ -6,6 +6,8 @@ The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked 
 
 **16 Dec 07:20, OWNER: voice naturalness ≥8 passes (all scores ≥8, aim higher); Kokoro/commercial-licence open-source TTS allowed. All 6 open sessions told; EP15 SCHEDULED `2j9etGkyZTI` 2 Jan (listen 8/9/8/9/9, no new TTS), verified, session ARCHIVED 07:30. Key _4 freed today, so EP20 voice moved to 16 Dec 08:30 (_4, cap 5; LONG 13:20 takes the other 5). EP18: v2 take re-listened at nat 6 then 7 (judge flags line-1 pitch); L1 reworded, retake 08:20 (_2, cap 5).**
 
+**17 Dec 02:06:** LONG, EP18, EP19, EP20 all hit the Claude 5-h limit at 18:43 on 16 Dec (nothing new uploaded). Resumed LONG + EP18 by message now (Kokoro af_heart); EP19 07:20 UTC (`trig_011AyAZWpGgftGfJxqFm6nUe`) and EP20 07:25 UTC (`trig_01RejEm8oKHvSsy3SqM5Cmhh`). No session complete to archive.
+
 **16 Dec 18:50:** OWNER: Kokoro af_heart is the default voice now (Gemini Laomedeia alternative), CLAUDE.md updated, EP18/EP19/EP20/LONG told. EP17 scheduled `vZUxPt0HEKw` 7 Jan 14:00 (verified: private, 27 s, 5 hashtags; Kokoro af_heart), session ARCHIVED. Follow-ups (daily task): comment 7 Jan "Would you dissect an owl pellet? 🔍🦉", stats 9 Jan / 14 Jan.
 
 **15 Dec 20:20:** EP17 got 429 on key _3 at 20:17 (quota already spent today); retry 16 Dec 18:30 (_3, cap 5, its own send_later); EP19 moved to 16 Dec 18:35 (_3, cap 5). EP15 not passed: final mix naturalness 8 then 7; spoken "Gulp!" removed, pace eased (75 words); retake 16 Dec 08:15 (_4, cap 5; EP20 takes the other 5 at 13:30). If 16 Dec fails: slip past 2 Jan or owner narration (studio/assets/voice/owner/ep015.wav). LONG running since 20:15 (_4). EP18: 16 Dec 01:20 takes reached naturalness 8 (<9), not uploaded; retake 16 Dec 08:20 (_2, cap 5), slot 9 Jan holds. LONG: ch2,3,5 passed 15 Dec; ch4, ch6 retakes + ch7 on 16 Dec 13:20 (_4, cap 5); 3 Jan holds. EP20 moved to 17 Dec 13:30 (_4) because _4 is full on 16 Dec (EP15 + LONG). Gemini free quotas reset 08:00 UTC.
@@ -217,3 +219,5 @@ Recreate these if needed:
    - LONG goes first (EP16 is derived from it and must publish after it);
    - give each session a key and voice slot that keeps every key at 10 or fewer requests per day.
 6. Keep CLAUDE.md §0 and `studio/TOPICS.md` current. Report to the owner in a few short lines.
+
+**17 Dec 02:10:** Step 0: vidIQ 5 credits (renews 14 Jan), TubeLab 0. Task A snapshots saved for EP15 `2j9etGkyZTI` and EP17 `vZUxPt0HEKw` (research/snapshots/2026-12-17_*); both already have 5 hashtags and 11–12 tags, so no edit is needed. Today: EP08 goes public 14:00 UTC, so post its pinned comment in the 14:12 daily run. If this manager stops at a usage limit, the daily task `trig_01JiYEEUiz5SwcsohzMDFQXt` and the 07:40 check-in pick everything up from this file.
