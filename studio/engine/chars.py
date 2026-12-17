@@ -1566,7 +1566,7 @@ def ep14_mackerel(c, pts, w, T, a=1.0, xray=False, seed=0, look=(1, 0), dizzy=0.
 
 
 def ep14_swallower(c, x, y, s, T, rot=0.0, jaw=0.0, belly=0.0, teeth_fold=0.0, look=(1, 0), squint=0.0, swim=1.0,
-                   xray=False, glow=1.0, meal=None, seed=0, blush=1.0, mood="sly", fin=None):
+                   xray=False, glow=1.0, meal=None, seed=0, blush=1.0, mood="sly", fin=None, skin=0.0):
     """Black swallower, side view facing +x. Origin = middle of the body. Body ~560*s long (snout to tail fin).
     jaw 0..1 (hinged jaws swing wide), belly 0..1 (see-through balloon stomach), teeth_fold 0..1 (teeth tip back),
     meal(c, sac_cx, sac_cy, R) draws inside the sac in LOCAL coords (clipped), xray = GULP-CAM outlines."""
@@ -1599,7 +1599,7 @@ def ep14_swallower(c, x, y, s, T, rot=0.0, jaw=0.0, belly=0.0, teeth_fold=0.0, l
     if belly > 0.02:
         R = lerp(40, 250, belly); sac_cx = lerp(20, -40, belly); sac_cy = bend(.4) + 30 + R * .78
         sac = skia.Path(); sac.addOval(skia.Rect.MakeXYWH(sac_cx - R * 1.18, sac_cy - R, R * 2.36, R * 2))
-        neck = smooth_path([(90, bend(.27) + 30), (sac_cx + R * .9, sac_cy - R * .5), (sac_cx - R * .9, sac_cy - R * .5), (-120, bend(.66) + 25)], closed=True, tension=.4)
+        neck = smooth_path([(120 if skin else 90, bend(.27) + 30), (sac_cx + R * .9, sac_cy - R * .5), (sac_cx - R * .9, sac_cy - R * .5), (-150 if skin else -120, bend(.66) + 25)], closed=True, tension=.4)
         sac = skia.Op(sac, neck, skia.PathOp.kUnion_PathOp) or sac
         thin = clamp((belly - .4) / .6)
         c.drawOval(skia.Rect.MakeXYWH(sac_cx - R * 1.3, sac_cy - R * 1.1, R * 2.6, R * 2.2), P(alpha(EP14_CYAN, .22 * glow * belly), blur=40))
@@ -1614,7 +1614,15 @@ def ep14_swallower(c, x, y, s, T, rot=0.0, jaw=0.0, belly=0.0, teeth_fold=0.0, l
             c.drawArc(skia.Rect.MakeXYWH(sac_cx - R * (.6 + .1 * k), sac_cy - R * (.5 + .08 * k), R * (1.2 + .2 * k), R * (1 + .16 * k)),
                       math.degrees(a0), 50, False, P(alpha(EP14_VIO, .35 * thin), stroke=3))
         c.restore()
-        c.drawPath(sac, P(alpha(EP14_CYAN, .85 * glow), stroke=6))
+        if skin > 0:   # one continuous body: same outline as the body, extra stretch lines (thumbnail v2)
+            c.save(); c.clipPath(sac, doAntiAlias=True)
+            for k in range(9):
+                c.drawArc(skia.Rect.MakeXYWH(sac_cx - R * (.25 + .11 * k), sac_cy - R * (.2 + .09 * k), R * (.5 + .22 * k), R * (.4 + .18 * k)),
+                          -150 + 6 * k, 70, False, P(alpha(EP14_CYAN, .38), stroke=4))
+            c.restore()
+            c.drawPath(sac, P(EP14_OUT, stroke=8)); c.drawPath(sac, P(alpha(EP14_CYAN, .9 * glow), stroke=4, blur=5))
+        else:
+            c.drawPath(sac, P(alpha(EP14_CYAN, .85 * glow), stroke=6))
         c.drawOval(skia.Rect.MakeXYWH(sac_cx - R * .75, sac_cy - R * .7, R * .55, R * .28), P(alpha(skia.ColorWHITE, .45), blur=8))
         c.drawCircle(sac_cx + R * .55, sac_cy + R * .35, R * .06, P(alpha(skia.ColorWHITE, .5), blur=3))
     # --- tail + body
