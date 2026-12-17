@@ -1,4 +1,4 @@
-"""EP08 thumbnail v2 (chart #30 hand-drawn guess annotation): flytrap + scared fly, chalk touch tally 1-5 with the 2 circled in red, 'SNAPS AT...?'."""
+"""EP08 thumbnail v2 (chart #30 hand-drawn guess annotation): flytrap + scared fly, chalk touch tally 1-5 no answer given (ring on a trigger hair), 'SNAPS AT...?'."""
 from engine.lib import *
 from engine import chars, props
 def draw():
@@ -16,8 +16,8 @@ def draw():
     for i in range(5):
         text(c, str(i + 1), -360 + i * 180, 55, 160, fill=hexc("#f4f1e6"), stroke=hexc("#0d1a12"), sw=4, name="Bangers-Regular.ttf", rot=(-5, 4, -3, 5, -4)[i], shadow=False)
     c.restore()
-    red_ring(c, 540 - 360 + 180 * 1 - 0, 640 - 8, 100, 1, 0, sw=16)
-    red_arrow(c, 920, 960, 720, 1130, 1, 0, sw=18)
+    red_ring(c, 712, 1335, 92, 1, 0, sw=16)
+    red_arrow(c, 960, 1010, 790, 1230, 1, 0, sw=20)
     text(c, "SNAPS AT", 520, 330, 200, fill=skia.ColorWHITE, rot=-4, name="Bangers-Regular.ttf")
     text(c, "WHICH ONE?", 540, 1650, 190, fill=hexc("#ffd83a"), rot=-3, name="Bangers-Regular.ttf")
     vignette(c, .45)

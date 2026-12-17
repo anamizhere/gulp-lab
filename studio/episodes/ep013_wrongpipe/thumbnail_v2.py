@@ -1,4 +1,4 @@
-"""EP13 thumbnail v2 (chart #23 WRONG/CORRECT split): left = crumb in the AIR pipe with a red X, right = crumb in the FOOD pipe with a tick."""
+"""EP13 thumbnail v2 (chart #23 WRONG/CORRECT split): left = crumb in the windpipe with a red X, right = crumb in the food pipe with a tick."""
 from engine.lib import *
 from engine import chars, props, thumbkit as K
 import importlib.util, os
@@ -14,7 +14,7 @@ def draw():
         chars.ep13_crumb(c, 722, 1510, 1.5, T, rot=8, happy=1, look=(0, .5))
     K.tint_halves(c, hexc("#ff2d3b"), hexc("#2cf07a"), a=.16)
     K.xmark(c, 270, 470, 110); K.check(c, 810, 470, 110)
-    text(c, "AIR", 270, 700, 190, fill=skia.ColorWHITE, rot=-4, name="Bangers-Regular.ttf")
-    text(c, "FOOD", 810, 700, 190, fill=hexc("#ffd83a"), rot=4, name="Bangers-Regular.ttf")
+    text(c, "WRONG", 270, 700, 190, fill=skia.ColorWHITE, rot=-4, name="Bangers-Regular.ttf")
+    text(c, "RIGHT", 810, 700, 190, fill=hexc("#ffd83a"), rot=4, name="Bangers-Regular.ttf")
     vignette(c, .45)
     return s.makeImageSnapshot()
