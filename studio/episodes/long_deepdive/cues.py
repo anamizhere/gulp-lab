@@ -2,7 +2,7 @@
 (marble footsteps in a big hall, glass-case chime), a new GULP sting played at every exhibit's payoff, SFX synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 5.0, 9.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 0.0, 9.0
 PEAK_CEIL_DB = -1.5
 SR = 48000
 

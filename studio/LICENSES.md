@@ -13,7 +13,7 @@ Everything visible is drawn by our code; everything audible is composed/synthesi
 | FluidSynth | MIDI → audio | LGPL-2.1 (used as a separate program) | Debian package `fluidsynth` |
 | FluidR3_GM SoundFont | instrument samples | MIT | Debian package `fluid-soundfont-gm` |
 | faster-whisper | word alignment | MIT | PyPI (model weights: Whisper, MIT) |
-| Kokoro-82M (`af_heart`) | TTS voice (fallback; EP17 published VO, owner rule 16 Dec) | Apache 2.0 | PyPI `kokoro`, weights hexgrad/Kokoro-82M |
+| Kokoro-82M (`af_heart`) | TTS voice (owner default since 16 Dec evening; EP17 and LONG published VO) | Apache 2.0 | PyPI `kokoro`, weights hexgrad/Kokoro-82M |
 | misaki, espeak-ng | Kokoro phonemiser | Apache 2.0 / GPL-3 (separate program) | PyPI / Debian |
 | Gemini TTS output | narration voice | Gemini API Terms of Service | `gemini-3.8-flash-tts` prebuilt voices |
 | Gemini audio understanding | listen check (analysis only, creates nothing) | Gemini API Terms | — |

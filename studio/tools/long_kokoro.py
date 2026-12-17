@@ -7,11 +7,12 @@ import build
 from engine import tts
 import soundfile as sf
 voice = sys.argv[1] if len(sys.argv) > 1 else "af_heart"; speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
+ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else [f"ch{i}" for i in range(8)]
 D = os.path.join(os.path.dirname(__file__), "..", "episodes", "long_deepdive")
 def no_tts(*a, **k): raise RuntimeError("Gemini TTS disabled in long_kokoro")
 tts.gemini_raw = no_tts
 res = {}
-for cid in [f"ch{i}" for i in range(8)]:
+for cid in ONLY:
     d = os.path.join(D, cid); b = os.path.join(d, "build")
     if not os.path.exists(os.path.join(d, "build_gemini")): shutil.copytree(b, os.path.join(d, "build_gemini"))
     S = build.load(d, "script"); text = "\n".join(t for _, t, _ in S.LINES)
@@ -20,4 +21,4 @@ for cid in [f"ch{i}" for i in range(8)]:
     ok = build.cmd_takes(d, 1, reuse=True)
     r = json.load(open(os.path.join(b, "takes.json")))[-1]; res[cid] = {"pass": ok, "scores": r.get("scores"), "dur": r.get("dur"), "rej": r.get("rejected"), "missing": r.get("missing")}
     print(cid, res[cid], flush=True)
-json.dump(res, open(os.path.join(D, "build", f"kokoro_{voice}.json"), "w"), indent=1)
+json.dump(res, open(os.path.join(D, "build", f"kokoro_{voice}_{speed}_{'-'.join(ONLY)}.json"), "w"), indent=1)

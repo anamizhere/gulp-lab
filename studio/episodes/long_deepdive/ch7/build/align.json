@@ -7,9 +7,9 @@
  },
  "O2": {
   "text": "A net, an eyeball, a stomach that leaves home, a tongue, a balloon belly, and a growing heart.",
-  "heard": "a net an eyeball a stomach that leaves home a tongue a balloon belly and a growing heart",
+  "heard": "a net eyeball a stomach that leaves home a tongue a balloon belly and a growing heart",
   "match": true,
-  "coverage": 1.0
+  "coverage": 0.94
  },
  "O3": {
   "text": "Which one surprised you most? Tell us in the comments.",

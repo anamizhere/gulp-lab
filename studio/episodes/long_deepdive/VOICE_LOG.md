@@ -20,3 +20,17 @@
 All 8 chapters pass in ONE voice: Gemini Laomedeia (gemini-3.1-flash-tts-preview), key _4 only, 9 TTS requests in total.
 
 17 Dec ~03:00 UTC final-mix listen (Gemini voice, all chapters): run 1 = 9/9/9/9/10 (before softening 2 SFX); on the final mix runs 2-4 = naturalness 7, 7, 8 (median 7 < 8; one run cited t=426 s in a 349 s video). Not scheduled on that. Trying Kokoro af_heart (owner default since 16 Dec evening) for all 8 chapters (tools/long_kokoro.py; Gemini build backed up in chN/build_gemini/). Speed 1.0 too fast for the length window; rerun at 0.88 in progress.
+
+## Final voice: Kokoro-82M `af_heart` (Apache-2.0), all 8 chapters (one voice), 17 Dec
+One continuous whole-chapter take per chapter (tools/long_kokoro.py), same Whisper + judge gate; speed 0.88 (ch1, ch4: 0.84 for the length window / a better take).
+| Chapter | Speed | Judge (nat/intel/expr/pace/clip) |
+|---|---|---|
+| ch0 | 0.88 | 9/10/8/9/10 |
+| ch1 | 0.84 | 9/9/9/9/9 |
+| ch2 | 0.88 | 9.5/9.8/9.2/9.5/9.5 |
+| ch3 | 0.88 | 9/10/9/9/9 |
+| ch4 | 0.84 | 9/10/9/9/10 (first judge call failed on a network error; re-judged same take) |
+| ch5 | 0.88 | 9/9.5/8.5/9/9 |
+| ch6 | 0.88 | 9/10/9/9/10 |
+| ch7 | 0.88 | 9/10/9/9/10 |
+Final mix (4.76 min, -14.0 LUFS, VO 13.3 dB over music), 3 judge runs: naturalness 8.5 / 8 / 8, all other scores 9-9.5 -> PASS (min 8). Gemini build kept in chN/build_gemini/.

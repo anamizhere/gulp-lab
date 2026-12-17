@@ -2,9 +2,18 @@
  {
   "take": 0,
   "model": "reused",
-  "dur": 35.8,
+  "dur": 38.67,
   "coverage": 1.0,
   "extra_words": 0,
-  "rejected": "words/length"
+  "scores": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 10
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [],
+  "score": 18.4
  }
 ]
