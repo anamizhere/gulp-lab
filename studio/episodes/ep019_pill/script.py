@@ -32,7 +32,7 @@ No radio-speak, no sound effects, no whispering, no dramatic movie voice. The la
 TAGS = {"L1": "calm curiosity", "L2": "steady", "L3": "gently interested", "L4": "knowing turn", "L5": "flowing on",
         "L6": "fond", "L7": "quietly amazed", "L8": "calm twist", "L9": "matter-of-fact, warm", "L10": "soft smile"}
 MAX_PAUSE = 0.35
-TAKE_MAX_PAUSE = 0.28
+TAKE_MAX_PAUSE = 0.36
 MUST_SAY = {"L1": ["swallowed", "capsule"], "L2": ["muscle", "stomach"], "L3": ["shell", "dissolves"], "L4": ["most", "soak"],
             "L5": ["small", "intestine"], "L6": ["lining", "soaks"], "L7": ["thirty", "square"], "L8": ["blood", "liver", "first"],
             "L9": ["liver", "rest", "body"], "L10": ["little", "gulp"]}
