@@ -145,7 +145,7 @@ The live table is `docs/STATUS.md`. "Update §0" means update that file. Schedul
 8. Loop check.
 9. Audio + listen.
 10. Render, mux, sheet: frames = END×30, −14 LUFS; look at the sheet.
-11. Thumbnail: huge subject, red ring, 2–4 words.
+11. Thumbnail: huge subject, red ring, 2–4 words. **Owner 17 Dec: every video uses a different thumbnail format** from research/thumbnails/100_formats_reference.webp (code-drawn adaptation); log it in research/thumbnails/EXPERIMENT.md so we learn what works.
 12. Upload package + lint.
 13. Commit + push.
 14. Upload/schedule per §0b, update docs/STATUS.md and TOPICS.md.
