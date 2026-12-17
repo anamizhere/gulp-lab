@@ -79,7 +79,7 @@ def heard_tokens(ws):
         out.append((t, w))
     return [t for t, _ in out], [w for _, w in out]
 
-KOKORO_SPEEDS = [0.95, 1.0, 0.92, 1.03, 0.98]
+KOKORO_SPEEDS = [0.90, 0.86, 0.92, 0.88, 0.84]   # 17 Dec: >=0.95 ran <23 s on EP19
 def cmd_takes(d, n=4, reuse=False):
     """Several directed whole-script takes -> Whisper coverage check -> listen-judge scores -> best take is split into lines,
     keeping its natural gaps (build/gaps.json). Log: build/takes.json."""
