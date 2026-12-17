@@ -9,11 +9,11 @@ All changed via YouTube API (thumbnails.set + snippet title), status/publishAt/p
 | 1p1pxueeqqQ | EP11 | minimal single object + short caption (#43) | kept | 07:22 |
 | wgwKbDh4QrE | EP12 | giant number slam (#3) | This Animal Eats 30,000 Ants With No Teeth! 🐜 → How Does an Anteater Eat Ants With No Teeth? 🐜 | 07:22 |
 | TvZb4hiG62I | EP13 | WRONG / RIGHT split (#23) | Your Throat Has a Secret Trapdoor! 😵 → Why Food Goes Down the Wrong Pipe 😵 | 07:22 |
-| XxKCRUPqBK4 | EP14 | X-ray mystery "HOW?!" + red circle (#72) | kept | 07:23 |
-| 2j9etGkyZTI | EP15 | before / after pair, DAY 1 / YEARS LATER (#35) | Flamingos Aren't Born Pink! 🦩 → Why Are Flamingos Pink? Born Grey! 🦩 | 07:23 |
+| XxKCRUPqBK4 | EP14 | X-ray mystery "HOW?!" + red circle (#72), bigger swallower + both fish visible | kept | 07:23, redone 07:26 |
+| 2j9etGkyZTI | EP15 | before / after pair, DAY 1 / YEARS LATER (#35), bigger flamingo | Flamingos Aren't Born Pink! 🦩 → Why Are Flamingos Pink? They're Born Grey! 🦩 (via Why Are Flamingos Pink? Born Grey! 🦩) | 07:23, redone + retitled 07:26 |
 | VL2Bi-QUjKc | EP16 | time-lapse pair DAY 0 / DAY 2 + +40% (#36) | kept | 07:23 |
 | vZUxPt0HEKw | EP17 | "WHAT'S INSIDE?" object close-up (#72/#82) | kept | 07:23 |
-| fHwbKxr7fQ0 | EP18 | route arrow + slab "WAY OUT?" (#42) | kept | 07:24 |
+| fHwbKxr7fQ0 | EP18 | route arrow + slab "WAY OUT?" (#42), eel still inside, dashed arrow to the gill | kept | 07:24, redone 07:26 |
 | IA63RwiDJ0E | EP19 | mission route map (#41) | Where Does a Pill Go After You Swallow It? 💊 → What Happens to a Pill After You Swallow It? 💊 | 07:24 |
 | er2T9uTUtb0 | EP20 | scale comparison tiny vs giant (#22) | Could a Whale Swallow You Whole? 🐋 → Can a Whale Swallow You Whole? 🐋 | 07:24 |
 

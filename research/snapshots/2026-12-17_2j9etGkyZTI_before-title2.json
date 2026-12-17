@@ -1,0 +1,75 @@
+{
+ "kind": "youtube#video",
+ "etag": "Qx_xLA75OXgkzkqRO3u8pcVhJMs",
+ "id": "2j9etGkyZTI",
+ "snippet": {
+  "publishedAt": "2026-12-16T07:27:21Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "Why Are Flamingos Pink? Born Grey! \ud83e\udda9",
+  "description": "Why are flamingos pink? \ud83e\udda9 Flamingos hatch fluffy and grey, and the pink comes from pigments in the tiny shrimp and algae they filter from the water with their upside-down beaks. Plot twist: parents pour so much colour into their chick's red crop milk that they fade almost white, then eat it back.\n\nSources:\nSan Diego Zoo Wildlife Alliance, flamingo: https://animals.sandiegozoo.org/animals/flamingo\nSmithsonian's National Zoo, why are flamingos pink?: https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts\nNational Geographic, flamingos: https://www.nationalgeographic.com/animals/birds/facts/flamingos\nSmithsonian magazine / National Zoo, raising flamingo chicks: https://www.smithsonianmag.com/blogs/national-zoo-conservation-biology-institute/2026/07/17/practical-tips-for-anyone-currently-raising-nine-flamingo-chicks-at-the-same-time/\n\n#flamingo #flamingos #animalfacts #wildlife #shorts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/2j9etGkyZTI/default.jpg?sqp=CMycjtkG&rs=AOn4CLAsN6A2kX-fq4RjPEWDl5oZ9DRbog",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/2j9etGkyZTI/mqdefault.jpg?sqp=CMycjtkG&rs=AOn4CLB9dvmTczXwDpLyjbQcaSW8kSsRHg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/2j9etGkyZTI/hqdefault.jpg?sqp=CMycjtkG&rs=AOn4CLBi8X7_t12UK-nlPerf2BIzPB5ypA",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/2j9etGkyZTI/sddefault.jpg?sqp=CMycjtkG&rs=AOn4CLBl-t2bUH3gx3j8VIqrgR-BhmcFWg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/2j9etGkyZTI/maxresdefault.jpg?sqp=CMycjtkG&rs=AOn4CLCp7a-1LJkH5LsgVT8ZQWmcRcHdNg",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/2j9etGkyZTI/sardefault.jpg?sqp=CMycjtkG&rs=AOn4CLByWuvhZDa33CE0159eYnBaiZ855A",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "animal facts",
+   "bird facts",
+   "flamigo",
+   "flamingo chick",
+   "flamingo crop milk",
+   "flamingo eating upside down",
+   "flamingo facts",
+   "flamingo filter feeding",
+   "flamingos born grey",
+   "gulp lab",
+   "why are flamingos pink"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Why Are Flamingos Pink? Born Grey! \ud83e\udda9",
+   "description": "Why are flamingos pink? \ud83e\udda9 Flamingos hatch fluffy and grey, and the pink comes from pigments in the tiny shrimp and algae they filter from the water with their upside-down beaks. Plot twist: parents pour so much colour into their chick's red crop milk that they fade almost white, then eat it back.\n\nSources:\nSan Diego Zoo Wildlife Alliance, flamingo: https://animals.sandiegozoo.org/animals/flamingo\nSmithsonian's National Zoo, why are flamingos pink?: https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts\nNational Geographic, flamingos: https://www.nationalgeographic.com/animals/birds/facts/flamingos\nSmithsonian magazine / National Zoo, raising flamingo chicks: https://www.smithsonianmag.com/blogs/national-zoo-conservation-biology-institute/2026/07/17/practical-tips-for-anyone-currently-raising-nine-flamingo-chicks-at-the-same-time/\n\n#flamingo #flamingos #animalfacts #wildlife #shorts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-02T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}
