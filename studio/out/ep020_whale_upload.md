@@ -17,7 +17,7 @@ NPR, Cape Cod lobster diver scooped up by a humpback: https://www.npr.org/2021/0
 University of Cincinnati / Science News, Could a whale swallow a person whole?: https://www.uc.edu/news/articles/2026/09/could-a-whale-really-swallow-a-person-whole.html
 Popular Science, Could a whale really swallow a human?: https://www.popsci.com/science/could-a-whale-swallow-a-human-whalefall/
 
-#shorts #whale #whales #ocean #animals #science #facts #mythbusters
+#shorts #whale #ocean #science #mythbusters
 ```
 
 ## Tags
