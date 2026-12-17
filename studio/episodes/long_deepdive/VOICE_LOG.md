@@ -14,3 +14,7 @@
 
 14 Dec slot missed (reminder delivered only on 15 Dec 20:15). Remaining: ch4, ch6 retakes + ch7, from 16 Dec 13:20 UTC.
 | 16 Dec 07:20 | ch6 python | 0 | PASS under owner rule 16 Dec (naturalness >=8; verified in manager transcript): 15 Dec take kept, original Y4 wording restored, re-judged with --reuse | 8.5/9.5/8.5/9.0/9.5 |
+| 16 Dec 18:45 | ch4 anteater | 1 | PASS, take 0 (48.5 s, reworded A3/A8 + direction note) | 9.5/9.8/9.6/9.5/9.8 |
+| 17 Dec 02:08 | ch7 outro | 1 | PASS, take 0 (17.1 s) | 9.5/10/9.0/9.5/10 |
+
+All 8 chapters pass in ONE voice: Gemini Laomedeia (gemini-3.1-flash-tts-preview), key _4 only, 9 TTS requests in total.
