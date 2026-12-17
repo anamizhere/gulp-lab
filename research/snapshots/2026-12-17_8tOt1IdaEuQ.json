@@ -1,0 +1,71 @@
+{
+ "kind": "youtube#video",
+ "etag": "W6X9mW1BNUL4YQz-aSruI488QN8",
+ "id": "8tOt1IdaEuQ",
+ "snippet": {
+  "publishedAt": "2026-12-17T03:30:55Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "Animals That Swallow the Impossible \ud83d\ude33",
+  "description": "How do animals swallow prey whole, even prey bigger than themselves? \ud83d\ude33 Take a night tour of the Hall of Impossible Gulps: six animals, six impossible swallows, from a pelican's 3-gallon pouch to a deep-sea fish that ate one four times its length. Our newest exhibit is a python whose heart grows about 40% after a big meal, and what scientists learned from its blood.\n\n0:00 The fish that ate a fish 4\u00d7 its length\n0:13 Exhibit 1: The pelican's fishing net\n0:51 Exhibit 2: The frog that swallows with its eyes\n1:31 Exhibit 3: The sea star's travelling stomach\n2:14 Exhibit 4: 30,000 ants and no teeth\n2:57 Exhibit 5: The black swallower's balloon belly\n3:45 Exhibit 6 (new): The python's growing heart\n4:27 Which gulp surprised you most?\n\nSources:\nAudubon, how brown pelicans dive: https://www.audubon.org/news/how-brown-pelicans-dive-after-fish-without-breaking-their-necks\nGeorgia Tech, the frog tongue is a high-speed adhesive: https://physics.gatech.edu/node/6454\nNOAA Ocean Service, sea stars: https://oceanservice.noaa.gov/facts/starfish.html\nNational Geographic, giant anteater: https://www.nationalgeographic.com/animals/mammals/facts/giant-anteater\nRiquelme et al. 2011, Science (python heart growth): https://pmc.ncbi.nlm.nih.gov/articles/PMC3383835\n\nAll animation and music are drawn and composed by code; narration is a synthetic voice.\n\n#animalfacts #wildlifedocumentary #deepsea #wildlife #nature",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/8tOt1IdaEuQ/default.jpg?sqp=CPSXjtkG&rs=AOn4CLAz74Kou6PG5-xQnV2R7xjcjEHC6A",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/8tOt1IdaEuQ/mqdefault.jpg?sqp=CPSXjtkG&rs=AOn4CLBrQC84sq8h_WKTpAOAJ1zCsCjPYg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/8tOt1IdaEuQ/hqdefault.jpg?sqp=CPSXjtkG&rs=AOn4CLCPn-f37u0OFrQeikmmXt_gI1is_w",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/8tOt1IdaEuQ/sddefault.jpg?sqp=CPSXjtkG&rs=AOn4CLBL_tkIMGWFTwBvFaFLafvTFIiKwg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/8tOt1IdaEuQ/maxresdefault.jpg?sqp=CPSXjtkG&rs=AOn4CLBSWl2y5GQSMuqu2eRw2HzHf8BNgQ",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "animal facts",
+   "animal kingdom",
+   "animals that swallow prey whole",
+   "animals that swallow the impossible",
+   "animls that swallow",
+   "black swallower",
+   "deep sea creatures",
+   "giant anteater tongue",
+   "gulp lab",
+   "how frogs swallow",
+   "python heart grows",
+   "wildlife documentary"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Animals That Swallow the Impossible \ud83d\ude33",
+   "description": "How do animals swallow prey whole, even prey bigger than themselves? \ud83d\ude33 Take a night tour of the Hall of Impossible Gulps: six animals, six impossible swallows, from a pelican's 3-gallon pouch to a deep-sea fish that ate one four times its length. Our newest exhibit is a python whose heart grows about 40% after a big meal, and what scientists learned from its blood.\n\n0:00 The fish that ate a fish 4\u00d7 its length\n0:13 Exhibit 1: The pelican's fishing net\n0:51 Exhibit 2: The frog that swallows with its eyes\n1:31 Exhibit 3: The sea star's travelling stomach\n2:14 Exhibit 4: 30,000 ants and no teeth\n2:57 Exhibit 5: The black swallower's balloon belly\n3:45 Exhibit 6 (new): The python's growing heart\n4:27 Which gulp surprised you most?\n\nSources:\nAudubon, how brown pelicans dive: https://www.audubon.org/news/how-brown-pelicans-dive-after-fish-without-breaking-their-necks\nGeorgia Tech, the frog tongue is a high-speed adhesive: https://physics.gatech.edu/node/6454\nNOAA Ocean Service, sea stars: https://oceanservice.noaa.gov/facts/starfish.html\nNational Geographic, giant anteater: https://www.nationalgeographic.com/animals/mammals/facts/giant-anteater\nRiquelme et al. 2011, Science (python heart growth): https://pmc.ncbi.nlm.nih.gov/articles/PMC3383835\n\nAll animation and music are drawn and composed by code; narration is a synthetic voice.\n\n#animalfacts #wildlifedocumentary #deepsea #wildlife #nature"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-03T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

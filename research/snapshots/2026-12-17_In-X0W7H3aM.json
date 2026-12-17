@@ -1,0 +1,76 @@
+{
+ "kind": "youtube#video",
+ "etag": "2-I9fjY2qLCMPm3qq-ZAxZ5Erxs",
+ "id": "In-X0W7H3aM",
+ "snippet": {
+  "publishedAt": "2026-12-09T17:03:45Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "This Plant Can Count to Five! \ud83e\udeb0",
+  "description": "How does a Venus flytrap eat a fly? \ud83e\udeb0 It counts touches on tiny trigger hairs: two touches within seconds snap it shut, and about five tell it the prey is real food, so digestive juices start to flow. A twig that can't kick gets let go in a day or two.\n\nSources:\nB\u00f6hm et al. 2016, Current Biology (the flytrap counts touches): https://doi.org/10.1016/j.cub.2015.11.057\nForterre et al. 2005, Nature (how the flytrap snaps): https://doi.org/10.1038/nature03185\nScience News, a Venus flytrap counts to five: https://www.sciencenews.org/blog/wild-things/catch-meal-venus-flytrap-counts-five\nScientific American, how the Venus flytrap digests flies: https://www.scientificamerican.com/article/how-does-the-venus-flytra/\nFrontiers in Plant Science 2022 (trap reopening): https://doi.org/10.3389/fpls.2022.970320\n\n#shorts #venusflytrap #carnivorousplants #plantfacts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/In-X0W7H3aM/default.jpg?sqp=CPSXjtkG&rs=AOn4CLBjBP-q4aFbSWf7qY35fbuNiVWLQQ",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/In-X0W7H3aM/mqdefault.jpg?sqp=CPSXjtkG&rs=AOn4CLChzKQFmWqTKFdcdbJqVWPrSr3y7A",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/In-X0W7H3aM/hqdefault.jpg?sqp=CPSXjtkG&rs=AOn4CLDoIGMjIqf69-c9pwXP0SYSTjsjgw",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/In-X0W7H3aM/sddefault.jpg?sqp=CPSXjtkG&rs=AOn4CLCfEKS0L2iObXX7368AerpySghSig",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/In-X0W7H3aM/maxresdefault.jpg?sqp=CPSXjtkG&rs=AOn4CLBY_u-6n-C48WMx5N-RXQMeDEpYPQ",
+    "width": 1280,
+    "height": 720
+   },
+   "qhd": {
+    "url": "https://i9.ytimg.com/vi/In-X0W7H3aM/qhddefault.jpg?sqp=CPSXjtkG&rs=AOn4CLAPT1c54M5Y2LLiqBOoMZxRRLkhcA",
+    "width": 2560,
+    "height": 1440
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "carnivorous plants",
+   "gulp lab",
+   "how a venus flytrap eats a fly",
+   "how venus flytraps work",
+   "plant facts",
+   "science for kids and adults",
+   "venis flytrap",
+   "venus fly trap snap",
+   "venus flytrap",
+   "venus flytrap counting",
+   "venus flytrap eating",
+   "venus flytrap trigger hairs"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "This Plant Can Count to Five! \ud83e\udeb0",
+   "description": "How does a Venus flytrap eat a fly? \ud83e\udeb0 It counts touches on tiny trigger hairs: two touches within seconds snap it shut, and about five tell it the prey is real food, so digestive juices start to flow. A twig that can't kick gets let go in a day or two.\n\nSources:\nB\u00f6hm et al. 2016, Current Biology (the flytrap counts touches): https://doi.org/10.1016/j.cub.2015.11.057\nForterre et al. 2005, Nature (how the flytrap snaps): https://doi.org/10.1038/nature03185\nScience News, a Venus flytrap counts to five: https://www.sciencenews.org/blog/wild-things/catch-meal-venus-flytrap-counts-five\nScientific American, how the Venus flytrap digests flies: https://www.scientificamerican.com/article/how-does-the-venus-flytra/\nFrontiers in Plant Science 2022 (trap reopening): https://doi.org/10.3389/fpls.2022.970320\n\n#shorts #venusflytrap #carnivorousplants #plantfacts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-17T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}
