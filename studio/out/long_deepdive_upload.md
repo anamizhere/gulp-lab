@@ -1,4 +1,4 @@
-# LONG upload package: Deep Dive, Animals That Swallow the Impossible (16:9, 5.4 min)
+# LONG upload package: Deep Dive, Animals That Swallow the Impossible (16:9, 5.8 min)
 
 ## Title
 Animals That Swallow the Impossible 😳
@@ -16,9 +16,9 @@ How do animals swallow prey whole, even prey bigger than themselves? 😳 Take a
 1:03 Exhibit 2: The frog that swallows with its eyes
 1:52 Exhibit 3: The sea star's travelling stomach
 2:45 Exhibit 4: 30,000 ants and no teeth
-3:21 Exhibit 5: The black swallower's balloon belly
-4:18 Exhibit 6 (new): The python's growing heart
-5:10 Which gulp surprised you most?
+3:38 Exhibit 5: The black swallower's balloon belly
+4:34 Exhibit 6 (new): The python's growing heart
+5:27 Which gulp surprised you most?
 
 Sources:
 Audubon, how brown pelicans dive: https://www.audubon.org/news/how-brown-pelicans-dive-after-fish-without-breaking-their-necks

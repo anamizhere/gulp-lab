@@ -111,3 +111,6 @@ EXTRA_NOTES = {
  "ch4": "Say the numbers and body words lightly, the way you'd tell a friend over coffee: 'about two feet long' is a smiling aside, 'a strong, muscular stomach grinds them up' is relaxed and amused, never announced. Let pitch fall naturally at sentence ends.",
  "ch6": "Numbers are casual and warm, not presented: 'about forty times faster' and 'forty percent bigger' carry genuine surprise, like you still can't quite believe it. Keep sentence melodies varied and loose.",
 }
+
+# flat line list (for build.py listen/qa tools); the chapters above are the source
+LINES = [l for c in CHAPTERS for l in c[3]]

@@ -1,0 +1,20 @@
+{
+ "C1": {
+  "text": "This little fish just swallowed a fish four times its length.",
+  "heard": "this little fish just swallowed a fish four times its length",
+  "match": true,
+  "coverage": 1.0
+ },
+ "C2": {
+  "text": "Tonight: six animals that swallow the impossible.",
+  "heard": "tonight six animals that swallow the impossible",
+  "match": true,
+  "coverage": 1.0
+ },
+ "C3": {
+  "text": "And the last one makes its own heart grow.",
+  "heard": "and the last one makes its own heart grow",
+  "match": true,
+  "coverage": 1.0
+ }
+}
