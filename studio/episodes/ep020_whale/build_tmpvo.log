@@ -1,0 +1,38 @@
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/usr/local/lib/python3.13/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+temp VO 23.183583333333335 s
+Traceback (most recent call last):
+  File "/home/user/gulp-lab/studio/build.py", line 345, in <module>
+    elif c == "align": cmd_align(d)
+                       ~~~~~~~~~^^^
+  File "/home/user/gulp-lab/studio/build.py", line 162, in cmd_align
+    a, sr = sf.read(p)
+            ~~~~~~~^^^
+  File "/usr/local/lib/python3.13/site-packages/soundfile.py", line 313, in read
+    with SoundFile(file, 'r', samplerate, channels,
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   subtype, endian, format, closefd) as f:
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/soundfile.py", line 708, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/soundfile.py", line 1296, in _open
+    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
+soundfile.LibsndfileError: Error opening '/home/user/gulp-lab/studio/episodes/ep020_whale/build/lines/L1.wav': System error.
+L1   0.12-  2.30 cov 0.89  Could a whale swallow you whole? Court's in session.
+L2   2.66-  4.86 cov 1.0  Exhibit one: a humpback scooped up a diver.
+L3   5.18-  6.98 cov 1.0  He spent about thirty seconds in its mouth.
+L4   7.26-  8.12 cov 1.0  Then it spat him out.
+L5   8.44- 10.08 cov 1.0  Its throat? About the size of a fist.
+L6  10.34- 11.98 cov 1.0  Even blue whales have narrow throats.
+L7  12.28- 13.92 cov 1.0  But exhibit two: the sperm whale.
+L8  14.26- 16.68 cov 1.0  Its throat fits giant squid, and maybe a person.
+L9  16.96- 18.54 cov 1.0  So has one ever swallowed anyone?
+L10  18.82- 20.84 cov 1.0  Not once on record. Verdict: myth.
+L11  21.18- 22.96 cov 1.0  So next time you swim with whales, wonder:
+END 23.6667s  frames 710 (whole-take VO)
+!! END outside 25-35 s
+[timeline 32.5s]
+done

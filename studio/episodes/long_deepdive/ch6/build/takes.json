@@ -1,24 +1,19 @@
 [
  {
   "take": 0,
-  "model": "gemini-3.1-flash-tts-preview",
-  "dur": 48.51,
+  "model": "reused",
+  "dur": 38.67,
   "coverage": 1.0,
   "extra_words": 0,
   "scores": {
-   "voice_naturalness": 8.5,
-   "intelligibility": 9.5,
-   "expressiveness": 8.5,
-   "pacing": 9.0,
-   "clipping_harshness": 9.5
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 10
   },
   "judge": "gemini-3.5-flash",
-  "problems": [
-   {
-    "t": 16.5,
-    "issue": "Slightly synthetic prosody on 'forty times normal' and 'forty percent bigger'."
-   }
-  ],
-  "score": 17.5
+  "problems": [],
+  "score": 18.4
  }
 ]

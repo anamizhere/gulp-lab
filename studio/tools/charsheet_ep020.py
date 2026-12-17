@@ -1,0 +1,32 @@
+"""EP20 character test sheet (humpback closed/open/xray, sperm whale + xray gullet, blue whale, diver, squid, court props). python tools/charsheet_ep020.py"""
+import sys, os, math
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from engine.lib import *
+from engine import chars, props
+s = skia.Surface(2160, 3840); c = s.getCanvas(); T = 1.0
+c.save(); c.clipRect(skia.Rect.MakeWH(1080, 1920)); props.ep20_ocean_bg(c, T)
+chars.ep20_humpback(c, 560, 300, .8, T, mood=1)
+chars.ep20_humpback(c, 560, 850, .8, T, mouth=1, pouch=1, inside=lambda c: chars.ep20_diver(c, 330, 50, .35, T, flail=1, rot=60, worried=1))
+chars.ep20_humpback(c, 560, 1450, .8, T, xray=1, throat_hi=1)
+c.restore()
+c.save(); c.translate(1080, 0); c.clipRect(skia.Rect.MakeWH(1080, 1920)); props.ep20_ocean_bg(c, T, props.EP20_DEEP)
+chars.ep20_sperm(c, 540, 300, .8, T)
+chars.ep20_sperm(c, 540, 750, .8, T, mouth=1)
+chars.ep20_sperm(c, 540, 1250, .8, T, xray=1, gullet_hi=1, inside=lambda c: (chars.ep20_squid(c, 0, 60, .5, T, curl=.6),))
+chars.ep20_bluewhale(c, 540, 1700, .6, T)
+c.restore()
+c.save(); c.translate(0, 1920); c.clipRect(skia.Rect.MakeWH(1080, 1920)); props.ep20_court_bg(c, T)
+chars.ep20_diver(c, 250, 400, 1.0, T, flail=.3)
+chars.ep20_diver(c, 600, 400, 1.0, T, outline=True)
+chars.ep20_squid(c, 600, 900, .8, T)
+props.ep20_bench(c, 1400, T)
+props.ep20_gavel(c, 300, 1350, 1.0, T, lift=.6)
+props.ep20_tag(c, 800, 1300, .9, T)
+c.restore()
+c.save(); c.translate(1080, 1920); c.clipRect(skia.Rect.MakeWH(1080, 1920)); props.ep20_court_bg(c, T)
+props.ep20_file(c, 540, 700, .9, T, open_=1, draw_page=lambda c: text(c, "0 CASES", 0, 40, 130, fill=hexc("#e0283a")))
+props.ep20_stamp(c, 540, 700, 1.0, T, 0.0)
+props.ep20_fist(c, 300, 1450, 1.2, T); props.ep20_timer(c, 750, 1450, 150, T, .7)
+c.restore()
+p = "out/stills/charsheet_ep020.png"; os.makedirs("out/stills", exist_ok=True)
+img = s.makeImageSnapshot(); img.resize(1080, 1920).save(p, skia.kPNG); print(p)

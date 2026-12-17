@@ -1,19 +1,24 @@
 [
  {
   "take": 0,
-  "model": "gemini-3.1-flash-tts-preview",
-  "dur": 49.43,
+  "model": "reused",
+  "dur": 39.6,
   "coverage": 1.0,
   "extra_words": 0,
   "scores": {
-   "voice_naturalness": 9.2,
-   "intelligibility": 9.8,
-   "expressiveness": 9.4,
-   "pacing": 9.5,
-   "clipping_harshness": 9.8
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 9
   },
   "judge": "gemini-3.5-flash",
-  "problems": [],
-  "score": 18.74
+  "problems": [
+   {
+    "t": 25.5,
+    "issue": "Slightly abrupt pause before 'Because' creating a minor break in narrative flow."
+   }
+  ],
+  "score": 18.2
  }
 ]

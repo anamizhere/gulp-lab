@@ -18,8 +18,8 @@
   "coverage": 1.0
  },
  "Y4": {
-  "text": "Its body burns energy about forty times faster than normal.",
-  "heard": "its body burns energy about forty times faster than normal",
+  "text": "Its metabolism shoots up to about forty times normal.",
+  "heard": "its metabolism shoots up to about forty times normal",
   "match": true,
   "coverage": 1.0
  },

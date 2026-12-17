@@ -7,8 +7,8 @@ LINES = [l for c in _m.CHAPTERS if c[0] == 'ch6' for l in c[3]]
 PERSONA, SCENE = _m.PERSONA, _m.SCENE
 NOTES = _m.NOTES + "\nThis is chapter 6, exhibit 'THE HEART' of a five-minute tour; read just this part, as one continuous natural stretch." + ("\n" + getattr(_m, "EXTRA_NOTES", {}).get('ch6', ""))
 TAGS = {lid: note.rstrip(".") for lid, _, note in LINES}
-MUST_SAY = {'Y1': ['exhibit', 'python'], 'Y2': ['swallows', 'without'], 'Y3': ['digesting', 'meal'], 'Y4': ['energy', 'faster'], 'Y5': ['percent', 'bigger'], 'Y6': ['everything', 'shrinks'], 'Y7': ['scientists', 'answer'], 'Y8': ['dinner', 'after'], 'Y9': ['hearts', 'mouse'], 'Y10': ['teaching', 'snakes']}
+MUST_SAY = {'Y1': ['exhibit', 'python'], 'Y2': ['swallows', 'without'], 'Y3': ['digesting', 'meal'], 'Y4': ['metabolism', 'shoots'], 'Y5': ['percent', 'bigger'], 'Y6': ['everything', 'shrinks'], 'Y7': ['scientists', 'answer'], 'Y8': ['dinner', 'after'], 'Y9': ['hearts', 'mouse'], 'Y10': ['teaching', 'snakes']}
 WHOLE_VO = True
-TAKE_LEN = (37.3, 56.1)
+TAKE_LEN = (37.0, 55.6)
 TAKE_MAX_PAUSE = 0.40
 JUDGE_CONTEXT = "narration for chapter 6, exhibit 'THE HEART' of a 5-minute YouTube nature documentary, 'Animals That Swallow the Impossible'"

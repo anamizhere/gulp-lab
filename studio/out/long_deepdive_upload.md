@@ -1,4 +1,4 @@
-# LONG upload package: Deep Dive, Animals That Swallow the Impossible (16:9, 4.0 min)
+# LONG upload package: Deep Dive, Animals That Swallow the Impossible (16:9, 4.8 min)
 
 ## Title
 Animals That Swallow the Impossible 😳
@@ -12,13 +12,13 @@ Top hashtags there: #wildlife #animals #animalfacts #nature #deepsea #documentar
 How do animals swallow prey whole, even prey bigger than themselves? 😳 Take a night tour of the Hall of Impossible Gulps: six animals, six impossible swallows, from a pelican's 3-gallon pouch to a deep-sea fish that ate one four times its length. Our newest exhibit is a python whose heart grows about 40% after a big meal, and what scientists learned from its blood.
 
 0:00 The fish that ate a fish 4× its length
-0:12 Exhibit 1: The pelican's fishing net
-0:43 Exhibit 2: The frog that swallows with its eyes
-1:16 Exhibit 3: The sea star's travelling stomach
-1:53 Exhibit 4: 30,000 ants and no teeth
-2:28 Exhibit 5: The black swallower's balloon belly
-3:08 Exhibit 6 (new): The python's growing heart
-3:45 Which gulp surprised you most?
+0:13 Exhibit 1: The pelican's fishing net
+0:51 Exhibit 2: The frog that swallows with its eyes
+1:31 Exhibit 3: The sea star's travelling stomach
+2:14 Exhibit 4: 30,000 ants and no teeth
+2:57 Exhibit 5: The black swallower's balloon belly
+3:45 Exhibit 6 (new): The python's growing heart
+4:27 Which gulp surprised you most?
 
 Sources:
 Audubon, how brown pelicans dive: https://www.audubon.org/news/how-brown-pelicans-dive-after-fish-without-breaking-their-necks
@@ -29,7 +29,7 @@ Riquelme et al. 2011, Science (python heart growth): https://pmc.ncbi.nlm.nih.go
 
 All animation and music are drawn and composed by code; narration is a synthetic voice.
 
-#animalfacts #wildlife #animals #nature #wildlifedocumentary #deepsea #science #biology
+#animalfacts #wildlifedocumentary #deepsea #wildlife #nature
 ```
 
 ## Tags

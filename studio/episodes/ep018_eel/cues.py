@@ -2,7 +2,7 @@
 the X-ray plan stretch thins to clavinet + celesta), new GULP sting at the payoff (the fish snaps at empty water), SFX synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 11.0, 8.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 11.5, 8.0
 PEAK_CEIL_DB = -1.5
 
 def _t(TL):
@@ -60,14 +60,13 @@ def cues(TL):
     loop = wf("L10", "^but") - .08; snap = TL["lines"]["L8"]["e"] + .02
     add(loop - .05, "whoosh", -13, 0, d=.4)                             # whip back to the X-ray (loop run-up)
     add(loop + .02, "xray", -12, 0, d=.6)
-    add(END - .3, "ep18_wriggle", -12, .2, d=.6, n=3)                  # the tail wriggles across the seam
+    add(END - .45, "ep18_wriggle", -17, .2, d=.4, n=2)                  # the tail wriggles across the seam
     add(.3, "marker", -15, .2, d=.35)                                   # red ring on the gill
     add(.1, "pop", -12, 0, f=620); add(.3, "pop", -13, 0, f=780)       # hook pops
-    add(.6, "ep18_wriggle", -9, .2, d=.9, n=5)                          # signature: rubbery wriggle
     add(wf("L1", "escape"), "ding", -18, 0, f=1320)
     add(L["L2"] - .1, "rewind", -12, 0, d=.4)                           # rewind to the river
     add(L["L2"] - .05, "whoosh", -13, 0, d=.4)
-    add(wf("L2", "plan"), "ep18_wriggle", -14, .4, d=.6, n=3)           # eel swims in
+    add(wf("L2", "plan"), "ep18_wriggle", -19, .4, d=.5, n=2)           # eel swims in
     add(wf("L2", "hungry") - .3, "whoosh", -10, .2, d=.5, up=False)     # suction
     gp = wf("L2", "stomach") - .02; add(gp, "gulp", -3); add(gp + .02, "slam", -13)
     add(gp, "pop", -11, 0, f=520)                                        # GULP!
@@ -78,7 +77,7 @@ def cues(TL):
     add(L["L4"] - .08, "whoosh", -14, 0, d=.4)
     add(wf("L4", "first"), "pop", -10, 0, f=640); add(wf("L4", "first"), "slam", -14)      # STEP 1
     add(wf("L4", "way") - .1, "marker", -12, 0, d=.6)                    # dotted route drawn
-    add(wf("L5", "turns") - .1, "ep18_wriggle", -9, 0, d=.7, n=4)       # it turns
+    add(wf("L5", "turns") - .1, "ep18_wriggle", -16, 0, d=.6, n=3)       # it turns
     add(wf("L5", "crawl"), "squelch", -16, 0, d=.45)
     add(wf("L5", "tail") - .05, "pop", -11, 0, f=820)                    # TAIL FIRST
     add(wf("L5", "tail"), "marker", -15, .3, d=.3)                       # red arrow
@@ -91,10 +90,10 @@ def cues(TL):
     add(gl + .05, "ding", -14, -.2, f=1760)                              # EXIT lights up
     add(gl + .1, "marker", -14, 0, d=.35)
     add(wf("L7", "tail") - .05, "ep18_flup", -6, .1)                    # signature: gill cover flup
-    add(wf("L7", "poke") - .05, "ep18_wriggle", -9, .1, d=.6, n=3)
+    add(wf("L7", "poke") - .05, "ep18_wriggle", -16, .1, d=.5, n=2)
     add(L["L8"] - .08, "whoosh", -13, 0, d=.4)                          # cut back to the river
     add(L["L8"], "ep18_stopwatch", -8, .4, n=10)                        # signature: mission stopwatch
-    add(wf("L8", "wriggle") - .05, "ep18_wriggle", -7, -.2, d=1.0, n=6)
+    add(wf("L8", "wriggle") - .05, "ep18_wriggle", -14, -.2, d=.8, n=4)
     add(wf("L8", "free") - .1, "ep18_flup", -9, -.1)
     add(wf("L8", "free"), "pop", -9, -.3, f=880)                         # FREE!
     add(wf("L8", "free") + .2, "whoosh", -15, -.4, d=.4)                 # darts off

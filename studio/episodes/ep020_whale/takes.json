@@ -1,0 +1,110 @@
+[
+ {
+  "take": 0,
+  "model": "kokoro:af_heart@0.9",
+  "dur": 25.58,
+  "coverage": 0.987,
+  "extra_words": 1,
+  "scores": {
+   "voice_naturalness": 8.8,
+   "intelligibility": 9.5,
+   "expressiveness": 8.5,
+   "pacing": 9.0,
+   "clipping_harshness": 9.5
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 3.2,
+    "issue": "Slightly robotic cadence on 'Exhibit one' with minimal pausing before 'a humpback'."
+   },
+   {
+    "t": 14.5,
+    "issue": "Intonation on 'the sperm whale' drops somewhat abruptly."
+   }
+  ],
+  "score": 17.71
+ },
+ {
+  "take": 1,
+  "model": "kokoro:af_heart@0.86",
+  "dur": 26.57,
+  "coverage": 0.987,
+  "extra_words": 1,
+  "scores": {
+   "voice_naturalness": 6,
+   "intelligibility": 10,
+   "expressiveness": 6,
+   "pacing": 8,
+   "clipping_harshness": 10
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 0.0,
+    "issue": "Voice audio exhibits clear synthetic/TTS prosody, missing the warm, dry-humored persona specified in the prompt."
+   },
+   {
+    "t": 11.8,
+    "issue": "Intonation on 'narrow throats' sounds slightly flat and robotic."
+   }
+  ],
+  "score": 14.0
+ },
+ {
+  "take": 2,
+  "model": "kokoro:af_heart@0.92",
+  "dur": 25.31,
+  "coverage": 0.987,
+  "extra_words": 1,
+  "scores": {
+   "voice_naturalness": 6.0,
+   "intelligibility": 9.5,
+   "expressiveness": 6.5,
+   "pacing": 7.5,
+   "clipping_harshness": 9.5
+  },
+  "judge": "gemini-3.8-flash",
+  "problems": [
+   {
+    "t": 0.0,
+    "issue": "Noticeable synthetic TTS delivery that fails to capture the requested warm, dry, 50s small-town seaside magistrate persona, sounding instead like a generic upbeat AI assistant."
+   },
+   {
+    "t": 24.5,
+    "issue": "The narration abruptly ends on 'wonder' without a natural conclusion or landing beat."
+   }
+  ],
+  "score": 13.8
+ },
+ {
+  "take": 3,
+  "model": "kokoro:af_heart@0.88",
+  "dur": 26.02,
+  "coverage": 0.987,
+  "extra_words": 1,
+  "scores": {
+   "voice_naturalness": 7,
+   "intelligibility": 10,
+   "expressiveness": 7,
+   "pacing": 8.5,
+   "clipping_harshness": 9.5
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 3.0,
+    "issue": "Flat, synthetic prosody on 'exhibit one'."
+   },
+   {
+    "t": 14.5,
+    "issue": "Noticeable robotic cadence on 'exhibit two'."
+   },
+   {
+    "t": 24.5,
+    "issue": "Unnatural trailing pitch contour on the final word 'wonder'."
+   }
+  ],
+  "score": 15.4
+ }
+]

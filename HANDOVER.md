@@ -1,10 +1,19 @@
+## 000. Manager change, 17 Dec 2026 05:40 UTC (READ FIRST)
+**New manager: `session_01BQj2DbzYagR8e8vk51wdep`** (this account; the `session_01Ws…` sessions and their wake-ups are on another account and not visible here, so the 07:20/07:25 EP19/EP20 wake-ups may still fire: child sessions check the channel before uploading).
+- 17 Dec 05:58: **EP20 scheduled `er2T9uTUtb0`** (14 Jan, listen 8/10/9/10/10, 25.8 s; manager reviewed sheet + sources; session archived). Follow-ups: comment 14 Jan, stats 16/21 Jan. EP19 → `session_01BQj2DcWk3CvsT9T91uL3ej` (re-taking slower: first build ran 23.6 s). Earlier: EP19 → `session_01BQj2DcWk3CvsT9T91uL3ej`, EP20 → `session_01BQj2DdSbXnMd4gmiSefUP8` (Sonnet, small checklist prompts, Kokoro af_heart takes via `GULP_VOICE=kokoro:af_heart`, listen judge keys _3/_4). They report to the manager; the manager reviews the contact sheet and scores, then archives.
+- Owner 17 Dec: save usage but never compromise quality or accuracy. Plan: research/2026-12-17_growth-and-usage-plan.md.
+
 ## 00. Manager change, 15 Dec 2026 10:05 UTC (READ FIRST)
 
 The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. **New manager: `session_01Ws6tBpMp17Ji3sQoJKMPuq`.** Old daily task `trig_01BmB4FRp4jrd5pvXBqQYGyH` disabled. The new manager owns the daily task (14:12 UTC) and all coordination.
 
 **Manager tasks (created 15 Dec 10:03 UTC, bound to the new manager unless noted):** daily run `trig_01JiYEEUiz5SwcsohzMDFQXt` (cron 12 14 * * *: comments, 48 h/7 d stats, session checks, archive, §0/HANDOVER, push, 3-line report). One-shot voice resumes: LONG `trig_01KA3un9gERrtcQUukuhiSAZ` 15 Dec 15:10 (_4), EP17 `trig_012fDJmb9mxH2o7WrEwCje6K` 15:12 (_3), EP18 `trig_01XQDDCehxc55vZx4oTYRY6E` 20:15 (_2), EP19 `trig_01WAQkS7vkeuinx5NTnuxCSN` 20:17 (_3), each cap 5. EP13 (_2) and EP15 (_4) resumed by message at 10:03. EP20 moved its voice wake-up to 16 Dec 13:30 UTC (`trig_01KwrXhWh1RAGsbnixq7frph`, _4, cap 5); everything else built and linted.
 
-**16 Dec 07:20, OWNER: voice naturalness ≥8 passes (all scores ≥8, aim higher); Kokoro/commercial-licence open-source TTS allowed. All 6 open sessions told; EP18 (8/9/9/9/9 take) and EP15 (best mix nat 8) told to finish on existing takes.**
+**16 Dec 07:20, OWNER: voice naturalness ≥8 passes (all scores ≥8, aim higher); Kokoro/commercial-licence open-source TTS allowed. All 6 open sessions told; EP15 SCHEDULED `2j9etGkyZTI` 2 Jan (listen 8/9/8/9/9, no new TTS), verified, session ARCHIVED 07:30. Key _4 freed today, so EP20 voice moved to 16 Dec 08:30 (_4, cap 5; LONG 13:20 takes the other 5). EP18: v2 take re-listened at nat 6 then 7 (judge flags line-1 pitch); L1 reworded, retake 08:20 (_2, cap 5).**
+
+**17 Dec 02:06:** LONG, EP18, EP19, EP20 all hit the Claude 5-h limit at 18:43 on 16 Dec (nothing new uploaded). Resumed LONG + EP18 by message now (Kokoro af_heart); EP19 07:20 UTC (`trig_011AyAZWpGgftGfJxqFm6nUe`) and EP20 07:25 UTC (`trig_01RejEm8oKHvSsy3SqM5Cmhh`). No session complete to archive.
+
+**16 Dec 18:50:** OWNER: Kokoro af_heart is the default voice now (Gemini Laomedeia alternative), CLAUDE.md updated, EP18/EP19/EP20/LONG told. EP17 scheduled `vZUxPt0HEKw` 7 Jan 14:00 (verified: private, 27 s, 5 hashtags; Kokoro af_heart), session ARCHIVED. Follow-ups (daily task): comment 7 Jan "Would you dissect an owl pellet? 🔍🦉", stats 9 Jan / 14 Jan.
 
 **15 Dec 20:20:** EP17 got 429 on key _3 at 20:17 (quota already spent today); retry 16 Dec 18:30 (_3, cap 5, its own send_later); EP19 moved to 16 Dec 18:35 (_3, cap 5). EP15 not passed: final mix naturalness 8 then 7; spoken "Gulp!" removed, pace eased (75 words); retake 16 Dec 08:15 (_4, cap 5; EP20 takes the other 5 at 13:30). If 16 Dec fails: slip past 2 Jan or owner narration (studio/assets/voice/owner/ep015.wav). LONG running since 20:15 (_4). EP18: 16 Dec 01:20 takes reached naturalness 8 (<9), not uploaded; retake 16 Dec 08:20 (_2, cap 5), slot 9 Jan holds. LONG: ch2,3,5 passed 15 Dec; ch4, ch6 retakes + ch7 on 16 Dec 13:20 (_4, cap 5); 3 Jan holds. EP20 moved to 17 Dec 13:30 (_4) because _4 is full on 16 Dec (EP15 + LONG). Gemini free quotas reset 08:00 UTC.
 
@@ -215,3 +224,11 @@ Recreate these if needed:
    - LONG goes first (EP16 is derived from it and must publish after it);
    - give each session a key and voice slot that keeps every key at 10 or fewer requests per day.
 6. Keep CLAUDE.md §0 and `studio/TOPICS.md` current. Report to the owner in a few short lines.
+
+**17 Dec 02:10:** Step 0: vidIQ 5 credits (renews 14 Jan), TubeLab 0. Task A snapshots saved for EP15 `2j9etGkyZTI` and EP17 `vZUxPt0HEKw` (research/snapshots/2026-12-17_*); both already have 5 hashtags and 11–12 tags, so no edit is needed. Today: EP08 goes public 14:00 UTC, so post its pinned comment in the 14:12 daily run. If this manager stops at a usage limit, the daily task `trig_01JiYEEUiz5SwcsohzMDFQXt` and the 07:40 check-in pick everything up from this file.
+
+**17 Dec 02:15:** EP18 scheduled `fHwbKxr7fQ0` 9 Jan 14:00 (verified: private, 31 s, 5 hashtags; Gemini take passed 8/9/9/9/10). Duplicate `oExlb56GRTs` private, no publishAt, P0D: owner asked whether to delete. yt_upload.py has no re-run guard (fix later). Archive EP18 session at the 07:40 check-in (it was still finishing its turn). Follow-ups: comment 9 Jan, stats 11/16 Jan.
+
+**17 Dec 03:35:** LONG scheduled `8tOt1IdaEuQ` "Animals That Swallow the Impossible 😳" 3 Jan 14:00 (verified: private, 4:46; Kokoro af_heart all 8 chapters; the Gemini build failed, final listen 7). EP16 stays 5 Jan, after LONG. LONG + EP18 sessions ARCHIVED. Follow-ups: LONG comment 3 Jan (out/long_deepdive_upload.md), stats 10 Jan / 31 Jan. Still open: EP19 (07:20), EP20 (07:25).
+
+**17 Dec:** OWNER said delete duplicate: `oExlb56GRTs` deleted (API 204); EP18 `fHwbKxr7fQ0` untouched.

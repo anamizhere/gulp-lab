@@ -71,7 +71,7 @@ CHAPTERS = [
   ("Y1", "Our last exhibit is brand new. A python.", "Excited but hushed, a secret."),
   ("Y2", "It swallows its prey whole, and it can go months without another meal.", "Calm, impressed."),
   ("Y3", "But digesting a meal this big is hard work.", "Knowing."),
-  ("Y4", "Its body burns energy about forty times faster than normal.", "Rising with 'shoots up'."),
+  ("Y4", "Its metabolism shoots up to about forty times normal.", "Rising with 'shoots up'."),
   ("Y5", "Its gut grows. And so does its heart: about forty percent bigger in just two days.", "Wonder, clear '40 percent'."),
   ("Y6", "Then, once the meal is gone, everything shrinks back.", "Gentle, settling."),
   ("Y7", "So what tells the heart to grow? Scientists found the answer in the snake's blood.", "Curious, then a reveal."),
@@ -111,3 +111,6 @@ EXTRA_NOTES = {
  "ch4": "Say the numbers and body words lightly, the way you'd tell a friend over coffee: 'about two feet long' is a smiling aside, 'a strong, muscular stomach grinds them up' is relaxed and amused, never announced. Let pitch fall naturally at sentence ends.",
  "ch6": "Numbers are casual and warm, not presented: 'about forty times faster' and 'forty percent bigger' carry genuine surprise, like you still can't quite believe it. Keep sentence melodies varied and loose.",
 }
+
+# flat line list (for build.py listen/qa tools); the chapters above are the source
+LINES = [l for c in CHAPTERS for l in c[3]]

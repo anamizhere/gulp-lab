@@ -1,19 +1,19 @@
 [
  {
   "take": 0,
-  "model": "gemini-3.1-flash-tts-preview",
-  "dur": 52.98,
+  "model": "reused",
+  "dur": 44.23,
   "coverage": 1.0,
   "extra_words": 0,
   "scores": {
-   "voice_naturalness": 9,
-   "intelligibility": 10,
-   "expressiveness": 9,
-   "pacing": 9,
-   "clipping_harshness": 10
+   "voice_naturalness": 9.0,
+   "intelligibility": 9.5,
+   "expressiveness": 8.5,
+   "pacing": 9.0,
+   "clipping_harshness": 9.0
   },
   "judge": "gemini-3.5-flash",
   "problems": [],
-  "score": 18.4
+  "score": 17.75
  }
 ]
