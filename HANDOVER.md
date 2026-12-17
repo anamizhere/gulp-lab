@@ -225,3 +225,5 @@ Recreate these if needed:
 **17 Dec 02:15:** EP18 scheduled `fHwbKxr7fQ0` 9 Jan 14:00 (verified: private, 31 s, 5 hashtags; Gemini take passed 8/9/9/9/10). Duplicate `oExlb56GRTs` private, no publishAt, P0D: owner asked whether to delete. yt_upload.py has no re-run guard (fix later). Archive EP18 session at the 07:40 check-in (it was still finishing its turn). Follow-ups: comment 9 Jan, stats 11/16 Jan.
 
 **17 Dec 03:35:** LONG scheduled `8tOt1IdaEuQ` "Animals That Swallow the Impossible 😳" 3 Jan 14:00 (verified: private, 4:46; Kokoro af_heart all 8 chapters; the Gemini build failed, final listen 7). EP16 stays 5 Jan, after LONG. LONG + EP18 sessions ARCHIVED. Follow-ups: LONG comment 3 Jan (out/long_deepdive_upload.md), stats 10 Jan / 31 Jan. Still open: EP19 (07:20), EP20 (07:25).
+
+**17 Dec:** OWNER said delete duplicate: `oExlb56GRTs` deleted (API 204); EP18 `fHwbKxr7fQ0` untouched.
