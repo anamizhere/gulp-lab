@@ -1,6 +1,6 @@
 ## 000. Manager change, 17 Dec 2026 05:40 UTC (READ FIRST)
 **New manager: `session_01BQj2DbzYagR8e8vk51wdep`** (this account; the `session_01Ws…` sessions and their wake-ups are on another account and not visible here, so the 07:20/07:25 EP19/EP20 wake-ups may still fire: child sessions check the channel before uploading).
-- EP19 → `session_01BQj2DcWk3CvsT9T91uL3ej`, EP20 → `session_01BQj2DdSbXnMd4gmiSefUP8` (Sonnet, small checklist prompts, Kokoro af_heart takes via `GULP_VOICE=kokoro:af_heart`, listen judge keys _3/_4). They report to the manager; the manager reviews the contact sheet and scores, then archives.
+- 17 Dec 05:58: **EP20 scheduled `er2T9uTUtb0`** (14 Jan, listen 8/10/9/10/10, 25.8 s; manager reviewed sheet + sources; session archived). Follow-ups: comment 14 Jan, stats 16/21 Jan. EP19 → `session_01BQj2DcWk3CvsT9T91uL3ej` (re-taking slower: first build ran 23.6 s). Earlier: EP19 → `session_01BQj2DcWk3CvsT9T91uL3ej`, EP20 → `session_01BQj2DdSbXnMd4gmiSefUP8` (Sonnet, small checklist prompts, Kokoro af_heart takes via `GULP_VOICE=kokoro:af_heart`, listen judge keys _3/_4). They report to the manager; the manager reviews the contact sheet and scores, then archives.
 - Owner 17 Dec: save usage but never compromise quality or accuracy. Plan: research/2026-12-17_growth-and-usage-plan.md.
 
 ## 00. Manager change, 15 Dec 2026 10:05 UTC (READ FIRST)
