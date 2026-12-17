@@ -221,3 +221,5 @@ Recreate these if needed:
 6. Keep CLAUDE.md §0 and `studio/TOPICS.md` current. Report to the owner in a few short lines.
 
 **17 Dec 02:10:** Step 0: vidIQ 5 credits (renews 14 Jan), TubeLab 0. Task A snapshots saved for EP15 `2j9etGkyZTI` and EP17 `vZUxPt0HEKw` (research/snapshots/2026-12-17_*); both already have 5 hashtags and 11–12 tags, so no edit is needed. Today: EP08 goes public 14:00 UTC, so post its pinned comment in the 14:12 daily run. If this manager stops at a usage limit, the daily task `trig_01JiYEEUiz5SwcsohzMDFQXt` and the 07:40 check-in pick everything up from this file.
+
+**17 Dec 02:15:** EP18 scheduled `fHwbKxr7fQ0` 9 Jan 14:00 (verified: private, 31 s, 5 hashtags; Gemini take passed 8/9/9/9/10). Duplicate `oExlb56GRTs` private, no publishAt, P0D: owner asked whether to delete. yt_upload.py has no re-run guard (fix later). Archive EP18 session at the 07:40 check-in (it was still finishing its turn). Follow-ups: comment 9 Jan, stats 11/16 Jan.
