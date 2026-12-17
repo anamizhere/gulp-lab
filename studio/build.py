@@ -31,7 +31,8 @@ def cmd_tts_whole(d, tries=4, reuse=False):
     """One directed take of the whole script, split into lines by Whisper word times (more natural flow, consistent voice)."""
     from engine import tts, align
     import soundfile as sf, numpy as np, difflib
-    S = load(d, "script"); voice = getattr(S, "VOICE", tts.DEFAULT_VOICE).split(":")[1]
+    S = load(d, "script"); kind, voice = os.environ.get("GULP_VOICE") or getattr(S, "VOICE", tts.DEFAULT_VOICE), None
+    kind, voice = kind.split(":")
     full = "\n".join(t for _, t, _ in S.LINES)
     style = getattr(S, "WHOLE_STYLE", "an upbeat, fast-paced YouTube Short narrator: warm, playful and natural, about 175 words per minute, tight pauses")
     want = [(lid, align.norm(t)) for lid, t, _ in S.LINES]
@@ -78,13 +79,15 @@ def heard_tokens(ws):
         out.append((t, w))
     return [t for t, _ in out], [w for _, w in out]
 
+KOKORO_SPEEDS = [0.95, 1.0, 0.92, 1.03, 0.98]
 def cmd_takes(d, n=4, reuse=False):
     """Several directed whole-script takes -> Whisper coverage check -> listen-judge scores -> best take is split into lines,
     keeping its natural gaps (build/gaps.json). Log: build/takes.json."""
     from engine import tts, align
     from tools import listen_check
     import soundfile as sf, numpy as np, difflib
-    S = load(d, "script"); voice = getattr(S, "VOICE", tts.DEFAULT_VOICE).split(":")[1]
+    S = load(d, "script"); kind, voice = os.environ.get("GULP_VOICE") or getattr(S, "VOICE", tts.DEFAULT_VOICE), None
+    kind, voice = kind.split(":")
     prompt = tts.director_prompt(S); open(B(d, "takes", "prompt.txt"), "w").write(prompt)
     want = [(lid, align.norm(t)) for lid, t, _ in S.LINES]; flat = [w for _, ws in want for w in ws]
     log = []
@@ -92,7 +95,11 @@ def cmd_takes(d, n=4, reuse=False):
         p = B(d, "takes", f"take{k}.wav")
         if reuse and os.path.exists(p): info = {"model": "reused"}
         else:
-            try: info = tts.gemini_raw(prompt, voice, p, temperature=1.0)
+            try:
+                if kind == "kokoro":   # owner 16 Dec: Kokoro af_heart default; vary speed per take
+                    sp = KOKORO_SPEEDS[k % len(KOKORO_SPEEDS)]
+                    info = tts.kokoro_tts(" ".join(t for _, t, _ in S.LINES), p, voice=voice, speed=sp); info["model"] = f"kokoro:{voice}@{sp}"
+                else: info = tts.gemini_raw(prompt, voice, p, temperature=1.0)
             except Exception as e: print("tts error", str(e)[:120]); continue
             # pauses: keep the performance, only trim dead air > 0.40 s
             a, sr = sf.read(p); a = compress_pauses(a, sr, 0.40, -40); sf.write(p, a, sr)
