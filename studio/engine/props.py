@@ -2397,3 +2397,149 @@ def ep19_floor_grid(c, x, y, k, T, cell=74, cols=6, rows=5, a=1.0):
                 c.drawCircle(cx - cell * .22 + j * cell * .22, cy + 4 * math.sin(T * 3 + i + j), 6 * sc * 2, P(alpha(hexc("#ffd0dc"), .7)))
             c.drawRect(r, P(hexc("#3a0a1e"), stroke=4))
         c.drawRect(skia.Rect.MakeXYWH(x0 - 14, y0 - 14, w + 28, h + 28), P(EP19_AMBER, stroke=6))
+
+
+# ================================================================== EP20 seaside night court (myth trial: could a whale swallow you?)
+EP20_OCEAN = dict(top=hexc("#0f5a74"), mid=hexc("#083247"), low=hexc("#03121f"), ray=hexc("#9ff0ff"))
+EP20_DEEP = dict(top=hexc("#1a2a5a"), mid=hexc("#0c1538"), low=hexc("#04061a"), ray=hexc("#a8b8ff"))
+EP20_WOOD = hexc("#6a3e22"); EP20_LAMP = hexc("#ffc46a"); EP20_TAG = hexc("#e9d3a0"); EP20_INK = hexc("#e0283a")
+
+def ep20_ocean_bg(c, T, pal=EP20_OCEAN, blur=10, cam_x=0.0, cam_y=0.0, rays=1.0):
+    """Ocean: gradient + slanting light rays + blurred far-off whale-ish shapes and kelp strands (3 parallax layers via cam)."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [pal["top"], pal["mid"], pal["low"]], [0, .45, 1]))
+    with blurred(c, blur):
+        for k in range(6):
+            x0 = 80 + k * 190 + 40 * math.sin(T * .4 + k) - cam_x * .2
+            p = skia.Path(); p.moveTo(x0, -50); p.lineTo(x0 + 90, -50); p.lineTo(x0 + 380, H); p.lineTo(x0 + 220, H); p.close()
+            c.drawPath(p, P(alpha(pal["ray"], .07 * rays)))
+        for k in range(4):
+            bx = (k * 380 - cam_x * .35 + T * 14) % 1500 - 200; by = 520 + k * 330 - cam_y * .3
+            c.drawOval(skia.Rect.MakeXYWH(bx, by, 300, 70), P(alpha(shade(pal["mid"], .2), .5)))
+    with blurred(c, max(2, blur * .5)):
+        for k in range(5):
+            kx = (k * 260 + 60 - cam_x * .6) % 1300 - 100
+            pts = [(kx + 26 * math.sin(T * 1.1 + k + i * .6), H + 40 - i * 110) for i in range(7)]
+            c.drawPath(smooth_path(pts, closed=False), P(alpha(hexc("#0d3a2a"), .7), stroke=26))
+
+def ep20_court_bg(c, T, blur=8, lamp=1.0, rain=1.0, cam_x=0.0):
+    """Small seaside night court: walnut panels, tall arched window with rain and blurred harbour lights, a warm lamp glow."""
+    c.drawRect(skia.Rect.MakeWH(W, H), lin((0, 0), (0, H), [hexc("#2a1810"), hexc("#1a0e08"), hexc("#0c0604")]))
+    wx, wy, ww, wh = 300 - cam_x * .3, 260, 480, 900
+    win = skia.Path(); win.addRect(skia.Rect.MakeXYWH(wx, wy + ww / 2, ww, wh - ww / 2)); win.addOval(skia.Rect.MakeXYWH(wx, wy, ww, ww))
+    c.save(); c.clipPath(win, doAntiAlias=True)
+    c.drawRect(skia.Rect.MakeXYWH(wx, wy, ww, wh), lin((0, wy), (0, wy + wh), [hexc("#0a2540"), hexc("#123a5a"), hexc("#06121e")]))
+    with blurred(c, blur):
+        for k in range(9):
+            c.drawCircle(wx + 30 + k * 55, wy + wh * .72 + 20 * math.sin(k * 2.1), 10 + 4 * (k % 3), P(alpha(hexc("#ffcf7a") if k % 3 else hexc("#ff7a5a"), .8)))
+        c.drawRect(skia.Rect.MakeXYWH(wx, wy + wh * .78, ww, wh * .22), P(alpha(hexc("#04101c"), .9)))
+    R = rng(7)
+    for k in range(40):                                          # rain streaks on the glass
+        rx = wx + R.uniform(0, ww); ry = (R.uniform(0, wh) + T * 600 * R.uniform(.6, 1.2)) % wh + wy
+        c.drawLine(rx, ry, rx - 4, ry + 26, P(alpha(hexc("#bfe6ff"), .35 * rain), stroke=2))
+    c.restore()
+    c.drawPath(win, P(EP20_WOOD, stroke=26)); c.drawLine(wx + ww / 2, wy, wx + ww / 2, wy + wh, P(EP20_WOOD, stroke=14))
+    c.drawLine(wx, wy + wh * .55, wx + ww, wy + wh * .55, P(EP20_WOOD, stroke=14))
+    for k in range(4):                                           # wainscot panels
+        r = skia.Rect.MakeXYWH(40 + k * 260, 1250, 220, 500)
+        c.drawRoundRect(r, 10, 10, P(shade(EP20_WOOD, -.25))); c.drawRoundRect(r, 10, 10, P(shade(EP20_WOOD, .2), stroke=5))
+    c.drawRect(skia.Rect.MakeXYWH(0, 1220, W, 30), P(shade(EP20_WOOD, .15)))
+    c.drawCircle(880, 640, 520, P(alpha(EP20_LAMP, .16 * lamp), blur=160))
+
+def ep20_bench(c, y, T, a=1.0):
+    """The judge's desk front edge (foreground layer) at height y."""
+    with layer_alpha(c, a):
+        r = skia.Rect.MakeXYWH(-20, y, W + 40, H - y + 40)
+        c.drawRect(r, lin((0, y), (0, H), [shade(EP20_WOOD, .25), EP20_WOOD, shade(EP20_WOOD, -.5)]))
+        c.drawRect(skia.Rect.MakeXYWH(-20, y, W + 40, 22), P(shade(EP20_WOOD, .45)))
+        for k in range(6):
+            c.drawLine(0, y + 60 + k * 70, W, y + 50 + k * 72 + 10 * math.sin(k), P(alpha(shade(EP20_WOOD, -.3), .35), stroke=3))
+
+def ep20_gavel(c, x, y, s, T, lift=0.0, a=1.0, block=True):
+    """Wooden gavel + round sound block. lift 0..1 raises the gavel (0 = resting on the block, the moment of the rap)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    with layer_alpha(c, a):
+        if block:
+            c.drawOval(skia.Rect.MakeXYWH(-130, 40, 260, 60), P(alpha(skia.ColorBLACK, .4), blur=14))
+            br = skia.Rect.MakeXYWH(-120, 10, 240, 60); c.drawRoundRect(br, 26, 26, P(shade(EP20_WOOD, -.1)))
+            c.drawOval(skia.Rect.MakeXYWH(-120, -10, 240, 50), P(shade(EP20_WOOD, .25))); c.drawOval(skia.Rect.MakeXYWH(-120, -10, 240, 50), P(hexc("#1a0c06"), stroke=5))
+        c.save(); c.translate(300, -60); c.rotate(48 * lift + 4)          # pivot at the hand end; head swings up/down
+        hr = skia.Rect.MakeXYWH(-300, -12, 300, 24); c.drawRoundRect(hr, 12, 12, P(hexc("#a0663a"))); c.drawRoundRect(hr, 12, 12, P(hexc("#1a0c06"), stroke=5))
+        hd = skia.Rect.MakeXYWH(-360, -40, 120, 110); c.drawRoundRect(hd, 22, 22, lin((-360, 0), (-240, 0), [hexc("#c88a52"), hexc("#7a4824")]))
+        for xx in (-335, -265): c.drawLine(xx, -40, xx, 70, P(hexc("#e8c070"), stroke=8))
+        c.drawRoundRect(hd, 22, 22, P(hexc("#1a0c06"), stroke=6))
+        c.restore()
+    c.restore()
+
+def ep20_tag(c, x, y, s, T, word="EXHIBIT 1", rot=-8, a=1.0, swing=1.0):
+    """Manila evidence tag on a string, gently swinging, with a stencil word."""
+    c.save(); c.translate(x, y); c.rotate(rot + 4 * swing * math.sin(T * 2.1)); c.scale(s, s)
+    with layer_alpha(c, a):
+        c.drawLine(0, -170, 0, -40, P(hexc("#e8e0c8"), stroke=4))
+        tg = _ep20p([(-200, -40), (180, -40), (230, 10), (230, 110), (-200, 110)])
+        c.drawPath(tg, P(alpha(skia.ColorBLACK, .4), blur=12)); c.drawPath(tg, lin((0, -40), (0, 110), [EP20_TAG, shade(EP20_TAG, -.15)]))
+        c.drawPath(tg, P(hexc("#3a2a14"), stroke=5)); c.drawCircle(190, 10, 13, P(hexc("#3a2a14"))); c.drawCircle(190, 10, 7, P(EP20_TAG))
+        text(c, word, 0, 60, 74, fill=hexc("#2a1a0a"), stroke=None, shadow=False)
+    c.restore()
+
+def _ep20p(pts):
+    p = skia.Path(); p.moveTo(*pts[0])
+    for q in pts[1:]: p.lineTo(*q)
+    p.close(); return p
+
+def ep20_stamp(c, x, y, s, T, t0, word="MYTH", rot=-12, a=1.0):
+    """Rubber-stamp ink mark: slams in big and settles (scale 2.2 -> 1), rough inky double border, slightly patchy ink."""
+    if T < t0: return
+    u = T - t0; sc = s * (1 + 1.2 * (1 - ease_out(clamp(u / .16)))) if u < .16 else s * (1 + .06 * math.exp(-u * 10) * math.sin(u * 40))
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc)
+    with layer_alpha(c, a * clamp(u / .06)):
+        f = font(200, "Bangers-Regular.ttf"); w = f.measureText(word) + 90; h = 230
+        r = skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h)
+        c.drawRoundRect(r, 30, 30, P(alpha(EP20_INK, .92), stroke=22)); c.drawRoundRect(r.makeInset(30, 30), 18, 18, P(alpha(EP20_INK, .9), stroke=8))
+        text(c, word, 0, 72, 200, fill=EP20_INK, stroke=None, shadow=False, name="Bangers-Regular.ttf")
+        R = rng(9)
+        for k in range(60):                                       # ink gaps (paper showing through)
+            c.drawCircle(R.uniform(-w / 2, w / 2), R.uniform(-h / 2, h / 2), R.uniform(2, 7), P(alpha(hexc("#f4ead2"), .55)))
+    c.restore()
+
+def ep20_file(c, x, y, s, T, open_=0.0, title="CASE FILE", a=1.0, rot=0.0, draw_page=None):
+    """Manila case folder; open_ 0..1 swings the cover up to show a page (draw_page(c) in folder-local coords, page 560x700 at 0,0 centre)."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    with layer_alpha(c, a):
+        back = skia.Rect.MakeXYWH(-320, -400, 640, 800)
+        c.drawRoundRect(back.makeOffset(10, 18), 20, 20, P(alpha(skia.ColorBLACK, .45), blur=20))
+        c.drawRoundRect(back, 20, 20, P(shade(EP20_TAG, -.12))); c.drawRoundRect(skia.Rect.MakeXYWH(-320, -440, 240, 60), 14, 14, P(shade(EP20_TAG, -.12)))
+        pg = skia.Rect.MakeXYWH(-280, -360, 560, 720); c.drawRect(pg, P(hexc("#fbf6ea")))
+        for k in range(10): c.drawLine(-240, -260 + k * 60, 240, -260 + k * 60, P(alpha(hexc("#9ab8d8"), .5), stroke=3))
+        if draw_page: draw_page(c)
+        if open_ < 1:
+            c.save(); c.translate(0, -400); c.scale(1, max(.02, math.cos(open_ * math.pi / 2)) * (1 if open_ < .999 else 0)); c.translate(0, 400)
+            fr = skia.Rect.MakeXYWH(-320, -400, 640, 800); c.drawRoundRect(fr, 20, 20, lin((0, -400), (0, 400), [EP20_TAG, shade(EP20_TAG, -.18)]))
+            c.drawRoundRect(fr, 20, 20, P(hexc("#3a2a14"), stroke=6)); text(c, title, 0, 0, 90, fill=hexc("#3a2a14"), stroke=None, shadow=False)
+            c.restore()
+        c.drawRoundRect(back, 20, 20, P(hexc("#3a2a14"), stroke=6))
+    c.restore()
+
+def ep20_fist(c, x, y, s, T, a=1.0, col=None):
+    """Simple clenched fist icon (side-on), skin tone with outline: knuckle bumps, thumb wrapped over."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    col = col or hexc("#f2c29a")
+    with layer_alpha(c, a):
+        wr = skia.Rect.MakeXYWH(-60, 60, 120, 120); c.drawRect(wr, P(shade(col, -.1))); c.drawRect(wr, P(EP20_OUT_P(), stroke=6))
+        palm = skia.Rect.MakeXYWH(-95, -80, 190, 160)
+        c.drawRoundRect(palm, 50, 50, rad((-30, -40), 200, [shade(col, .2), col, shade(col, -.25)])); c.drawRoundRect(palm, 50, 50, P(EP20_OUT_P(), stroke=7))
+        for k in range(4):
+            kx = -70 + k * 47; c.drawLine(kx + 23, -78, kx + 23, 0, P(alpha(EP20_OUT_P(), .6), stroke=4))
+            c.drawCircle(kx + 23, -70, 22, P(shade(col, .08))); c.drawCircle(kx + 23, -70, 22, P(EP20_OUT_P(), stroke=5))
+        th = skia.Rect.MakeXYWH(-90, 0, 150, 48); c.drawRoundRect(th, 24, 24, P(shade(col, .05))); c.drawRoundRect(th, 24, 24, P(EP20_OUT_P(), stroke=6))
+    c.restore()
+
+def EP20_OUT_P(): return hexc("#2a1410")
+
+def ep20_timer(c, x, y, r, T, frac, a=1.0, col=None):
+    """Simple pocket-timer ring: a filling arc for elapsed fraction + a tick hand."""
+    col = col or hexc("#7fe3ff")
+    with layer_alpha(c, a):
+        c.drawCircle(x, y, r + 14, P(hexc("#0b1522"))); c.drawCircle(x, y, r, P(alpha(hexc("#ffffff"), .12)))
+        c.drawArc(skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), -90, 360 * clamp(frac), False, P(col, stroke=r * .24, cap=skia.Paint.kButt_Cap))
+        an = math.radians(-90 + 360 * frac); c.drawLine(x, y, x + math.cos(an) * r * .8, y + math.sin(an) * r * .8, P(skia.ColorWHITE, stroke=8))
+        c.drawCircle(x, y, 12, P(skia.ColorWHITE)); c.drawCircle(x, y - r - 26, 18, P(hexc("#0b1522")))
