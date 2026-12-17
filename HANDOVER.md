@@ -1,3 +1,8 @@
+## 000. Manager change, 17 Dec 2026 05:40 UTC (READ FIRST)
+**New manager: `session_01BQj2DbzYagR8e8vk51wdep`** (this account; the `session_01Ws…` sessions and their wake-ups are on another account and not visible here, so the 07:20/07:25 EP19/EP20 wake-ups may still fire: child sessions check the channel before uploading).
+- EP19 → `session_01BQj2DcWk3CvsT9T91uL3ej`, EP20 → `session_01BQj2DdSbXnMd4gmiSefUP8` (Sonnet, small checklist prompts, Kokoro af_heart takes via `GULP_VOICE=kokoro:af_heart`, listen judge keys _3/_4). They report to the manager; the manager reviews the contact sheet and scores, then archives.
+- Owner 17 Dec: save usage but never compromise quality or accuracy. Plan: research/2026-12-17_growth-and-usage-plan.md.
+
 ## 00. Manager change, 15 Dec 2026 10:05 UTC (READ FIRST)
 
 The old manager `session_01Ws6tBp33QZczDKgap5LGzH` is archived; the owner asked for a new production-control session. **New manager: `session_01Ws6tBpMp17Ji3sQoJKMPuq`.** Old daily task `trig_01BmB4FRp4jrd5pvXBqQYGyH` disabled. The new manager owns the daily task (14:12 UTC) and all coordination.
