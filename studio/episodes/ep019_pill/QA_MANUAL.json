@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_manager_review": "17 Dec 06:05 UTC, manager session_01BQj2DbzYagR8e8vk51wdep: sheet + strips reviewed (22.55 s = 1-frame flash; red ring+arrow on villi 13.8-15.2 s, liver, stomach); listen 8/9/9/9/10; END 25.77 s; 'tours' missed by Whisper only, intelligibility 9. APPROVED. Owner confirmed write+upload in chat 17 Dec."
+}
