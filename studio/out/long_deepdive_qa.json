@@ -1,0 +1,92 @@
+{
+ "size_1920x1080": true,
+ "fps_30": true,
+ "frames_match": true,
+ "length_4_6_min": true,
+ "_end": 285.7667,
+ "loudness_-14": true,
+ "_lufs": -14.0,
+ "real_voice_not_temp": true,
+ "_takes": {
+  "ch0": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 8,
+   "pacing": 9,
+   "clipping_harshness": 10
+  },
+  "ch1": {
+   "voice_naturalness": 9,
+   "intelligibility": 9,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 9
+  },
+  "ch2": {
+   "voice_naturalness": 9.5,
+   "intelligibility": 9.8,
+   "expressiveness": 9.2,
+   "pacing": 9.5,
+   "clipping_harshness": 9.5
+  },
+  "ch3": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 9
+  },
+  "ch4": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 10
+  },
+  "ch5": {
+   "voice_naturalness": 9.0,
+   "intelligibility": 9.5,
+   "expressiveness": 8.5,
+   "pacing": 9.0,
+   "clipping_harshness": 9.0
+  },
+  "ch6": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 10
+  },
+  "ch7": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 10
+  }
+ },
+ "chapter_takes_nat>=8_all>=8": true,
+ "final_listen_all>=8": true,
+ "final_listen_naturalness>=8": true,
+ "_listen": {
+  "voice_naturalness": 8,
+  "intelligibility": 9,
+  "music_balance": 9,
+  "sfx_timing": 9,
+  "clipping_harshness": 9
+ },
+ "no_captions_flag": true,
+ "sources_md": true,
+ "upload_lint": true,
+ "thumbnail": true,
+ "unique_card": true,
+ "_unique_same": [],
+ "manual:frame0_mid_action_hook_<=5_words": true,
+ "manual:rehook_each_chapter": true,
+ "manual:no_narration_captions_labels_sparse": true,
+ "manual:two_sources_per_claim": true,
+ "manual:no_brands_or_copied": true,
+ "manual:new_character_or_prop": true,
+ "manual:contact_sheets_checked": true,
+ "pass": true
+}
