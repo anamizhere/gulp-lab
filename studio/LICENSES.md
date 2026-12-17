@@ -18,5 +18,6 @@ Everything visible is drawn by our code; everything audible is composed/synthesi
 | Gemini TTS output | narration voice | Gemini API Terms of Service | `gemini-3.8-flash-tts` prebuilt voices |
 | Gemini audio understanding | listen check (analysis only, creates nothing) | Gemini API Terms | — |
 | FFmpeg | encode/mux | LGPL/GPL (separate program) | Debian |
+| Gemini TTS output (EP18) | narration voice | Gemini API Terms of Service | `gemini-3.1-flash-tts-preview`, voice Laomedeia (script v3 take 1, 16 Dec) |
 
 Not used, ever: Gemini image/video/music models, Pixabay or any stock, downloaded music or SFX.
