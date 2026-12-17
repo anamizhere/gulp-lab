@@ -15,7 +15,7 @@ Smithsonian's National Zoo, why are flamingos pink?: https://nationalzoo.si.edu/
 National Geographic, flamingos: https://www.nationalgeographic.com/animals/birds/facts/flamingos
 Smithsonian magazine / National Zoo, raising flamingo chicks: https://www.smithsonianmag.com/blogs/national-zoo-conservation-biology-institute/2026/07/17/practical-tips-for-anyone-currently-raising-nine-flamingo-chicks-at-the-same-time/
 
-#shorts #flamingo #flamingos #animalfacts #birds #wildlife #nature
+#flamingo #flamingos #animalfacts #wildlife #shorts
 ```
 
 ## Tags

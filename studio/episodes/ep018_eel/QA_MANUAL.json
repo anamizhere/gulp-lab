@@ -1,0 +1,12 @@
+{
+ "frame0_mid_action_subject_60_80": true,
+ "hook_text_<=5_words_gone_2.5s": true,
+ "rehook_every_<=7s": true,
+ "twist": true,
+ "no_narration_captions_labels_safe_zones": true,
+ "two_sources_per_claim": true,
+ "no_brands_or_copied": true,
+ "format_differs_from_previous": true,
+ "new_character_or_prop": true,
+ "_notes": "Checked 17 Dec on the final contact sheet (12 stills, 0-28.2 s) against the final timeline (Gemini v3 take 1, END 30.1 s). Frame 0: X-ray dark sleeper pushed in (fills the frame width), glowing eel tail already wriggling out of the gill. Hook 'EATEN... THEN ESCAPED?' (3 words, y 360/510) fades 2.0-2.3 s. Re-hooks (gaps <6 s): ~3.8 rewind to river, ~7.2 GULP!, ~8.5 X-ray monitor, ~10.5 STEP 1 route, ~13 TAIL FIRST, ~15.5 STEP 2 + red X on mouth EXIT, ~18.5 twist GILLS! (~62%) with green EXIT, red ring + arrow, ~21 FREE + stopwatch, ~23.5 GULP? sting payoff, ~25 32 -> 9/32 ESCAPED, loop at 'But watch this one'. CAPTIONS=False; on-screen English only hook, GULP!, X-RAY, STEP 1/2, TAIL FIRST, EXIT, GILLS!, FREE!, 1 MIN, GULP?, 32, 9/32, ESCAPED. GULP-CAM tag at y>=196; nothing important below y 1500; right-edge items (stopwatch, mouth EXIT) are above y 900; no overlaps seen. Every claim has 2 sources in SOURCES.md (Current Biology 2024 via EurekAlert + Smithsonian). Original characters; generic EXIT sign, no brands; title wording differs from competing Shorts. Format heist/escape vs EP17 mystery object; card differs in every field. New: Japanese eel, dark sleeper with X-ray cut-away, X-ray monitor, EXIT sign, stopwatch, 9/32 tally."
+}

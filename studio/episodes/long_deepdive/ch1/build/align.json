@@ -48,9 +48,9 @@
   "coverage": 1.0
  },
  "P9": {
-  "text": "Too late. Head back, fish goes in headfirst, and gulp. No chewing at all.",
-  "heard": "too late head back fish goes in and gulp no chewing at all",
+  "text": "Too late. Head back, fish goes in head first, and gulp. No chewing at all.",
+  "heard": "too late head back fish goes in head first and gulp no chewing at all",
   "match": true,
-  "coverage": 0.93
+  "coverage": 1.0
  }
 }

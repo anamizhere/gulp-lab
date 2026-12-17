@@ -1,0 +1,24 @@
+[
+ {
+  "take": 0,
+  "model": "reused",
+  "dur": 39.6,
+  "coverage": 1.0,
+  "extra_words": 0,
+  "scores": {
+   "voice_naturalness": 9,
+   "intelligibility": 10,
+   "expressiveness": 9,
+   "pacing": 9,
+   "clipping_harshness": 9
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [
+   {
+    "t": 25.5,
+    "issue": "Slightly abrupt pause before 'Because' creating a minor break in narrative flow."
+   }
+  ],
+  "score": 18.2
+ }
+]

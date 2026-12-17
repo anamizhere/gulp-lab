@@ -20,7 +20,7 @@ CHAPTERS = [
   ("P6", "So before it can swallow, it has to drain.", "Explaining, calm."),
   ("P7", "It tips its bill down and lets the water pour out.", "Gentle, slow."),
   ("P8", "And that's when a gull lands right on its head, hoping to steal the fish.", "Amused disbelief."),
-  ("P9", "Too late. Head back, fish goes in headfirst, and gulp. No chewing at all.", "Satisfied, soft 'gulp'."),
+  ("P9", "Too late. Head back, fish goes in head first, and gulp. No chewing at all.", "Satisfied, soft 'gulp'."),
  ]),
  ("ch2", "THE EYEBALL", "2", [
   ("F1", "Exhibit two. A frog, a cricket, and a very fast tongue.", "Curious, inviting."),
@@ -47,12 +47,12 @@ CHAPTERS = [
  ("ch4", "30,000", "4", [
   ("A1", "Exhibit four. The giant anteater, with no teeth at all.", "Warm, amused."),
   ("A2", "Its nose finds ants with a sense of smell about forty times stronger than ours.", "Impressed."),
-  ("A3", "Then out comes the tongue: about two feet long, and coated in sticky spit.", "Playful."),
+  ("A3", "Then out comes the tongue. It's about two feet long, and it's coated in sticky spit.", "Playful."),
   ("A4", "In and out, up to a hundred and fifty times a minute.", "A light, quick rhythm."),
   ("A5", "But the ants bite back. So it feeds for only about a minute at each nest.", "Sympathetic, a small laugh."),
   ("A6", "Then it walks away, and leaves the nest standing.", "Gentle."),
   ("A7", "Nest after nest, that adds up to about thirty thousand insects a day.", "Building to the number."),
-  ("A8", "With no teeth, who does the chewing? A muscular stomach grinds them up.", "Question, then the answer, warm."),
+  ("A8", "So who does the chewing? Its stomach! A strong, muscular stomach grinds them up.", "Question, then the answer, warm."),
   ("A9", "Thirty thousand ants a day, and not a single tooth.", "Smiling sign-off."),
  ]),
  ("ch5", "THE BALLOON", "5", [
@@ -105,3 +105,12 @@ UNIQUE = dict(format="Long-form museum night tour: 6 exhibits as chapters (16:9)
               signature_sfx="marble footsteps echoing in a big hall + glass display-case chime + celesta GULP sting",
               structure="cold open inside a glass case -> pull out to the hall -> title -> 6 x (footsteps, brass plaque, push into the glass, exhibit) -> outro roll call + question",
               new_chars="museum hall, display case with living miniatures, brass plaque, flashlight, lab mouse, blood vial, jungle floor, heat meter, stopwatch, gallon jug, seawater canal X-ray, scent ribbons, altitude bracket, saliva strands")
+
+# per-chapter extra direction (retakes 16 Dec: the judge heard synthetic prosody on numbers/science phrases)
+EXTRA_NOTES = {
+ "ch4": "Say the numbers and body words lightly, the way you'd tell a friend over coffee: 'about two feet long' is a smiling aside, 'a strong, muscular stomach grinds them up' is relaxed and amused, never announced. Let pitch fall naturally at sentence ends.",
+ "ch6": "Numbers are casual and warm, not presented: 'about forty times faster' and 'forty percent bigger' carry genuine surprise, like you still can't quite believe it. Keep sentence melodies varied and loose.",
+}
+
+# flat line list (for build.py listen/qa tools); the chapters above are the source
+LINES = [l for c in CHAPTERS for l in c[3]]

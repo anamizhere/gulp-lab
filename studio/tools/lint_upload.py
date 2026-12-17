@@ -24,7 +24,7 @@ def check(path):
     desc = desc.group(1) if desc else s.get("description", "")
     if "<" in desc or ">" in desc: errs.append("angle bracket in description (YouTube rejects)")
     tags_h = re.findall(r"#\w+", desc)
-    if not 6 <= len(tags_h) <= 8: errs.append(f"{len(tags_h)} hashtags (want 6-8)")
+    if not 3 <= len(tags_h) <= 5: errs.append(f"{len(tags_h)} hashtags (want 3-5)")
     long_form = os.path.basename(path).startswith("long_")
     if long_form:   # LONG videos: no #shorts; YouTube chapters (first 0:00, >=3 chapters, each >=10 s, ascending)
         if "#shorts" in [h.lower() for h in tags_h]: errs.append("#shorts on a long video")

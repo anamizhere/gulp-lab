@@ -2,7 +2,7 @@
 (marble footsteps in a big hall, glass-case chime), a new GULP sting played at every exhibit's payoff, SFX synced to words."""
 import re, numpy as np
 from engine import music as M, sfx as S
-VO_DB, MUSIC_DB, DUCK_DB = 0.0, 1.0, 9.0
+VO_DB, MUSIC_DB, DUCK_DB = 0.0, 0.0, 9.0
 PEAK_CEIL_DB = -1.5
 SR = 48000
 
@@ -147,8 +147,8 @@ def cues(TL):
     add(wf("P1", "sixty"), "marker", -15, .3, d=.4); add(wf("P1", "fish"), "marker", -15, .2, d=.35)
     for i in range(2): add(L["P1"] + .5 + i * 1.6, "gull", -24, .6, seed=13 + i)
     add(L["P2"] - .05, "whoosh", -7, 0, d=1.6, up=False)
-    add(L["P3"] - .15, "splash", -6); add(L["P3"], "xray", -9, 0, d=.8); add(wf("P3", "sacs"), "inflate", -14) if "inflate" in S.LIB else None
-    add(L["P4"] - .05, "splash", -5, -.2, seed=4); add(L["P4"] + .1, "pop", -12, .5, f=760)
+    add(L["P3"] - .15, "splash", -11); add(L["P3"], "xray", -9, 0, d=.8); add(wf("P3", "sacs"), "inflate", -14) if "inflate" in S.LIB else None
+    add(L["P4"] - .05, "splash", -10, -.2, seed=4); add(L["P4"] + .1, "pop", -12, .5, f=760)
     th = wf("P5", "three", 0)
     for i in range(3): add(th + i * .25, "glug", -14, .3, n=2)
     add(th + .4, "pop", -10, .4, f=640); add(wf("P5", "stomach"), "pop", -12, .4, f=480)
@@ -204,7 +204,7 @@ def cues(TL):
     # ch6 python
     for i in range(3): add(L["Y1"] + .4 + i * .9, "glide", -18, -.4 + .4 * i, d=.9)
     add(wf("Y1", "new"), "sparkle", -14, -.4, n=6)
-    add(wf("Y2", "whole"), "slurp", -10, 0, d=.8); add(wf("Y2", "months"), "ticktock", -14, .4) if "ticktock" in S.LIB else None
+    add(wf("Y2", "whole") + .35, "slurp", -16, 0, d=.6); add(wf("Y2", "months"), "ticktock", -14, .4) if "ticktock" in S.LIB else None
     add(wf("Y4", "shoots") - .1, "whoosh", -10, .3, d=.8); add(wf("Y4", "forty"), "slam", -8); add(wf("Y4", "forty"), "pop", -10, .3, f=640)
     add(L["Y5"] - .05, "xray", -7, 0, d=.9)
     for i in range(4): add(wf("Y5", "heart") + i * .9, "ep16_heartpump", -9, 0, n=2, big=1.0 + .1 * i)

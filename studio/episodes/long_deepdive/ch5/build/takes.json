@@ -1,0 +1,19 @@
+[
+ {
+  "take": 0,
+  "model": "reused",
+  "dur": 44.23,
+  "coverage": 1.0,
+  "extra_words": 0,
+  "scores": {
+   "voice_naturalness": 9.0,
+   "intelligibility": 9.5,
+   "expressiveness": 8.5,
+   "pacing": 9.0,
+   "clipping_harshness": 9.0
+  },
+  "judge": "gemini-3.5-flash",
+  "problems": [],
+  "score": 17.75
+ }
+]

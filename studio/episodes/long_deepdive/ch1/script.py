@@ -5,10 +5,10 @@ _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 TITLE = _m.TITLE
 LINES = [l for c in _m.CHAPTERS if c[0] == 'ch1' for l in c[3]]
 PERSONA, SCENE = _m.PERSONA, _m.SCENE
-NOTES = _m.NOTES + "\nThis is chapter 1, exhibit 'THE NET' of a five-minute tour; read just this part, as one continuous natural stretch."
+NOTES = _m.NOTES + "\nThis is chapter 1, exhibit 'THE NET' of a five-minute tour; read just this part, as one continuous natural stretch." + ("\n" + getattr(_m, "EXTRA_NOTES", {}).get('ch1', ""))
 TAGS = {lid: note.rstrip(".") for lid, _, note in LINES}
-MUST_SAY = {'P1': ['exhibit', 'pelican'], 'P2': ['folds', 'wings'], 'P3': ['cushion', 'under'], 'P4': ['seawater', 'splash'], 'P5': ['gallons', 'stomach'], 'P6': ['swallow', 'before'], 'P7': ['water', 'tips'], 'P8': ['hoping', 'thats'], 'P9': ['headfirst', 'chewing']}
+MUST_SAY = {'P1': ['exhibit', 'pelican'], 'P2': ['folds', 'wings'], 'P3': ['cushion', 'under'], 'P4': ['seawater', 'splash'], 'P5': ['gallons', 'stomach'], 'P6': ['swallow', 'before'], 'P7': ['water', 'tips'], 'P8': ['hoping', 'thats'], 'P9': ['chewing', 'first']}
 WHOLE_VO = True
-TAKE_LEN = (32.4, 49.2)
+TAKE_LEN = (32.8, 49.6)
 TAKE_MAX_PAUSE = 0.40
 JUDGE_CONTEXT = "narration for chapter 1, exhibit 'THE NET' of a 5-minute YouTube nature documentary, 'Animals That Swallow the Impossible'"

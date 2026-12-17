@@ -12,8 +12,8 @@
   "coverage": 1.0
  },
  "A3": {
-  "text": "Then out comes the tongue: about two feet long, and coated in sticky spit.",
-  "heard": "then out comes the tongue about two feet long and coated in sticky spit",
+  "text": "Then out comes the tongue. It's about two feet long, and it's coated in sticky spit.",
+  "heard": "then out comes the tongue its about two feet long and its coated in sticky spit",
   "match": true,
   "coverage": 1.0
  },
@@ -42,8 +42,8 @@
   "coverage": 1.0
  },
  "A8": {
-  "text": "With no teeth, who does the chewing? A muscular stomach grinds them up.",
-  "heard": "with no teeth who does the chewing a muscular stomach grinds them up",
+  "text": "So who does the chewing? Its stomach! A strong, muscular stomach grinds them up.",
+  "heard": "so who does the chewing its stomach a strong muscular stomach grinds them up",
   "match": true,
   "coverage": 1.0
  },

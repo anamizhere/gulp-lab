@@ -8,3 +8,4 @@ studio/episodes/*/build/
 *.pt
 *.onnx
 .env
+vendor/
