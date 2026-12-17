@@ -19,3 +19,5 @@
 - 8 Dec 2026: owner delegates playlist choice to the production session. Rule: animal episodes and plant episodes that catch an animal (e.g. EP08 flytrap) → `Animals That Gulp 🐾`; body episodes → `Inside Your Body 🫁`. Create `Plants & Nature That Gulp 🌿` only once ≥2 plant/nature episodes exist (then add both); no single-video playlists.
 - 9 Dec 2026: owner provides Gemini keys from separate accounts (`GEMINI_API_KEY_2`, `_3`, `_4`) and asks to use all of them. **One key per episode session**, assigned in the session's prompt; run every Gemini call with `GULP_KEY=<that var name>` (e.g. `GULP_KEY=GEMINI_API_KEY_3 python studio/build.py ep009 takes 4`). Stay within that key's own limits (≤10 TTS requests per model per day, shared by at most 2 sessions at 5 each); never rotate keys to retry after a 429: wait or slip. Every Short gets a fresh session.
 
+
+- 17 Dec 2026, owner (PERMANENT): archive every session that has completed its job; keep working on pending episodes and archive each when done; when all pending work is finished, stop until the owner asks to resume.
