@@ -1,3 +1,8 @@
+## 00000. Manager change, 21 Dec 2026 06:15 UTC (READ FIRST)
+**Manager: `session_01BQj2DfKXBm6L9qE1mGMmYF`** (env `env_01VJYzgU2cUfUDjb9YXstYJZ`: no YT/Gemini credentials; child sessions that touch YouTube must run in `env_01JMrLmzfU5y4NA1eNyv1XwU`).
+- Sources job `session_01BQj2DfWaSgG2waV1mFzWyN` **failed 2 min in on the 5-hour usage limit** (01:10 UTC) at 161k tokens. It only read the 7 descriptions and fetched source pages: no YouTube writes, no commits, no branch pushed. **Archived** 06:12; job NOT done.
+- Plan: one wake-up 11:10 UTC (after EconFable's 11:03 check). If fewer than 2 production sessions are busy across all channels, start a FRESH Sonnet session in env_01JMr… to redo the sources job (snapshot first, snippet-only edits, report file research/compliance/2026-12-21_old_video_sources.md). Then the lighting test (step 2 below) if capacity allows.
+
 ## 0000. HANDOVER, 21 Dec 2026 ~06:15 UTC (READ FIRST; manager session_01BQj2DbzYagR8e8vk51wdep stopped near its context limit)
 - **Branches:** work on `main` (owner-approved). The old manager branch is `claude/focused-ritchie-akppkh`. Rules are in CLAUDE.md (§0b, §15 usage rules, §4 lighting), plus docs/YT_COMPLIANCE.md and docs/STATUS.md.
 - **Calendar (all scheduled + API-verified, private + publishAt 14:00 UTC):**
