@@ -1,3 +1,39 @@
+## 0000. HANDOVER, 21 Dec 2026 ~06:15 UTC (READ FIRST; manager session_01BQj2DbzYagR8e8vk51wdep stopped near its context limit)
+- **Branches:** work on `main` (owner-approved). The old manager branch is `claude/focused-ritchie-akppkh`. Rules are in CLAUDE.md (§0b, §15 usage rules, §4 lighting), plus docs/YT_COMPLIANCE.md and docs/STATUS.md.
+- **Calendar (all scheduled + API-verified, private + publishAt 14:00 UTC):**
+
+| Slot | Ep | Id |
+|---|---|---|
+| 22 Dec | EP10 | MMgH1kxG658 |
+| 24 Dec | EP11 | 1p1pxueeqqQ |
+| 26 Dec | EP12 | wgwKbDh4QrE |
+| 29 Dec | EP13 | TvZb4hiG62I |
+| 31 Dec | EP14 | XxKCRUPqBK4 |
+| 2 Jan | EP15 | 2j9etGkyZTI |
+| 3 Jan | LONG | 8tOt1IdaEuQ |
+| 5 Jan | EP16 | VL2Bi-QUjKc |
+| 7 Jan | EP17 | vZUxPt0HEKw |
+| 9 Jan | EP18 | fHwbKxr7fQ0 |
+| 12 Jan | EP19 | IA63RwiDJ0E |
+| 14 Jan | EP20 | er2T9uTUtb0 |
+
+  EP06–EP09 are public.
+- **Open job:** `session_01BQj2DfWaSgG2waV1mFzWyN` (Sonnet) is adding 2 reputable sources (+ "not medical advice"; on the 3 cardiac videos also "call your local emergency number") to 7 old public videos: IJK6iFOkOn0, J1Dr8hPKiVE, BPCb3Zw9MpM, V8LbLF0wikY, nn8fi_5P-1A, jHs-0TClrZg, GRbyz_GU0RQ. It reports to the old manager id. **Check:** research/compliance/2026-12-21_old_video_sources.md and the descriptions via the API. Spot-check that the sources really support the claims, pass any "claim not supported" items to the owner, then archive the session.
+- **Done 17–21 Dec:**
+  - EP19/EP20 voiced (Kokoro af_heart) + scheduled.
+  - Thumbnail/title experiment on all 14 scheduled videos (research/thumbnails/EXPERIMENT.md).
+  - CLAUDE.md shrunk.
+  - YouTube compliance audit (docs/YT_COMPLIANCE.md): altered content = Yes on 3 photoreal AI videos; transparency line + not-medical-advice added.
+  - Tool evaluation (docs/TOOLS_EVAL_2026-12-21.md).
+- **Owner's open calls:** whether the owner's 2 AI videos (SckyD6d9Y8U, 6e2CrzrDnb4) need altered content = Yes (only if any scene looks photoreal).
+- **Next steps:**
+  1. Finish the sources job above.
+  2. In the 11:00–16:00 UTC block only: test the explainer-video lighting recipe on ONE GULP-CAM shot + one character sheet (before/after contact sheet). Don't touch scheduled videos. Characters need a visible upgrade (owner unhappy).
+  3. Then look at cinetic (MIT, skia-python) motion/type code for labels/transitions.
+  4. Hold on EP21+ until the owner says resume.
+  5. Analytics: compare thumbnail formats at each video's 7-day mark (§12) and write the winners into CLAUDE.md §10.11.
+  6. Monthly hygiene per docs/YT_COMPLIANCE.md.
+
 ## 000. Manager change, 17 Dec 2026 05:40 UTC (READ FIRST)
 **New manager: `session_01BQj2DbzYagR8e8vk51wdep`** (this account; the `session_01Ws…` sessions and their wake-ups are on another account and not visible here, so the 07:20/07:25 EP19/EP20 wake-ups may still fire: child sessions check the channel before uploading).
 - 17 Dec 07:30: **Thumbnail/title experiment applied to all 14 scheduled videos** (owner request; each a different format from research/thumbnails/100_formats_reference.webp; manager reviewed every sheet, fixes on EP08/09/11/13/14/15/18). Log: research/thumbnails/EXPERIMENT.md, TITLE_RESEARCH.md. **Next:** at each video's 7-day stats, compare views / CTR / stayed by format and write the winners into CLAUDE.md §10 step 11. vidIQ + TubeLab balances are 0.

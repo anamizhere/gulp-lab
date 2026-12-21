@@ -22,3 +22,4 @@
 
 - 17 Dec 2026, owner (PERMANENT): archive every session that has completed its job; keep working on pending episodes and archive each when done; when all pending work is finished, stop until the owner asks to resume.
 - 21 Dec 2026, owner: check YT-Channel-Saver (MIT) and strictly follow YouTube compliance/policy → docs/YT_COMPLIANCE.md, a CLAUDE.md §11 item; audit done the same day.
+- 21 Dec 2026, owner (via another chat, Allowed): use only explainer-video's lighting recipe in the Skia engine (test one shot, don't touch scheduled videos); usage rules 1–7 → CLAUDE.md §15; tool evaluation → docs/TOOLS_EVAL_2026-12-21.md.

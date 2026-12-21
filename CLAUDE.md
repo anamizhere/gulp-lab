@@ -92,6 +92,7 @@ The live table is `docs/STATUS.md`. "Update §0" means update that file. Schedul
   - 3–5 sub-frame motion blur only in fast shots.
 - **Camera:** push-ins, whip-pans with blur, match cuts into GULP-CAM. Never draw the subject small.
 - **Backgrounds:** dark and saturated, a new palette each scene, vignette on every shot.
+- **Inside-body / cutaway lighting (owner 21 Dec, from explainer-video MIT styles bio-cellular-micro + organ-physiology-anim; recipe only, see docs/TOOLS_EVAL_2026-12-21.md):** warm key light from the upper-left; cool back/rim light; warm lower bounce; directional contact shadows; broad highlights on big soft organs, tight ones on small wet parts; background with a soft bright centre and coloured depth falloff. Use it on GULP-CAM and on characters. Test one shot before using it in an episode.
 - **Text:**
   - Lilita One / Bangers (OFL), thick dark stroke;
   - `pop()` overshoot; impacts get `shake()` + white `flash()`;
@@ -190,6 +191,14 @@ The live table is `docs/STATUS.md`. "Update §0" means update that file. Schedul
 - **Never commit:** keys, model files, SoundFonts or MP4s.
 
 ## 15. Working style and saving usage (quality is never traded)
+- **Owner 21 Dec usage rules (binding, never cut quality):**
+  1. At most 2 production sessions at once across all 5 of the owner's channels. Gulp Lab's production block is 11:00–16:00 UTC (shared with EconFable). Outside it: only background renders, scheduled uploads and one daily check.
+  2. One fresh Sonnet session per video, archived once scheduled. Restart any session (the manager too) with a HANDOVER once it passes ~150k tokens.
+  3. Quality gate on the script + a rough animatic before the full render.
+  4. Read little (grep, line ranges). Frames only as one contact sheet, at most twice per video.
+  5. Background renders, one wait, no polling. Re-render only what changed.
+  6. Sonnet for routine chores.
+  7. At most one scheduled wake-up a day. New rules go in CLAUDE.md.
 - One episode per session; state in git; commit + push after each milestone (session branch + `main`, owner-approved).
 - Read with `grep`/`sed -n`; short tool output; batch calls.
 - Renders in the background; wait for the notice, never poll or sleep.
