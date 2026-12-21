@@ -1,0 +1,75 @@
+{
+ "kind": "youtube#video",
+ "etag": "gH0byxcWuwpWZzXqDTf-XDJ_1l8",
+ "id": "fHwbKxr7fQ0",
+ "snippet": {
+  "publishedAt": "2026-12-17T02:12:19Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "This Eel Escapes Through a Fish's Gills! \ud83d\ude2e",
+  "description": "How do eels escape from a fish's stomach? \ud83d\ude2e Scientists filmed young Japanese eels on X-ray video after a predatory fish (the dark sleeper) swallowed them: the eel turns around, crawls back up tail first, and pushes out through the fish's gill. Out of 32 swallowed eels, 9 escaped, in about a minute on average.\n\nSources:\nHasegawa et al. 2024, Current Biology: https://doi.org/10.1016/j.cub.2024.07.023\nEurekAlert (Cell Press news release): https://www.eurekalert.org/news-releases/1056826\nSmithsonian Magazine: https://www.smithsonianmag.com/smart-news/watch-eels-make-a-great-escape-from-a-fishs-stomach-after-being-swallowed-alive-180985055/\n\n#eel #fishfacts #animalfacts #wildlife #shorts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/fHwbKxr7fQ0/default.jpg?sqp=CLz2odkG&rs=AOn4CLDaygfV6mrdHg9WKZrp4PzFO4wWKw",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/fHwbKxr7fQ0/mqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLClrugvGpaXp_gAhpfjFwD_o7lGOg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/fHwbKxr7fQ0/hqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLD3NRUqkJ2X-J7Ro7wAy3HUmAu26A",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/fHwbKxr7fQ0/sddefault.jpg?sqp=CLz2odkG&rs=AOn4CLAQtDD7H7xwyv1HtyP4LNwbI-LYRQ",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/fHwbKxr7fQ0/maxresdefault.jpg?sqp=CLz2odkG&rs=AOn4CLC5Olvqo1FIq525wlVzAABz3sIUkg",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/fHwbKxr7fQ0/sardefault.jpg?sqp=CLz2odkG&rs=AOn4CLDMRVMrHxToy7iRbTveBcsF-KDfrQ",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "animal facts",
+   "dark sleeper fish",
+   "eal escape",
+   "eel escape predator",
+   "eel escapes fish stomach",
+   "eel escapes through gills",
+   "eel x-ray video",
+   "fish facts",
+   "gulp lab",
+   "how do eels escape a fish stomach",
+   "japanese eel escape"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "This Eel Escapes Through a Fish's Gills! \ud83d\ude2e",
+   "description": "How do eels escape from a fish's stomach? \ud83d\ude2e Scientists filmed young Japanese eels on X-ray video after a predatory fish (the dark sleeper) swallowed them: the eel turns around, crawls back up tail first, and pushes out through the fish's gill. Out of 32 swallowed eels, 9 escaped, in about a minute on average.\n\nSources:\nHasegawa et al. 2024, Current Biology: https://doi.org/10.1016/j.cub.2024.07.023\nEurekAlert (Cell Press news release): https://www.eurekalert.org/news-releases/1056826\nSmithsonian Magazine: https://www.smithsonianmag.com/smart-news/watch-eels-make-a-great-escape-from-a-fishs-stomach-after-being-swallowed-alive-180985055/\n\n#eel #fishfacts #animalfacts #wildlife #shorts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-09T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

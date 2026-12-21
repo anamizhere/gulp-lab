@@ -1,0 +1,74 @@
+{
+ "kind": "youtube#video",
+ "etag": "SiJ_p4wt5B58PbpDTjXCW5KfEb4",
+ "id": "TvZb4hiG62I",
+ "snippet": {
+  "publishedAt": "2026-12-15T15:02:24Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "Why Food Goes Down the Wrong Pipe \ud83d\ude35",
+  "description": "What happens when you swallow? \ud83d\ude35 Air and food share one passage in your throat, and a little flap called the epiglottis covers your airway every time you swallow while your breathing pauses for a moment. Laugh or talk mid-bite and it can be a beat too late, so your cough reflex fires the crumb right back out.\n\nSources:\nCleveland Clinic, the epiglottis: https://my.clevelandclinic.org/health/body/24278-epiglottis\nMerck Manual, the throat (epiglottis and cough reflex): https://www.merckmanuals.com/home/ear,-nose,-and-throat-disorders/biology-of-the-ears,-nose,-and-throat/throat\nCleveland Clinic, when something goes down the wrong pipe: https://health.clevelandclinic.org/whats-going-on-when-something-goes-down-the-wrong-pipe\nIndiana University (A Moment of Science), down the wrong tube: https://indianapublicmedia.org/amomentofscience/down-the-wrong-tube/\nMartin-Harris 2008, the breathing pause during swallowing: https://pmc.ncbi.nlm.nih.gov/articles/PMC3408079/\n\n#epiglottis #swallowing #humanbody #anatomy #shorts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/TvZb4hiG62I/default.jpg?sqp=CLz2odkG&rs=AOn4CLA1KhzcFnrnmEd9BVBmY7cG2IH5pg",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/TvZb4hiG62I/mqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLBhg7iTnREbUSgB7QvwdiA5wG9DPg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/TvZb4hiG62I/hqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLBoxgHuj-zCAjKt2haEI6HwewfntA",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/TvZb4hiG62I/sddefault.jpg?sqp=CLz2odkG&rs=AOn4CLBTrSbNfVqMs-Gs0E_LplWN1MJDJQ",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/TvZb4hiG62I/maxresdefault.jpg?sqp=CLz2odkG&rs=AOn4CLDTUATmlmWhGWT1P_sbQuMXz-zxWw",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/TvZb4hiG62I/sardefault.jpg?sqp=CLz2odkG&rs=AOn4CLApt_sflLR8yPc0XpXMwTue0LqHNQ",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "anatomy animation",
+   "cough reflex",
+   "epiglotis",
+   "epiglottis",
+   "gulp lab",
+   "how swallowing works",
+   "human body facts",
+   "what happens when you swallow",
+   "why does food go down the wrong pipe",
+   "wrong pipe"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Why Food Goes Down the Wrong Pipe \ud83d\ude35",
+   "description": "What happens when you swallow? \ud83d\ude35 Air and food share one passage in your throat, and a little flap called the epiglottis covers your airway every time you swallow while your breathing pauses for a moment. Laugh or talk mid-bite and it can be a beat too late, so your cough reflex fires the crumb right back out.\n\nSources:\nCleveland Clinic, the epiglottis: https://my.clevelandclinic.org/health/body/24278-epiglottis\nMerck Manual, the throat (epiglottis and cough reflex): https://www.merckmanuals.com/home/ear,-nose,-and-throat-disorders/biology-of-the-ears,-nose,-and-throat/throat\nCleveland Clinic, when something goes down the wrong pipe: https://health.clevelandclinic.org/whats-going-on-when-something-goes-down-the-wrong-pipe\nIndiana University (A Moment of Science), down the wrong tube: https://indianapublicmedia.org/amomentofscience/down-the-wrong-tube/\nMartin-Harris 2008, the breathing pause during swallowing: https://pmc.ncbi.nlm.nih.gov/articles/PMC3408079/\n\n#epiglottis #swallowing #humanbody #anatomy #shorts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-29T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "youtube#video",
+ "etag": "oNcgFoxmGNdPP_id1cbnFYeHYbo",
+ "id": "GRbyz_GU0RQ",
+ "snippet": {
+  "publishedAt": "2026-12-03T16:12:49Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "Vinegar Turned This Egg Into Rubber! \ud83e\udd5a\u2728",
+  "description": "This egg should have shattered\u2014so why did it bounce like a rubber ball? \ud83e\udd5a\ud83e\uddea\n\nWhen you soak a raw egg in vinegar over time, the acetic acid reacts with the calcium carbonate in the eggshell, producing tiny carbon dioxide bubbles until the entire shell dissolves. What's left behind is the flexible, semi-permeable membrane holding the glowing yolk inside!\n\n\u26a0\ufe0f Safety note: Raw eggs used in vinegar experiments are for science only\u2014do not eat them.\n\nSubscribe to GulpLab for more bite-sized food science! \ud83d\udd2c\u2728\n\n#shorts #science #foodscience #experiment #gulplab #chemistry #animation",
+  "thumbnails": {
+   "default": {
+    "url": "https://i.ytimg.com/vi/GRbyz_GU0RQ/default.jpg",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i.ytimg.com/vi/GRbyz_GU0RQ/mqdefault.jpg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i.ytimg.com/vi/GRbyz_GU0RQ/hqdefault.jpg",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i.ytimg.com/vi/GRbyz_GU0RQ/sddefault.jpg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i.ytimg.com/vi/GRbyz_GU0RQ/maxresdefault.jpg",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "bouncing egg",
+   "egg in vinegar",
+   "rubber egg experiment",
+   "naked egg",
+   "food science",
+   "science shorts",
+   "chemistry experiment",
+   "vinegar egg reaction",
+   "gulplab",
+   "3d animation shorts",
+   "viral science",
+   "fun science facts",
+   "animated science",
+   "kitchen science"
+  ],
+  "categoryId": "28",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Vinegar Turned This Egg Into Rubber! \ud83e\udd5a\u2728",
+   "description": "This egg should have shattered\u2014so why did it bounce like a rubber ball? \ud83e\udd5a\ud83e\uddea\n\nWhen you soak a raw egg in vinegar over time, the acetic acid reacts with the calcium carbonate in the eggshell, producing tiny carbon dioxide bubbles until the entire shell dissolves. What's left behind is the flexible, semi-permeable membrane holding the glowing yolk inside!\n\n\u26a0\ufe0f Safety note: Raw eggs used in vinegar experiments are for science only\u2014do not eat them.\n\nSubscribe to GulpLab for more bite-sized food science! \ud83d\udd2c\u2728\n\n#shorts #science #foodscience #experiment #gulplab #chemistry #animation"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "public",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

@@ -2,7 +2,7 @@
 
 YouTube Shorts channel **Gulp Lab** (`@gulplab`). New manager session: read `HANDOVER.md` (top section only) first.
 **Every episode delivers:** a finished MP4, a thumbnail PNG, `out/<ep>_upload.md` and `SOURCES.md`.
-**Read only when needed:** `docs/STATUS.md` (episode table, slots, ids), `docs/DECISIONS.md` (dated owner decisions), `docs/RESEARCH.md` (§16 full), `docs/TOOLCHAIN.md` (§17 full), `audit/` (background).
+**Read before every upload:** `docs/YT_COMPLIANCE.md`. **Read only when needed:** `docs/STATUS.md` (episode table, slots, ids), `docs/DECISIONS.md` (dated owner decisions), `docs/RESEARCH.md` (§16 full), `docs/TOOLCHAIN.md` (§17 full), `audit/` (background).
 
 **Absolute rules:**
 - Everything visible is drawn by our code.
@@ -152,6 +152,7 @@ The live table is `docs/STATUS.md`. "Update §0" means update that file. Schedul
 14. Upload/schedule per §0b, update docs/STATUS.md and TOPICS.md.
 
 ## 11. Definition of done
+- [ ] **YouTube compliance checklist passed** (`docs/YT_COMPLIANCE.md`, owner 21 Dec: strictly follow): transparency line + sources in the description, altered content set truthfully, "not medical advice" on body topics.
 - [ ] Specs: length, fps, loudness.
 - [ ] Frame 0 mid-action, subject at 60–80%, ≤5 hook words.
 - [ ] Line 1 ≤9 words.

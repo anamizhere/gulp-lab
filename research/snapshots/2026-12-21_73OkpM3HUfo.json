@@ -1,0 +1,73 @@
+{
+ "kind": "youtube#video",
+ "etag": "rOVksYfDd_aUfDxSkjB-85ysiq0",
+ "id": "73OkpM3HUfo",
+ "snippet": {
+  "publishedAt": "2026-12-02T13:28:56Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "What Happens to Your Brain at 3 AM",
+  "description": "Still scrolling at 3:00 AM? Scientists found that in sleep-deprived mice, the brain's maintenance cells\u2014called astrocytes\u2014start clearing away more pieces of neural connections, while immune cells (microglia) kick into overdrive.\n\nDoes that mean your brain is literally eating itself? Not exactly\u2014researchers haven't confirmed the exact same effect in humans yet. Still, your brain definitely needs sleep.\n\n#shorts #neuroscience #sleepdeprivation #brainfacts #science #gulplab",
+  "thumbnails": {
+   "default": {
+    "url": "https://i.ytimg.com/vi/73OkpM3HUfo/default.jpg",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i.ytimg.com/vi/73OkpM3HUfo/mqdefault.jpg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i.ytimg.com/vi/73OkpM3HUfo/hqdefault.jpg",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i.ytimg.com/vi/73OkpM3HUfo/sddefault.jpg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i.ytimg.com/vi/73OkpM3HUfo/maxresdefault.jpg",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "does your brain eat itself",
+   "sleep deprivation",
+   "neuroscience",
+   "brain facts",
+   "astrocytes",
+   "microglia",
+   "sleep science",
+   "why you need sleep",
+   "3am scrolling",
+   "animated science",
+   "educational shorts",
+   "science myth busting",
+   "brain health",
+   "gulplab",
+   "science shorts"
+  ],
+  "categoryId": "28",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "What Happens to Your Brain at 3 AM",
+   "description": "Still scrolling at 3:00 AM? Scientists found that in sleep-deprived mice, the brain's maintenance cells\u2014called astrocytes\u2014start clearing away more pieces of neural connections, while immune cells (microglia) kick into overdrive.\n\nDoes that mean your brain is literally eating itself? Not exactly\u2014researchers haven't confirmed the exact same effect in humans yet. Still, your brain definitely needs sleep.\n\n#shorts #neuroscience #sleepdeprivation #brainfacts #science #gulplab"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "public",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

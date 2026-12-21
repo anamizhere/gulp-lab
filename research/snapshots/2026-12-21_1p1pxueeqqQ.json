@@ -1,0 +1,75 @@
+{
+ "kind": "youtube#video",
+ "etag": "sqoQEEUxciP7-S2DD2jRWMNSrPc",
+ "id": "1p1pxueeqqQ",
+ "snippet": {
+  "publishedAt": "2026-12-09T21:53:31Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "What Happens When You Drink Water? \ud83d\udca7",
+  "description": "Where does water go after you drink it? \ud83d\udca7 We followed one sip down your throat, through your stomach and the villi of your small intestine, and into your blood within minutes. Your kidneys then filter about 180 liters of fluid a day, send almost all of it back, and let only a liter or two leave as urine.\n\nSources:\nP\u00e9ronnet et al. 2012, European Journal of Applied Physiology (ingested water reaches the blood within minutes): https://doi.org/10.1007/s00421-011-2194-7\nOpenStax Anatomy & Physiology 2e, water absorption in the small intestine: https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look\nMSD Manual, the small intestine and its villi: https://www.msdmanuals.com/home/digestive-disorders/biology-of-the-digestive-system/small-intestine\nMerck Manual, the kidneys (about 180 liters filtered a day): https://www.merckmanuals.com/home/kidney-and-urinary-tract-disorders/biology-of-the-kidneys-and-urinary-tract/kidneys\nNIDDK, your kidneys and how they work: https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work\n\n#shorts #humanbody #hydration #digestivesystem #kidneys",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/1p1pxueeqqQ/default.jpg?sqp=CLz2odkG&rs=AOn4CLC5bbk19SXRZa2NW1tRyGXM9aO3SQ",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/1p1pxueeqqQ/mqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLAuu5eGP-W6JGE5j6rLXpy36QLfQw",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/1p1pxueeqqQ/hqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLDXgBgvpAoXbdsaDJJLCSZvLMSQYA",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/1p1pxueeqqQ/sddefault.jpg?sqp=CLz2odkG&rs=AOn4CLCSmWRxVNd5r6g713p0-amLHu_wAA",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/1p1pxueeqqQ/maxresdefault.jpg?sqp=CLz2odkG&rs=AOn4CLALmf5RhbBGw3dTMqkbqtIuNHo7gQ",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/1p1pxueeqqQ/sardefault.jpg?sqp=CLz2odkG&rs=AOn4CLAVMkUUAJfyqQN7514EOYAcAOU4_w",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "gulp lab",
+   "how fast is water absorbed",
+   "how kidneys work",
+   "human body facts",
+   "inside the human body",
+   "kidneys filter blood",
+   "small intestine villi",
+   "water in the body",
+   "what happens when you drink water",
+   "wher does water go",
+   "where does water go after you drink it"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "What Happens When You Drink Water? \ud83d\udca7",
+   "description": "Where does water go after you drink it? \ud83d\udca7 We followed one sip down your throat, through your stomach and the villi of your small intestine, and into your blood within minutes. Your kidneys then filter about 180 liters of fluid a day, send almost all of it back, and let only a liter or two leave as urine.\n\nSources:\nP\u00e9ronnet et al. 2012, European Journal of Applied Physiology (ingested water reaches the blood within minutes): https://doi.org/10.1007/s00421-011-2194-7\nOpenStax Anatomy & Physiology 2e, water absorption in the small intestine: https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look\nMSD Manual, the small intestine and its villi: https://www.msdmanuals.com/home/digestive-disorders/biology-of-the-digestive-system/small-intestine\nMerck Manual, the kidneys (about 180 liters filtered a day): https://www.merckmanuals.com/home/kidney-and-urinary-tract-disorders/biology-of-the-kidneys-and-urinary-tract/kidneys\nNIDDK, your kidneys and how they work: https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work\n\n#shorts #humanbody #hydration #digestivesystem #kidneys"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-24T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

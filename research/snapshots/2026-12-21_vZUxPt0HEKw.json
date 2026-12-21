@@ -1,0 +1,76 @@
+{
+ "kind": "youtube#video",
+ "etag": "dWEeSJauRxexk0nIvQcJWrc6KEI",
+ "id": "vZUxPt0HEKw",
+ "snippet": {
+  "publishedAt": "2026-12-16T18:40:23Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "Why Owls Cough Up Bones on Purpose \ud83e\udd89",
+  "description": "Why do owls cough up pellets? \ud83e\udd89 An owl swallows a mouse whole, digests the soft parts, and its gizzard packs the bones and fur it can't digest into a tight pellet that it coughs back up hours later. Scientists open these pellets, because the tiny skulls inside show exactly what the owl ate.\n\nSources:\nAudubon, What Is an Owl Pellet?: https://www.audubon.org/magazine/owl-pellet-explained\nMissouri Department of Conservation, The Polite Term is Pellets: https://mdc.mo.gov/magazines/conservationist/1998-01/polite-term-pellets\nStanford Birds, Pellets: https://web.stanford.edu/group/stanfordbirds/text/essays/Pellets.html\nScholastic Science World, Barfing Bird: https://scienceworld.scholastic.com/issues/2020-21/011821/barfing-bird.html\n\n#owlpellet #owl #birdfacts #animalfacts #shorts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/vZUxPt0HEKw/default.jpg?sqp=CLz2odkG&rs=AOn4CLCVsgJj_riCGOBQks0nvowKX_yoGQ",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/vZUxPt0HEKw/mqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLCCFEj3I4T2LwsvxmvY0yjyFxZLsA",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/vZUxPt0HEKw/hqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLD9rPWOlWUaHQx5yWHC3j3JHKGe-g",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/vZUxPt0HEKw/sddefault.jpg?sqp=CLz2odkG&rs=AOn4CLCjCo474Q2oA5KwmBCvVgjmEwKLDQ",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/vZUxPt0HEKw/maxresdefault.jpg?sqp=CLz2odkG&rs=AOn4CLAqN-R35pYaaDS7dp7FSf7ciiV2WQ",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/vZUxPt0HEKw/sardefault.jpg?sqp=CLz2odkG&rs=AOn4CLDQ9xLA576Bq3IyOuCOb4G283CydA",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "animal facts",
+   "barn owl",
+   "bird facts",
+   "gulp lab",
+   "owl facts",
+   "owl gizzard",
+   "owl pellet",
+   "owl pellet dissection",
+   "owl pellets explained",
+   "owl pellett",
+   "what comes out of an owl's mouth",
+   "why do owls cough up pellets"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Why Owls Cough Up Bones on Purpose \ud83e\udd89",
+   "description": "Why do owls cough up pellets? \ud83e\udd89 An owl swallows a mouse whole, digests the soft parts, and its gizzard packs the bones and fur it can't digest into a tight pellet that it coughs back up hours later. Scientists open these pellets, because the tiny skulls inside show exactly what the owl ate.\n\nSources:\nAudubon, What Is an Owl Pellet?: https://www.audubon.org/magazine/owl-pellet-explained\nMissouri Department of Conservation, The Polite Term is Pellets: https://mdc.mo.gov/magazines/conservationist/1998-01/polite-term-pellets\nStanford Birds, Pellets: https://web.stanford.edu/group/stanfordbirds/text/essays/Pellets.html\nScholastic Science World, Barfing Bird: https://scienceworld.scholastic.com/issues/2020-21/011821/barfing-bird.html\n\n#owlpellet #owl #birdfacts #animalfacts #shorts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-07T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

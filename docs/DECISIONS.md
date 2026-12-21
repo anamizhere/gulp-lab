@@ -21,3 +21,4 @@
 
 
 - 17 Dec 2026, owner (PERMANENT): archive every session that has completed its job; keep working on pending episodes and archive each when done; when all pending work is finished, stop until the owner asks to resume.
+- 21 Dec 2026, owner: check YT-Channel-Saver (MIT) and strictly follow YouTube compliance/policy → docs/YT_COMPLIANCE.md, a CLAUDE.md §11 item; audit done the same day.

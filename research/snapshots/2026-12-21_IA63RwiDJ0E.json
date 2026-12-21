@@ -1,0 +1,75 @@
+{
+ "kind": "youtube#video",
+ "etag": "zqaw9e_HmL8cXEmOU03Hj9oG-4g",
+ "id": "IA63RwiDJ0E",
+ "snippet": {
+  "publishedAt": "2026-12-17T06:09:20Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "What Happens to a Pill After You Swallow It? \ud83d\udc8a",
+  "description": "What happens to a pill after you swallow it? \ud83d\udc8a Muscle waves carry the capsule to your stomach, where the shell breaks open and the medicine dissolves, but most of it is absorbed in the small intestine, whose velvety lining covers about 30 square metres. From there the blood takes it to the liver first, which changes some of it before the rest travels around your body (general science only, not medical advice).\n\nSources:\nMSD Manual, Drug Absorption: https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/drug-absorption\nStatPearls (NCBI), First-Pass Effect: https://www.ncbi.nlm.nih.gov/books/NBK551679/\nNIDDK, Your Digestive System & How It Works: https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works\nHelander & F\u00e4ndriks 2014, Surface area of the digestive tract: https://pubmed.ncbi.nlm.nih.gov/24694282/\n\n#humanbody #medicalanimation #pharmacology #science #shorts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/IA63RwiDJ0E/default.jpg?sqp=CLz2odkG&rs=AOn4CLD7Cx8AYoo5Uw5a-KgGKyNSGBkqKw",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/IA63RwiDJ0E/mqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLCWtsKuAZzr_KMQyMgorQdWQJWnow",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/IA63RwiDJ0E/hqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLAn6zUQLZ14_i286U1MsqMHjiOo2Q",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/IA63RwiDJ0E/sddefault.jpg?sqp=CLz2odkG&rs=AOn4CLAncNJeyOMIlN2PG5Jxy4TMAMQY3g",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/IA63RwiDJ0E/maxresdefault.jpg?sqp=CLz2odkG&rs=AOn4CLAJOmcVezqIOq2juk_Q68yy2WSGXQ",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/IA63RwiDJ0E/sardefault.jpg?sqp=CLz2odkG&rs=AOn4CLCV9LfOIhM1V0aUW6GhgCwgOZ-yfQ",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "drug absorption",
+   "first pass effect liver",
+   "gulp lab",
+   "how medicine works in the body",
+   "human body facts",
+   "pill journey through the body",
+   "small intestine absorption",
+   "what happens to a pil after you swallow it",
+   "what happens to a pill after you swallow it",
+   "what happens when you swallow a pill",
+   "where does a pill go"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "What Happens to a Pill After You Swallow It? \ud83d\udc8a",
+   "description": "What happens to a pill after you swallow it? \ud83d\udc8a Muscle waves carry the capsule to your stomach, where the shell breaks open and the medicine dissolves, but most of it is absorbed in the small intestine, whose velvety lining covers about 30 square metres. From there the blood takes it to the liver first, which changes some of it before the rest travels around your body (general science only, not medical advice).\n\nSources:\nMSD Manual, Drug Absorption: https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/drug-absorption\nStatPearls (NCBI), First-Pass Effect: https://www.ncbi.nlm.nih.gov/books/NBK551679/\nNIDDK, Your Digestive System & How It Works: https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works\nHelander & F\u00e4ndriks 2014, Surface area of the digestive tract: https://pubmed.ncbi.nlm.nih.gov/24694282/\n\n#humanbody #medicalanimation #pharmacology #science #shorts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-12T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

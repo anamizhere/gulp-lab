@@ -1,0 +1,75 @@
+{
+ "kind": "youtube#video",
+ "etag": "koxXhm9WbjkLvIX20wxD5dQxj3w",
+ "id": "5e0JzanfWTg",
+ "snippet": {
+  "publishedAt": "2026-12-19T13:54:03Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "This Starfish Puts Its Stomach Inside Its Food! \ud83d\ude28",
+  "description": "How does a starfish eat a clam? \ud83d\ude28 It grips the shell with hundreds of tube feet and pulls until the clam's muscle tires and a crack about a millimetre wide opens. Then it pushes one of its two stomachs out through its mouth, digests the clam inside its own shell, and pulls its stomach back in.\n\nSources:\nNOAA Ocean Service, what is a sea star: https://oceanservice.noaa.gov/facts/starfish.html\nWestern Australian Museum, amazing sea stars: https://museum.wa.gov.au/explore/articles/amazing-sea-stars\nMonterey Bay Aquarium, bat star (two stomachs): https://www.montereybayaquarium.org/animals/animals-a-to-z/bat-star\nScience Learning Hub, sea star stomach: https://www.sciencelearn.org.nz/images/3123-stomach\nDenver Zoo, sea stars: https://denverzoo.org/?p=3177\n\n#shorts #starfish #seastar #marinelife #animalfacts",
+  "thumbnails": {
+   "default": {
+    "url": "https://i.ytimg.com/vi/5e0JzanfWTg/default.jpg",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i.ytimg.com/vi/5e0JzanfWTg/mqdefault.jpg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i.ytimg.com/vi/5e0JzanfWTg/hqdefault.jpg",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i.ytimg.com/vi/5e0JzanfWTg/sddefault.jpg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i.ytimg.com/vi/5e0JzanfWTg/maxresdefault.jpg",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i.ytimg.com/vi/5e0JzanfWTg/sardefault.jpg",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "gulp lab",
+   "how starfish eat",
+   "marine biology",
+   "ocean animals",
+   "sea star eating",
+   "starfish eating",
+   "starfish eating clam",
+   "starfish facts",
+   "starfish stomach",
+   "starfish stomach outside",
+   "starfsh",
+   "weird animal facts"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "This Starfish Puts Its Stomach Inside Its Food! \ud83d\ude28",
+   "description": "How does a starfish eat a clam? \ud83d\ude28 It grips the shell with hundreds of tube feet and pulls until the clam's muscle tires and a crack about a millimetre wide opens. Then it pushes one of its two stomachs out through its mouth, digests the clam inside its own shell, and pulls its stomach back in.\n\nSources:\nNOAA Ocean Service, what is a sea star: https://oceanservice.noaa.gov/facts/starfish.html\nWestern Australian Museum, amazing sea stars: https://museum.wa.gov.au/explore/articles/amazing-sea-stars\nMonterey Bay Aquarium, bat star (two stomachs): https://www.montereybayaquarium.org/animals/animals-a-to-z/bat-star\nScience Learning Hub, sea star stomach: https://www.sciencelearn.org.nz/images/3123-stomach\nDenver Zoo, sea stars: https://denverzoo.org/?p=3177\n\n#shorts #starfish #seastar #marinelife #animalfacts"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "public",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

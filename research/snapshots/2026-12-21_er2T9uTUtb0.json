@@ -1,0 +1,75 @@
+{
+ "kind": "youtube#video",
+ "etag": "5taWxAZI5p6nH5aZd83SoUOPS54",
+ "id": "er2T9uTUtb0",
+ "snippet": {
+  "publishedAt": "2026-12-17T05:53:06Z",
+  "channelId": "UCvRQ6GBOWTSjiq2ee9qYvbA",
+  "title": "Can a Whale Swallow You Whole? \ud83d\udc0b",
+  "description": "Could a whale swallow you whole? \ud83d\udc0b In 2021 a humpback scooped up a lobster diver and spat him out after about 30 seconds, because a humpback's throat is only about the size of a fist, and even blue whales have narrow throats. Only the sperm whale has a gullet wide enough for giant squid and, in theory, a person, yet there is no documented case of a whale ever swallowing anyone.\n\nSources:\nNational Geographic, Humpback whales can't swallow a human: https://www.nationalgeographic.com/animals/article/most-whales-cant-really-swallow-a-human-heres-why\nNPR, Cape Cod lobster diver scooped up by a humpback: https://www.npr.org/2021/06/12/1005918788/humpback-whale-swallowed-lobster-diver-cape-cod-michael-packard\nUniversity of Cincinnati / Science News, Could a whale swallow a person whole?: https://www.uc.edu/news/articles/2026/09/could-a-whale-really-swallow-a-person-whole.html\nPopular Science, Could a whale really swallow a human?: https://www.popsci.com/science/could-a-whale-swallow-a-human-whalefall/\n\n#shorts #whale #ocean #science #mythbusters",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/er2T9uTUtb0/default.jpg?sqp=CLz2odkG&rs=AOn4CLB_UEAtHQENl9iErWagS_l06R76Uw",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/er2T9uTUtb0/mqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLBPAvg8TdZ0two8ONeKAF2C8Nx-NA",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/er2T9uTUtb0/hqdefault.jpg?sqp=CLz2odkG&rs=AOn4CLC88AohoC8PKjVYZ8jEK1jG5VRzng",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/er2T9uTUtb0/sddefault.jpg?sqp=CLz2odkG&rs=AOn4CLCamSUc77On6EZUcHa3Nn15AqelEg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/er2T9uTUtb0/maxresdefault.jpg?sqp=CLz2odkG&rs=AOn4CLCCx6A2yvYPb87sScoWy94C2gjIZw",
+    "width": 1280,
+    "height": 720
+   },
+   "shortsAspectRatio": {
+    "url": "https://i9.ytimg.com/vi/er2T9uTUtb0/sardefault.jpg?sqp=CLz2odkG&rs=AOn4CLDjk_Ex8C66KTMz9NUnXZaroMm2SA",
+    "width": 1080,
+    "height": 1920
+   }
+  },
+  "channelTitle": "Gulp Lab",
+  "tags": [
+   "blue whale throat size",
+   "can a whale swallow a human",
+   "can a whale swalow you",
+   "could a whale swallow a person whole",
+   "could a whale swallow you",
+   "gulp lab",
+   "humpback whale diver",
+   "ocean animals",
+   "sperm whale throat",
+   "whale facts",
+   "whale swallow human myth"
+  ],
+  "categoryId": "24",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Can a Whale Swallow You Whole? \ud83d\udc0b",
+   "description": "Could a whale swallow you whole? \ud83d\udc0b In 2021 a humpback scooped up a lobster diver and spat him out after about 30 seconds, because a humpback's throat is only about the size of a fist, and even blue whales have narrow throats. Only the sperm whale has a gullet wide enough for giant squid and, in theory, a person, yet there is no documented case of a whale ever swallowing anyone.\n\nSources:\nNational Geographic, Humpback whales can't swallow a human: https://www.nationalgeographic.com/animals/article/most-whales-cant-really-swallow-a-human-heres-why\nNPR, Cape Cod lobster diver scooped up by a humpback: https://www.npr.org/2021/06/12/1005918788/humpback-whale-swallowed-lobster-diver-cape-cod-michael-packard\nUniversity of Cincinnati / Science News, Could a whale swallow a person whole?: https://www.uc.edu/news/articles/2026/09/could-a-whale-really-swallow-a-person-whole.html\nPopular Science, Could a whale really swallow a human?: https://www.popsci.com/science/could-a-whale-swallow-a-human-whalefall/\n\n#shorts #whale #ocean #science #mythbusters"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-14T14:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}
