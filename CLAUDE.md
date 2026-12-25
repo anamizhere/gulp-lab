@@ -193,12 +193,13 @@ The live table is `docs/STATUS.md`. "Update §0" means update that file. Schedul
 ## 15. Working style and saving usage (quality is never traded)
 - **Owner 21 Dec usage rules (binding, never cut quality):**
   1. At most 2 production sessions at once across all 5 of the owner's channels. Gulp Lab's production block is 11:00–16:00 UTC (shared with EconFable). Outside it: only background renders, scheduled uploads and one daily check.
-  2. One fresh Sonnet session per video, archived once scheduled. Restart any session (the manager too) with a HANDOVER once it passes ~150k tokens.
+  2. One fresh Sonnet session per video, archived once scheduled. Restart size: rule 8.
   3. Quality gate on the script + a rough animatic before the full render.
   4. Read little (grep, line ranges). Frames only as one contact sheet, at most twice per video.
   5. Background renders, one wait, no polling. Re-render only what changed.
   6. Sonnet for routine chores.
   7. At most one scheduled wake-up a day. New rules go in CLAUDE.md.
+  8. **Session size (owner, 25 Dec 2026).** `python3 tools/usage.py` shows it; a new session already starts near 110,000 tokens. **Manager: at about 200,000 in total, start a fresh manager session** at the next calm moment. Video session: hand over after growing by 150,000. Order: update `HANDOVER.md`, commit, push, start the fresh session, move the scheduled tasks to it, archive the old one. Best moment: before a pause of more than 1 hour (after it the whole chat is paid again). Never in the middle of a quality check or an upload. Never save on facts, script, quality gates or looking at the pictures. Switched off on purpose in `.claude/settings.json`, do not report as missing: Adobe, Descript, HyperFrames, Metricool, OpusClip, Faceless, Video2Prompt, and the plugins Small Business, Social Media Skills, vidIQ (its connector stays), Meshy, Headroom, Omniout, Frontend Design.
 - One episode per session; state in git; commit + push after each milestone (session branch + `main`, owner-approved).
 - Read with `grep`/`sed -n`; short tool output; batch calls.
 - Renders in the background; wait for the notice, never poll or sleep.
